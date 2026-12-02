@@ -206,8 +206,10 @@ def build_outputs(bong):
         outputs[RESOURCE / f"assets/bs3d_gear/items/{item_id}.json"] = json_text({
             "model": {"type": "minecraft:special", "base": f"bs3d_gear:item/{item_id}",
                       "model": {"type": "bs3d_gear:wearable"}}})
+        armored = item_id.startswith("war_") and item_id != "war_cloak"
+        particle = "minecraft:block/iron_block" if armored else "minecraft:block/brown_wool"
         outputs[RESOURCE / f"assets/bs3d_gear/models/item/{item_id}.json"] = json_text({
-            "gui_light": "front", "display": {"gui": {"rotation": [10, 35, 0]},
+            "gui_light": "front", "textures": {"particle": particle}, "display": {"gui": {"rotation": [10, 35, 0]},
             "firstperson_righthand": {"scale": [0.5, 0.5, 0.5]},
             "thirdperson_righthand": {"scale": [0.5, 0.5, 0.5]}}})
         languages["zh_cn"][f"item.bs3d_gear.{item_id}"] = title
