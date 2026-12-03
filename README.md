@@ -56,11 +56,11 @@ Minecraft 26.2 / Fabric / Java 25 的穿搭附属。物品、穿脱、层冲突�
 
 ## 资产和坐标
 
-唯一导入入口为 `scripts/import_bong_wear.py`，从固定 Bong Git 提交和 blob 读取，不访问源仓未提交模型。来源、清理和署名见 [资产说明](docs/assets.md)。
+唯一导入入口为 `scripts/import_bong_wear.py`。源模型随仓放在 `bong-source/`，取自固定 Bong 提交、路径照原仓，导入时逐文件核对 Git blob，不需要 Bong 仓。来源、清理和署名见 [资产说明](docs/assets.md)。
 
 ```bash
-python3 "scripts/import_bong_wear.py" --bong "/home/kiz/Code/Bong"
-python3 "scripts/import_bong_wear.py" --bong "/home/kiz/Code/Bong" --check
+python3 "scripts/import_bong_wear.py"
+python3 "scripts/import_bong_wear.py" --check
 python3 -m unittest discover -s "scripts/tests"
 ```
 
@@ -70,28 +70,20 @@ gear 沿 X 镜像，包含旋转和逐面 UV；War 不镜像。每个顶层段�
 
 ## 构建与验证
 
-工作区依赖路径由 Meridian Framework 的 `scripts/workspace.gradle` 解析。框架目录位于同级；本工作区的其他依赖位于 `/home/kiz/Code`。组合构建必须在命令行显式传 `kizuna.dir.bs3d`，确保 PA 的间接依赖也使用 G0 worktree。
+不需要维护者用的 kz 脚本。装好 JDK 25，把 [Kizuna-Meridian-Mod-Framework](https://github.com/Kizunad/Kizuna-Meridian-Mod-Framework) 和本仓克隆到同一个目录，在本仓目录运行：
 
-每次 Gradle 前先执行门闸；若输出占用进程则等待，不能另起构建：
-
-```bash
-ps -ewwo pid,comm,args | awk '$2 == "java" && /gradle-wrapper[.]jar|GradleWrapperMain/ { print }'
-"./gradlew" --no-daemon --console=plain \
-  -PkizunaCodeDir="/home/kiz/Code" \
-  -Pkizuna.dir.bs3d="/home/kiz/Code-gear/backpack-and-storage-3D" \
-  -PkpaStandalone test build
+```sh
+python3 ../Kizuna-Meridian-Mod-Framework/scripts/siblings.py
+./gradlew test build
 ```
 
-真实客户端测试先串行运行本仓 GameTest，生成隔离世界，复制世界后进入客户端。`gearTestEula` 指向本机已有的已接受 EULA 文件，测试不会替用户新接受协议。每次选一个新 `gearTestRun` 名保留历史日志和世界，不清理旧目录。
+`siblings.py` 克隆缺的兄弟仓，并编好编译时要读的别的仓 JAR；提 PR 的约定见[参与开发](https://github.com/Kizunad/Kizuna-Meridian-Mod-Framework/blob/main/CONTRIBUTING.md)。`check` 会核对生成资源和固定版本的 Bong 源模型是否一致，需要同级目录有 [Bong](https://github.com/Kizunad/Bong) 仓，并且含 `scripts/import_bong_wear.py` 里 `SOURCE_REF` 那个提交。手头没有 Bong 时加 `-x checkImport -x testImport` 跳过这两项。
 
-```bash
-env -u DISPLAY -u WAYLAND_DISPLAY LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null \
-  xvfb-run -a -s "-screen 0 1280x960x24" \
-  "./gradlew" --no-daemon --console=plain \
-  -PkizunaCodeDir="/home/kiz/Code" \
-  -Pkizuna.dir.bs3d="/home/kiz/Code-gear/backpack-and-storage-3D" \
-  -PkpaStandalone \
-  -PgearTestEula="/home/kiz/Code/Kizuna-Players-Animation/build/gametest/eula.txt" \
+真实客户端测试（`runClientTest`）先串行运行本仓 GameTest 生成隔离世界，复制世界后进入客户端。`-PgearTestEula` 指向本机已有的、已接受的 EULA 文件，测试不会替你接受协议；`-PgearTestRun=<名字>` 每次换一个新名字，保留历史日志和世界。没有显示器时可以套 `xvfb-run -a -s "-screen 0 1280x960x24"`。
+
+```sh
+./gradlew --no-daemon --console=plain \
+  -PgearTestEula=/path/to/eula.txt \
   -PgearTestRun=pa-review runClientTest
 ```
 

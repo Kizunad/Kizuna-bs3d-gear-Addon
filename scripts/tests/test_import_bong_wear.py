@@ -31,10 +31,9 @@ class ImportContractTest(unittest.TestCase):
             self.assertEqual(original, cube)
 
     def test_all_selected_models_preserve_geometry_and_split_bindings(self):
-        bong = IMPORTER.ROOT.parent.parent / "Code/Bong"
         for item_id, (name, blob, _) in IMPORTER.SOURCE_BLOBS.items():
             with self.subTest(item=item_id):
-                source = IMPORTER.read_source(bong, IMPORTER.source_path(item_id, name), blob)
+                source = IMPORTER.read_source(IMPORTER.source_path(item_id, name), blob)
                 original = copy.deepcopy(source)
                 model, bindings = IMPORTER.adapt(source, item_id)
                 self.assertEqual(original, source, "导入不能改写输入")

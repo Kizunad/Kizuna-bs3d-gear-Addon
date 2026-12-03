@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""从固定 Bong Git 对象导入穿搭；不读取或修改源仓未提交工作区。"""
+"""导入穿搭：源模型随仓放在 bong-source/（取自 Bong 固定提交，路径照原仓），逐文件核对 Git blob；不需要 Bong 仓。"""
 
 import argparse
 import copy
@@ -7,11 +7,11 @@ import hashlib
 import json
 import math
 from pathlib import Path
-import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_REF = "c01576513e451490bd73df12513227bb8637222b"
 RESOURCE = ROOT / "src/main/resources"
+SOURCE = ROOT / "bong-source"
 RIG = json.loads((RESOURCE / "assets/bs3d_gear/rig.json").read_text())
 SOURCE_BLOBS = {
     "can_bu_tou_jin": ("CanBuTouJin", "5594039d03d519f20959480edcf36bf2b788582b", "残布头巾"),
@@ -73,8 +73,8 @@ def source_path(item_id, name):
     return f"modelScript/gear/{item_id}/{name}_tex.bbmodel"
 
 
-def read_source(bong, path, expected):
-    data = subprocess.check_output(["git", "-C", str(bong), "show", f"{SOURCE_REF}:{path}"])
+def read_source(path, expected):
+    data = (SOURCE / path).read_bytes()
     digest = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
     if digest != expected:
         raise ValueError(f"源对象不匹配：{path} ({digest})")
@@ -185,13 +185,13 @@ def adapt(original, item_id):
     return model, bindings
 
 
-def build_outputs(bong):
+def build_outputs():
     outputs, sources, languages = {}, [], {"zh_cn": {}, "en_us": {}}
     previews = []
     catalog = ["# 固定版本 Bong 穿搭；几何为骨枢轴局部像素，所有装备当前只提供外观。", "version: 1"]
     for (item_id, (name, blob, title)), english in zip(SOURCE_BLOBS.items(), ENGLISH, strict=True):
         path = source_path(item_id, name)
-        model, bindings = adapt(read_source(bong, path, blob), item_id)
+        model, bindings = adapt(read_source(path, blob), item_id)
         previews.append((item_id, model, bindings))
         outputs[RESOURCE / f"bs3d/gear/models/{name}.bbmodel"] = json_text(model)
         description_key = f"item.bs3d_gear.{item_id}.description"
@@ -301,10 +301,9 @@ def preview_svg(previews):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--bong", type=Path, default=ROOT.parent.parent / "Code/Bong")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    outputs = build_outputs(args.bong)
+    outputs = build_outputs()
     for path, value in outputs.items():
         if args.check:
             if not path.exists() or path.read_text(encoding="utf-8") != value:

@@ -1,6 +1,6 @@
 # 穿搭资产来源
 
-导入源仓为 `Kizunad/Bong`，固定提交 `c01576513e451490bd73df12513227bb8637222b`。每个文件的路径、Git blob SHA-1、立方体数和逐段绑定记录在 `src/main/resources/bs3d/gear/sources.json`。本仓代码使用根目录 MIT License；导入模型与纹理保留 Bong 原作者来源，不因代码许可证而声明源资产取得了新的独立授权。固定提交根目录没有单独 LICENSE 文件。
+导入源仓为 `Kizunad/Bong`，固定提交 `c01576513e451490bd73df12513227bb8637222b`。源文件按原路径存放在本仓 `bong-source/`，每个文件的路径、Git blob SHA-1、立方体数和逐段绑定记录在 `src/main/resources/bs3d/gear/sources.json`。本仓代码使用根目录 MIT License；导入模型与纹理保留 Bong 原作者来源，不因代码许可证而声明源资产取得了新的独立授权。固定提交根目录没有单独 LICENSE 文件。
 
 ## 确定性转换
 
