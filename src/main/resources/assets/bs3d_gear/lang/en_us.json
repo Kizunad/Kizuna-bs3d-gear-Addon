@@ -6,7 +6,7 @@
   "item.bs3d_gear.cu_bu_mian_jin": "Linen Face Wrap",
   "item.bs3d_gear.cu_bu_mian_jin.description": "Worn over the face; appearance only",
   "item.bs3d_gear.cu_ma_dou_peng": "Coarse Hemp Cloak",
-  "item.bs3d_gear.cu_ma_dou_peng.description": "Worn on the back; appearance only",
+  "item.bs3d_gear.cu_ma_dou_peng.description": "A cloak woven of coarse hemp and worn on the back. The cloth is rough and airy, the kind hill travelers use to keep off dust. Appearance only; it will not protect your body.",
   "item.bs3d_gear.gu_pian_jian_jia": "Bone Plate Pauldron",
   "item.bs3d_gear.gu_pian_jian_jia.description": "Worn on the left shoulder; appearance only",
   "item.bs3d_gear.ku_cao_guo_jiao": "Dry Grass Foot Wraps",
@@ -24,7 +24,7 @@
   "item.bs3d_gear.war_legs": "War Legs and Boots",
   "item.bs3d_gear.war_legs.description": "Defends like iron leggings and boots; cannot be worn with vanilla leggings or boots",
   "item.bs3d_gear.war_cloak": "War Cloak",
-  "item.bs3d_gear.war_cloak.description": "Worn on the back; appearance only",
+  "item.bs3d_gear.war_cloak.description": "A thick, heavy-hanging cloak worn on the back, its edges worn ragged, plainly the kind soldiers wear. Defense is counted on the armor, not the cloak; this is appearance only.",
   "item.bs3d_gear.war_suit": "War Suit",
   "item.bs3d_gear.war_suit.description": "One piece fills head, body, legs, feet and cloak; defends like a full iron set; cannot be worn with vanilla armor",
   "itemGroup.bs3d_gear.equipment": "Gear Equipment"
