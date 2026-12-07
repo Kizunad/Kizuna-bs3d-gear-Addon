@@ -39,14 +39,12 @@ public final class RigidBindings {
     }
 
     Matrix4f boneDelta(AvatarRenderState state, String bone) {
-        if (frames == null) {
-            return null;
-        }
+        // 该实体这一帧没有 PA 帧时返回空，调用方回退原版部件。
         return frames.boneDelta(state, bone);
     }
 
     boolean hidesHead(AvatarRenderState state) {
-        return frames != null && frames.firstPerson(state);
+        return frames.firstPerson(state);
     }
 
     public static void apply(PoseStack stack, Matrix4f transform) {

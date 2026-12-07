@@ -32,23 +32,17 @@ final class GearRuntimeClientTest {
     private static final String PA_CLASS = "dev.kizuna.playeranimation.client.EntityFrame";
 
     @Test
-    void optionalPaIsActuallyAbsentOrUsesRealSkeletonMatrices() throws ReflectiveOperationException {
-        boolean installed = FabricLoader.getInstance().isModLoaded("kizuna_players_animation");
-        assertEquals(Boolean.getBoolean("gear.test.pa"), installed);
-        if (installed) {
-            assertNotNull(Class.forName(PA_CLASS));
-            PaClientProbe.verifyBindings();
-        } else {
-            assertThrows(ClassNotFoundException.class, () -> Class.forName(PA_CLASS));
-        }
+    void paIsInstalledAndUsesRealSkeletonMatrices() throws ReflectiveOperationException {
+        // PA 是硬依赖：一定装着，绑定走真实骨架矩阵。
+        assertTrue(FabricLoader.getInstance().isModLoaded("kizuna_players_animation"));
+        assertNotNull(Class.forName(PA_CLASS));
+        PaClientProbe.verifyBindings();
     }
 
     @Test
     void warArmorFollowsFramesExtractedFromActualPlayer() throws ReflectiveOperationException {
         // 通过真实玩家渲染入口取帧，不能用手工挂帧掩盖 extract 到 layer 的接线问题。
-        if (FabricLoader.getInstance().isModLoaded("kizuna_players_animation")) {
-            PaClientProbe.verifyActualPlayerFrames();
-        }
+        PaClientProbe.verifyActualPlayerFrames();
     }
 
     @Test
@@ -128,21 +122,19 @@ final class GearRuntimeClientTest {
     void firstPersonFrameSuppressesHeadBoundSegments() {
         var state = new AvatarRenderState();
         assertFalse(GearClient.bindings().hidesHead(state));
-        if (FabricLoader.getInstance().isModLoaded("kizuna_players_animation")) {
-            PaClientProbe.attachFirstPerson(state);
-            assertTrue(GearClient.bindings().hidesHead(state));
-            var type = GearClientTest.types().getFirst();
-            var worn = type.slots().stream().map(slot -> WornModel.newBuilder()
-                    .setItemType(type.id().toString())
-                    .setWearableSlot(slot)
-                    .build()).toList();
-            var client = Minecraft.getInstance();
-            var model = client.getEntityRenderDispatcher().getPlayerRenderer(client.player).getModel();
-            var collector = new GeometryProbe();
-            var context = new GearRenderer.Context(state, model, collector, LightCoordsUtil.FULL_BRIGHT);
-            new GearRenderer(GearClient.bindings()).submit(new PoseStack(), worn, context);
-            assertTrue(collector.transforms.isEmpty());
-        }
+        PaClientProbe.attachFirstPerson(state);
+        assertTrue(GearClient.bindings().hidesHead(state));
+        var type = GearClientTest.types().getFirst();
+        var worn = type.slots().stream().map(slot -> WornModel.newBuilder()
+                .setItemType(type.id().toString())
+                .setWearableSlot(slot)
+                .build()).toList();
+        var client = Minecraft.getInstance();
+        var model = client.getEntityRenderDispatcher().getPlayerRenderer(client.player).getModel();
+        var collector = new GeometryProbe();
+        var context = new GearRenderer.Context(state, model, collector, LightCoordsUtil.FULL_BRIGHT);
+        new GearRenderer(GearClient.bindings()).submit(new PoseStack(), worn, context);
+        assertTrue(collector.transforms.isEmpty());
     }
 
     static EquipmentAppearance appearance(List<WornModel> models) {
@@ -168,9 +160,6 @@ final class GearRuntimeClientTest {
     }
 
     private static Matrix4f containerTransform(AvatarRenderState state, PoseStack body, Matrix4f baseline) {
-        if (!FabricLoader.getInstance().isModLoaded("kizuna_players_animation")) {
-            return baseline;
-        }
         PaClientProbe.attach(state, GearPreview.PoseMode.BENT);
         var delta = GearClient.bindings().boneDelta(state, "pelvis");
         return delta.mul(new Matrix4f(body.last().pose()).invert()).mul(baseline);

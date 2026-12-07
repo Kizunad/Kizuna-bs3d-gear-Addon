@@ -40,7 +40,6 @@ class RigidBindingsTest {
         var state = new AvatarRenderState();
         Matrix4f actual = new RigidBindings(new FixedFrame(null)).transform(state, model, bone);
         assertTrue(RigidBindings.vanilla(model, bone).equals(actual, EPSILON));
-        assertTrue(new RigidBindings(null).transform(state, model, bone).equals(actual, EPSILON));
     }
 
     @Test

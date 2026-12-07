@@ -23,10 +23,7 @@ dependencies {
     implementation 'dev.kizuna.inventoryui:server'
     implementation libs.owo
     implementation libs.tomlj
-    compileOnly 'dev.kizuna:kizuna-players-animation'
-    if (!providers.gradleProperty('gearWithoutPa').isPresent()) {
-        runtimeOnly 'dev.kizuna:kizuna-players-animation'
-    }
+    implementation 'dev.kizuna:kizuna-players-animation'
     testImplementation libs.junit.jupiter
     testRuntimeOnly libs.junit.launcher
 }
@@ -87,7 +84,6 @@ loom {
             runDir "build/clienttest/${project.findProperty('gearTestRun') ?: 'manual'}"
             programArgs '--username', 'GearTest', '--width', '1280', '--height', '960'
             programArgs '--quickPlaySingleplayer', 'gear-test'
-            vmArg "-Dgear.test.pa=${!providers.gradleProperty('gearWithoutPa').isPresent()}"
             vmArg "-Dgear.test.equipment=${providers.gradleProperty('gearModelEquipmentTest').isPresent()}"
             vmArg "-Dgear.test.pocket=${providers.gradleProperty('gearWithPocket').isPresent()}"
         }

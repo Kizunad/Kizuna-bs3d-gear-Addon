@@ -26,12 +26,8 @@ public final class GearClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        // 可选 PA 类只在加载器确认已安装时构造，无 PA 的物理 classpath 也能启动。
-        PoseFrames frames = null;
-        if (FabricLoader.getInstance().isModLoaded("kizuna_players_animation")) {
-            frames = new PaPoseFrames();
-        }
-        bindings = new RigidBindings(frames);
+        // PA 是硬依赖：骨骼帧一律从 PA 的 EntityFrame 取，实体没有帧时才回退原版部件。
+        bindings = new RigidBindings(new PaPoseFrames());
         WornPreview.registerAttachmentTransform(GearClient::bindContainer);
         var module = FabricLoader.getInstance().getEntrypoints("kizuna_inventory_ui", ClientModule.class).stream()
                 .filter(VolumeModule.class::isInstance)

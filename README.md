@@ -8,7 +8,7 @@ Minecraft 26.2 / Fabric / Java 25 的穿搭附属。物品、穿脱、层冲突�
 
 - 客户端与服务端安装同版 `kizuna-bs3d-gear-addon-0.1.0-SNAPSHOT.jar`，并同步安装含 G2 互斥与装备通知的 BS3D（业务协议 v8 / 玩家保存格式 4）。
 - 客户端还需 BS3D client、Inventory UI client/server、owo 及各自依赖；专用服务端需 BS3D server 和 Inventory UI server。Fabric API 两端必需。
-- Players Animation 可选。安装时按当前实体 `EntityFrame` 跟随骨骼；物理缺包或该实体没有帧时使用原版 `ModelPart`。生产 JAR 不内嵌 PA。
+- Players Animation 必装（`fabric.mod.json` 的 `depends`）。穿搭按当前实体的 `EntityFrame` 跟随骨骼；该实体这一帧没有 PA 帧时使用原版 `ModelPart`。生产 JAR 不内嵌 PA。
 - 不与旧 `kpa_bs3d_swing` 同装，清单明确拒绝重复挂接。合并边界见 [迁移说明](docs/migration.md)。
 - 生存里在工作台用原版材料合成 14 件正式装备，背包里第一次进了主材料时配方书解锁，见下文「合成配方」；也可在独立的 **Gear 装备** 创造栏取得。将手中或容器内装备拖到 BS3D 人物模型即可穿戴；右键模型打开“脱掉 XXX”列表，选择后取回合法原版主背包槽位。独立背包页、工作台和安装新版 Vanilla Addon 后的原版菜单共用交互，满背包等拒绝保留原物品。
 
@@ -77,7 +77,7 @@ python3 ../Kizuna-Meridian-Mod-Framework/scripts/siblings.py
 ./gradlew test build
 ```
 
-`siblings.py` 克隆缺的兄弟仓，并编好编译时要读的别的仓 JAR；提 PR 的约定见[参与开发](https://github.com/Kizunad/Kizuna-Meridian-Mod-Framework/blob/main/CONTRIBUTING.md)。`check` 会核对生成资源和固定版本的 Bong 源模型是否一致，需要同级目录有 [Bong](https://github.com/Kizunad/Bong) 仓，并且含 `scripts/import_bong_wear.py` 里 `SOURCE_REF` 那个提交。手头没有 Bong 时加 `-x checkImport -x testImport` 跳过这两项。
+`siblings.py` 克隆缺的兄弟仓，并编好编译时要读的别的仓 JAR；提 PR 的约定见[参与开发](https://github.com/Kizunad/Kizuna-Meridian-Mod-Framework/blob/main/CONTRIBUTING.md)。`check` 会核对生成资源和仓内 `bong-source/` 的固定版本 Bong 源模型是否一致，不需要 Bong 仓。
 
 真实客户端测试（`runClientTest`）先串行运行本仓 GameTest 生成隔离世界，复制世界后进入客户端。`-PgearTestEula` 指向本机已有的、已接受的 EULA 文件，测试不会替你接受协议；`-PgearTestRun=<名字>` 每次换一个新名字，保留历史日志和世界。没有显示器时可以套 `xvfb-run -a -s "-screen 0 1280x960x24"`。
 
@@ -86,8 +86,6 @@ python3 ../Kizuna-Meridian-Mod-Framework/scripts/siblings.py
   -PgearTestEula=/path/to/eula.txt \
   -PgearTestRun=pa-review runClientTest
 ```
-
-第二次运行添加 `-PgearWithoutPa` 并换运行名，物理移除运行时 PA；测试同时断言 Fabric 不含 PA 且 PA 类无法加载。编译仍使用 PA 的公开接口。两轮不能并行运行。
 
 报告位于 `build/clienttest/<run>/junit.txt`、`result.txt`，截图为每件 REST/BENT × 正/侧/背三视角，共 28 张、84 视图。必须同时满足 Gradle 退出 0、JUnit 全过、成功标记及截图检查；单独有截图或标记不算通过。
 

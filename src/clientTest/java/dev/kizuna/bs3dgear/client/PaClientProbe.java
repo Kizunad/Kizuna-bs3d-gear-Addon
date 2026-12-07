@@ -27,7 +27,7 @@ import net.minecraft.util.LightCoordsUtil;
 import org.joml.Vector3f;
 import org.joml.Matrix4f;
 
-/** PA 在独立类中提供测试帧，无 PA 运行不会加载本类。 */
+/** 用 PA 的真实骨架给客户端测试挂测试帧。 */
 final class PaClientProbe {
     private static final float ELBOW_DEGREES = -60;
     private static final float KNEE_DEGREES = 55;

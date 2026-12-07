@@ -21,7 +21,6 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -67,16 +66,13 @@ final class ContainerPreviewClientTest {
         var baseline = world(worn, state, body);
         var preview = preview(worn);
         assertMatrix(baseline, preview.render(root, state, model), "无帧预览回退");
-        Matrix4f expected = baseline;
-        if (FabricLoader.getInstance().isModLoaded("kizuna_players_animation")) {
-            PaClientProbe.attach(state, GearPreview.PoseMode.BENT);
-            var delta = GearClient.bindings().boneDelta(state, bone);
-            assertFalse(delta.equals(new Matrix4f(), EPSILON), bone + " 测试帧必须包含实际增量");
-            var other = GearClient.bindings().boneDelta(state, bone.equals("pelvis") ? "chest" : "pelvis");
-            assertFalse(delta.equals(other, EPSILON), "胸腰不能复用同一矩阵");
-            expected = new Matrix4f(root.last().pose()).mul(delta)
-                    .mul(new Matrix4f(body.last().pose()).invert()).mul(baseline);
-        }
+        PaClientProbe.attach(state, GearPreview.PoseMode.BENT);
+        var delta = GearClient.bindings().boneDelta(state, bone);
+        assertFalse(delta.equals(new Matrix4f(), EPSILON), bone + " 测试帧必须包含实际增量");
+        var other = GearClient.bindings().boneDelta(state, bone.equals("pelvis") ? "chest" : "pelvis");
+        assertFalse(delta.equals(other, EPSILON), "胸腰不能复用同一矩阵");
+        Matrix4f expected = new Matrix4f(root.last().pose()).mul(delta)
+                .mul(new Matrix4f(body.last().pose()).invert()).mul(baseline);
         assertMatrix(expected, world(worn, state, body), "世界挂点");
         assertMatrix(expected, preview.render(root, state, model), "预览挂点");
         var fresh = new AvatarRenderState();

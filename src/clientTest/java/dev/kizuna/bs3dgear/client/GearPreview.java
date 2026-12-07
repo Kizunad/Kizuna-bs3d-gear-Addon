@@ -11,7 +11,6 @@ import dev.kizuna.backpack3d.item.WearableItems;
 import dev.kizuna.backpack3d.protocol.pb.VolumeProtocol.WornModel;
 import java.util.List;
 import java.util.ArrayList;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
@@ -21,9 +20,7 @@ import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.LightCoordsUtil;
 
@@ -31,7 +28,6 @@ import net.minecraft.util.LightCoordsUtil;
 final class GearPreview extends Screen {
     private static final int BACKGROUND = 0xff30353b;
     private static final int TEXT = 0xffe8edf2;
-    private static final int BODY_COLOR = 0xff7f8890;
     private static final int MARGIN_PIXELS = 12;
     private static final int TOP_PIXELS = 48;
     private static final int FOOTER_PIXELS = 28;
@@ -42,7 +38,6 @@ final class GearPreview extends Screen {
     private static final float CENTER_Y_BLOCKS = 0.5f;
     private static final float SIDE_DEGREES = 90;
     private static final float BACK_DEGREES = 180;
-    private static final float ARM_RADIANS = -0.7f;
     private final WearableItems.Definition type;
     private final PoseMode mode;
     private final PlayerModel model;
@@ -50,7 +45,6 @@ final class GearPreview extends Screen {
     private final GearRenderer renderer = new GearRenderer(GearClient.bindings());
     private final List<WornModel> worn;
     private final List<WornModel> companions;
-    private final boolean pa = FabricLoader.getInstance().isModLoaded("kizuna_players_animation");
     private int frames;
 
     enum PoseMode { REST, BENT }
@@ -72,12 +66,7 @@ final class GearPreview extends Screen {
         model.rightSleeve.visible = false;
         model.leftPants.visible = false;
         model.rightPants.visible = false;
-        if (pa) {
-            PaClientProbe.attach(state, mode);
-        } else if (mode == PoseMode.BENT) {
-            model.rightArm.xRot = ARM_RADIANS;
-            model.leftLeg.xRot = ARM_RADIANS;
-        }
+        PaClientProbe.attach(state, mode);
         String itemType = type.id().toString();
         var entries = new ArrayList<>(type.slots().stream().map(slot -> WornModel.newBuilder()
                 .setItemType(itemType)
@@ -98,10 +87,7 @@ final class GearPreview extends Screen {
         }
         String title = type.title() + " / " + itemId.getPath() + " / " + mode + companionLabel;
         context.text(font, title, MARGIN_PIXELS, MARGIN_PIXELS, TEXT);
-        String path = "原版 ModelPart 回退";
-        if (pa) {
-            path = "真实 PA 骨架与 EntityFrame 刚性绑定";
-        }
+        String path = "真实 PA 骨架与 EntityFrame 刚性绑定";
         context.text(font, path, MARGIN_PIXELS, MARGIN_PIXELS * 2, TEXT);
         int viewWidth = width / VIEW_COUNT;
         float[] yaws = {BACK_DEGREES, SIDE_DEGREES, 0};
@@ -121,16 +107,7 @@ final class GearPreview extends Screen {
 
     private void submit(PoseStack matrices, SubmitNodeCollector collector) {
         // 参考人体和穿搭用相同模型空间；弯肘与弯膝的姿态能揭示错误的近端绑定。
-        if (pa) {
-            PaClientProbe.drawBody(state, matrices, collector);
-        } else {
-            collector.submitCustomGeometry(matrices, RenderTypes.entityCutout(ModelAsset.WHITE), (pose, vertices) -> {
-                var stack = new PoseStack();
-                stack.last().set(pose);
-                model.renderToBuffer(stack, vertices, LightCoordsUtil.FULL_BRIGHT,
-                        OverlayTexture.NO_OVERLAY, BODY_COLOR);
-            });
-        }
+        PaClientProbe.drawBody(state, matrices, collector);
         var context = new GearRenderer.Context(state, model, collector, LightCoordsUtil.FULL_BRIGHT);
         submitCompanions(matrices, collector);
         renderer.submit(matrices, worn, context);

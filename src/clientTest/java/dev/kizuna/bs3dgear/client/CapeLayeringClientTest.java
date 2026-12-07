@@ -7,7 +7,6 @@ import dev.kizuna.backpack3d.item.ContainerItems;
 import dev.kizuna.backpack3d.protocol.pb.VolumeProtocol.Mount;
 import dev.kizuna.backpack3d.protocol.pb.VolumeProtocol.WornModel;
 import java.util.List;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.util.LightCoordsUtil;
@@ -22,9 +21,7 @@ final class CapeLayeringClientTest {
         var renderer = new GearRenderer(GearClient.bindings());
         for (var mode : GearPreview.PoseMode.values()) {
             var state = new AvatarRenderState();
-            if (FabricLoader.getInstance().isModLoaded("kizuna_players_animation")) {
-                PaClientProbe.attach(state, mode);
-            }
+            PaClientProbe.attach(state, mode);
             var collector = new ContainerPreviewClientTest.GeometryProbe();
             var context = new GearRenderer.Context(state, model, collector, LightCoordsUtil.FULL_BRIGHT);
             verifyUnchangedSegments(renderer, context, collector);
