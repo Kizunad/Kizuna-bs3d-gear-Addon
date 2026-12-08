@@ -24,6 +24,8 @@ dependencies {
     implementation libs.owo
     implementation libs.tomlj
     implementation 'dev.kizuna:kizuna-players-animation'
+    implementation('dev.kizuna.meridian.vanilla:fabric') { transitive = false }
+    implementation('dev.kizuna.meridian.vanilla:server') { transitive = false }
     testImplementation libs.junit.jupiter
     testRuntimeOnly libs.junit.launcher
 }
@@ -69,6 +71,8 @@ dependencies {
     // 实际穿搭计重只在服务端验收装入，Gear 生产包不硬依赖 Weights。
     gametestImplementation('dev.kizuna.bs3d.weights:server') { transitive = false }
     gametestRuntimeOnly libs.antlr.runtime
+    // 只为编译 Damage 身体快照的协议类型；运行时由 Framework 完整装配提供同一份。
+    gametestCompileOnly 'local.meridian:server'
 }
 
 loom {
@@ -103,7 +107,10 @@ tasks.register('checkImport', Exec) {
 tasks.register('testImport', Exec) {
     commandLine 'python3', '-m', 'unittest', 'discover', '-s', 'scripts/tests'
 }
-tasks.named('check') { dependsOn 'checkImport', 'testImport' }
+tasks.register('checkArmorModels', Exec) {
+    commandLine 'python3', 'scripts/make_armor_models.py', '--check'
+}
+tasks.named('check') { dependsOn 'checkImport', 'testImport', 'checkArmorModels' }
 tasks.named('runGametest') {
     doFirst {
         def acceptedEula = providers.gradleProperty('gearTestEula')
@@ -142,3 +149,6 @@ tasks.named('runClientTest') {
         }
     }
 }
+
+// Damage 硬依赖整套 Meridian 运行时；开发运行和 GameTest 按 Framework 的装配清单装入安装 JAR。
+apply from: new File(kizunaWorkspace.directory('framework'), 'scripts/full-assembly.gradle')

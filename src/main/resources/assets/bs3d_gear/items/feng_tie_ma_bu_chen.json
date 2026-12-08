@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "bs3d_gear:item/feng_tie_ma_bu_chen",
+    "model": {
+      "type": "bs3d_gear:wearable"
+    }
+  }
+}

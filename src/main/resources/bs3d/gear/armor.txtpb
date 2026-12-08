@@ -1,0 +1,42 @@
+# Gear 自制护甲：模型由 scripts/make_armor_models.py 生成，防御、耐久、修补、附魔用原版物品组件登记在
+# bs3d_gear:components，重量登记在 bs3d_weights:weight（克）。
+version: 1
+items {
+  id: "bs3d_gear:feng_tie_ma_bu_chen"
+  description_translation_key: "item.bs3d_gear.feng_tie_ma_bu_chen.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields {
+    id: "bs3d_gear:components"
+    json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":4,"id":"bs3d_gear:feng_tie_ma_bu_chen.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":200,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":9}}'
+  }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":4000}' }
+  wearable {
+    title: "缝铁麻布衬"
+    model: "bs3d_gear:feng_tie_ma_bu_chen"
+    slots { layer: "armor_body" bone: "chest" segment: "liner_body" }
+    slots { layer: "armor_body" bone: "l_upper_arm" segment: "liner_left_arm" }
+    slots { layer: "armor_body" bone: "r_upper_arm" segment: "liner_right_arm" }
+    asset { file: "models/FengTieMaBuChen.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:tie_bi_jia"
+  description_translation_key: "item.bs3d_gear.tie_bi_jia.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields {
+    id: "bs3d_gear:components"
+    json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":4,"id":"bs3d_gear:tie_bi_jia.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":200,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":9}}'
+  }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":3000}' }
+  wearable {
+    title: "铁臂甲"
+    model: "bs3d_gear:tie_bi_jia"
+    slots { layer: "armor_arms" bone: "l_upper_arm" segment: "guard_left_upper" }
+    slots { layer: "armor_arms" bone: "l_forearm" segment: "guard_left_lower" }
+    slots { layer: "armor_arms" bone: "r_upper_arm" segment: "guard_right_upper" }
+    slots { layer: "armor_arms" bone: "r_forearm" segment: "guard_right_lower" }
+    asset { file: "models/TieBiJia.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}

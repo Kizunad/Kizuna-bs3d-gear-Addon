@@ -9,7 +9,7 @@ import dev.kizuna.backpack3d.protocol.pb.VolumeProtocol.Placement;
 import dev.kizuna.backpack3d.server.PlayerAccount;
 import dev.kizuna.backpack3d.server.PlayerStorage;
 import dev.kizuna.backpack3d.service.TransferService;
-import dev.kizuna.bs3dgear.server.WarArmor;
+import dev.kizuna.bs3dgear.server.armor.GearArmor;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.Map;
@@ -31,15 +31,18 @@ import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
 
-/** 真实服务端入口验证防御、甲层互斥、拒绝原子性与生命周期。 */
+/** 真实服务端入口验证防御、甲层互斥、拒绝原子性与生命周期；战装数值改由物品组件登记后保持铁甲值。 */
 public final class GearArmorGameTest {
     private static final int IRON_HEAD = 2;
     private static final int IRON_BODY = 6;
     private static final int IRON_LEGS_AND_FEET = 7;
     private static final int IRON_SUIT = 15;
+    private static final int LINER = 4;
+    private static final int ARM_GUARD = 4;
     private static final int OTHER_ARMOR = 4;
     private static final int FIRST_MAIN_SLOT = 9;
     private static final int EQUIPMENT_COMMAND_OFFSET = 100;
@@ -47,7 +50,8 @@ public final class GearArmorGameTest {
     private static final Identifier OTHER_ID = Identifier.parse("gear_test:other_armor");
     private static final Map<String, Integer> EXPECTED = Map.of(
             "war_helm", IRON_HEAD, "war_chest", IRON_BODY,
-            "war_legs", IRON_LEGS_AND_FEET, "war_suit", IRON_SUIT);
+            "war_legs", IRON_LEGS_AND_FEET, "war_suit", IRON_SUIT, "feng_tie_ma_bu_chen", LINER,
+            "tie_bi_jia", ARM_GUARD);
     private static final TransferService TRANSFERS = new TransferService(stack -> Volumes.UNIT);
 
     @GameTest
@@ -62,8 +66,8 @@ public final class GearArmorGameTest {
                 }
                 var request = wear(player, type.id());
                 commit(player, request);
-                WarArmor.refresh(player);
-                WarArmor.refresh(player);
+                GearArmor.refresh(player);
+                GearArmor.refresh(player);
                 int expected = EXPECTED.getOrDefault(type.id().getPath(), 0);
                 armor(context, player, expected + OTHER_ARMOR);
                 takeOff(player);
@@ -128,6 +132,17 @@ public final class GearArmorGameTest {
 
     @GameTest
     public void saveReconnectAndRespawnRebuildOnlyCurrentArmor(GameTestHelper context) {
+        // BS3D 12-02 起 keepInventory 关着时身上穿戴物随死亡掉落；这里验的是复活后按留下的穿戴重算防御。
+        boolean previousKeep = keepInventory(context, true);
+        try {
+            rebuildOnlyCurrentArmor(context);
+        } finally {
+            keepInventory(context, previousKeep);
+        }
+        context.succeed();
+    }
+
+    private static void rebuildOnlyCurrentArmor(GameTestHelper context) {
         var original = new GearTestPlayer(context);
         var profile = original.player.getGameProfile();
         try (original) {
@@ -146,7 +161,13 @@ public final class GearArmorGameTest {
             takeOff(respawned);
             armor(context, respawned, 0);
         }
-        context.succeed();
+    }
+
+    static boolean keepInventory(GameTestHelper context, boolean value) {
+        var level = context.getLevel();
+        boolean previous = level.getGameRules().get(GameRules.KEEP_INVENTORY);
+        level.getGameRules().set(GameRules.KEEP_INVENTORY, value, level.getServer());
+        return previous;
     }
 
     @GameTest
@@ -249,7 +270,10 @@ public final class GearArmorGameTest {
     }
 
     static MoveRequest wear(ServerPlayer player, Identifier typeId) {
-        var stack = WearableItems.create(typeId);
+        return wear(player, WearableItems.create(typeId));
+    }
+
+    static MoveRequest wear(ServerPlayer player, ItemStack stack) {
         var type = WearableItems.definition(stack);
         player.setItemInHand(InteractionHand.MAIN_HAND, stack);
         var request = wearRequest(player, type.slots().getFirst().getLayer());
@@ -290,7 +314,7 @@ public final class GearArmorGameTest {
         }
     }
 
-    private static void armor(GameTestHelper context, ServerPlayer player, int expected) {
+    static void armor(GameTestHelper context, ServerPlayer player, int expected) {
         double actual = player.getAttributeValue(Attributes.ARMOR);
         context.assertTrue(actual == expected, "防御不符：" + actual + "，预期 " + expected);
         context.assertTrue(player.getAttributeValue(Attributes.ARMOR_TOUGHNESS) == 0, "铁甲韧性应为零");
@@ -312,7 +336,7 @@ public final class GearArmorGameTest {
         }
     }
 
-    private static Identifier id(String path) {
+    static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath("bs3d_gear", path);
     }
 }

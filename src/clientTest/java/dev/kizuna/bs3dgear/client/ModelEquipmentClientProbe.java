@@ -39,7 +39,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 /** 实际鼠标路由、网络事务和 GPU 截图共同验证模型穿脱。 */
 final class ModelEquipmentClientProbe {
     private static final int READY_TICKS = 4;
-    private static final int GEAR_COUNT = 14;
+    private static final int GEAR_COUNT = 16;
     private static final int SCROLL_TO_END_ROWS = 100;
     private static final long TIMEOUT_MILLIS = 600_000;
     private static final int HEAD_SLOT = PlayerSlots.armorSlot(EquipmentSlot.HEAD);
@@ -90,7 +90,7 @@ final class ModelEquipmentClientProbe {
         waitFor("协议就绪", module::ready);
         action("准备真实玩家", EquipmentProbeInventory::initialize);
         waitFor("创造模式同步", () -> Minecraft.getInstance().player.isCreative());
-        action("独立创造栏准确列出 14 件", this::creativeTab);
+        action("独立创造栏准确列出 16 件", this::creativeTab);
         waitFor("创造页实际选中 Gear", this::creativeSelected);
         capture("creative-tab");
         action("独立背包页", () -> {

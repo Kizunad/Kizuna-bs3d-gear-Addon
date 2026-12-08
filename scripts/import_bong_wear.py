@@ -54,6 +54,20 @@ DESCRIPTIONS = {
                  "One piece fills head, body, legs, feet and cloak; defends like a full iron set; "
                  "cannot be worn with vanilla armor"),
 }
+# 战装防御按原版铁甲给值，用原版物品组件登记；整件跨几个甲层时耐久按铁胸甲的一倍半。
+IRON_DURABILITY = {"war_helm": 165, "war_chest": 240, "war_legs": 360, "war_suit": 360}
+# 每件战装的护甲修饰：（修饰 id 后缀，原版槽组，数值）。头、胸单件挂 armor 槽组，由覆盖部位定落点；
+# 跨甲层的护腿、整套按槽组拆开，按部位护甲据此分到腿和脚，合计仍是铁甲值（护腿 7、整套 15）。
+IRON_ARMOR = {
+    "war_helm": [("armor", "armor", 2)],
+    "war_chest": [("armor", "armor", 6)],
+    "war_legs": [("armor_legs", "legs", 5), ("armor_feet", "feet", 2)],
+    "war_suit": [("armor_head", "head", 2), ("armor_body", "chest", 6),
+                 ("armor_legs", "legs", 5), ("armor_feet", "feet", 2)],
+}
+IRON_ENCHANTABILITY = 9
+# 不随 Bong 导入、由本仓自写的文字（护甲说明、零件提示），和导入文字一起写进语言文件。
+EXTRA_LANG = ROOT / "scripts/armor_lang.json"
 WAR_BINDINGS = {
     "armorHead": ("armor_head", "head"), "armorBody": ("armor_body", "chest"),
     "armorLeftArm": ("armor_body", "l_upper_arm"), "armorRightArm": ("armor_body", "r_upper_arm"),
@@ -61,6 +75,15 @@ WAR_BINDINGS = {
     "armorLeftBoot": ("armor_feet", "l_foot"), "armorRightBoot": ("armor_feet", "r_foot"),
     "cloak": ("cape", "chest"),
 }
+
+
+def war_components(item_id):
+    """原版组件 JSON：按槽组登记的护甲、耐久、铁锭修补、附魔能力。"""
+    modifiers = [{"type": "minecraft:armor", "amount": amount, "id": f"bs3d_gear:{item_id}.{suffix}",
+                  "operation": "add_value", "slot": slot} for suffix, slot, amount in IRON_ARMOR[item_id]]
+    return {"minecraft:attribute_modifiers": modifiers, "minecraft:max_damage": IRON_DURABILITY[item_id],
+            "minecraft:repairable": {"items": "minecraft:iron_ingot"},
+            "minecraft:enchantable": {"value": IRON_ENCHANTABILITY}}
 
 
 def json_text(value):
@@ -188,7 +211,8 @@ def adapt(original, item_id):
 def build_outputs():
     outputs, sources, languages = {}, [], {"zh_cn": {}, "en_us": {}}
     previews = []
-    catalog = ["# 固定版本 Bong 穿搭；几何为骨枢轴局部像素，所有装备当前只提供外观。", "version: 1"]
+    catalog = ["# 固定版本 Bong 穿搭；几何为骨枢轴局部像素。战装四件用 bs3d_gear:components 登记原版护甲组件，"
+               "其余只是外观。", "version: 1"]
     for (item_id, (name, blob, title)), english in zip(SOURCE_BLOBS.items(), ENGLISH, strict=True):
         path = source_path(item_id, name)
         model, bindings = adapt(read_source(path, blob), item_id)
@@ -197,7 +221,11 @@ def build_outputs():
         description_key = f"item.bs3d_gear.{item_id}.description"
         catalog.extend(["items {", f'  id: "bs3d_gear:{item_id}"',
                         f'  description_translation_key: "{description_key}"',
-                        '  creative_tab: "bs3d_gear:equipment"', "  wearable {",
+                        '  creative_tab: "bs3d_gear:equipment"'])
+        if item_id in IRON_ARMOR:
+            components = json.dumps(war_components(item_id), separators=(",", ":"))
+            catalog.append(f"  optional_fields {{ id: \"bs3d_gear:components\" json: '{components}' }}")
+        catalog.extend(["  wearable {",
                         f'    title: "{title}"', f'    model: "bs3d_gear:{item_id}"'])
         for b in bindings:
             catalog.append('    slots { layer: "%(layer)s" bone: "%(bone)s" segment: "%(segment)s" }' % b)
@@ -218,7 +246,12 @@ def build_outputs():
     outputs[RESOURCE / "bs3d/gear/items.txtpb"] = "\n".join(catalog) + "\n"
     outputs[RESOURCE / "bs3d/gear/sources.json"] = json_text({"repository": "Kizunad/Bong", "commit": SOURCE_REF,
                                                             "models": sources})
+    extra = json.loads(EXTRA_LANG.read_text(encoding="utf-8"))
     for locale, values in languages.items():
+        for key, value in extra[locale].items():
+            if key in values:
+                raise ValueError(f"自写文字与导入文字重键：{key}")
+            values[key] = value
         values["itemGroup.bs3d_gear.equipment"] = "Gear 装备" if locale == "zh_cn" else "Gear Equipment"
         outputs[RESOURCE / f"assets/bs3d_gear/lang/{locale}.json"] = json_text(values)
     outputs[ROOT / "docs/generated/rig-overlays.svg"] = preview_svg(previews)

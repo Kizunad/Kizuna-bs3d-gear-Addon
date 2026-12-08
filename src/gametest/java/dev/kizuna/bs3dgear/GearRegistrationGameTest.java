@@ -9,7 +9,7 @@ import net.minecraft.locale.Language;
 
 /** 同时验证专用服务端登记和世界数据加载后的真实物品组件。 */
 public final class GearRegistrationGameTest {
-    private static final int GEAR_COUNT = 14;
+    private static final int GEAR_COUNT = 16;
 
     @GameTest
     public void everyWearableIsARealNonContainerItem(GameTestHelper context) {

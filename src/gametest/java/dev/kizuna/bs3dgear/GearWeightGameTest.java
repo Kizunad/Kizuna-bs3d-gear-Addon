@@ -23,6 +23,8 @@ public final class GearWeightGameTest {
     private static final long COIN_BOX_GRAMS = 800;
     private static final long MOISTURE_GUARD_GRAMS = 100;
     private static final long WATER_SKIN_GRAMS = 400;
+    private static final long LINER_GRAMS = 4000;
+    private static final long ARM_GUARD_GRAMS = 3000;
 
     @GameTest(maxTicks = TEST_TIMEOUT)
     public void everyWearableCountsOnceAndUnequippingKeepsItsRealWeight(GameTestHelper context) {
@@ -33,15 +35,16 @@ public final class GearWeightGameTest {
             if (!type.id().getNamespace().equals("bs3d_gear")) {
                 continue;
             }
+            long grams = expectedWearableGrams(type.id().getPath());
             sequence.thenExecute(() -> GearArmorGameTest.wear(player, type.id()));
             sequence.thenIdle(REFRESH_TICKS);
             sequence.thenExecute(() -> {
-                reading(context, player, WeightRules.DEFAULT_UNIT_GRAMS);
+                reading(context, player, grams);
                 GearArmorGameTest.takeOff(player);
             });
             sequence.thenIdle(REFRESH_TICKS);
             sequence.thenExecute(() -> {
-                reading(context, player, WeightRules.DEFAULT_UNIT_GRAMS);
+                reading(context, player, grams);
                 player.getInventory().setItem(Inventory.SLOT_OFFHAND, ItemStack.EMPTY);
             });
         }
@@ -75,6 +78,17 @@ public final class GearWeightGameTest {
         var storage = (PlayerStorage) player;
         var next = storage.bs3d$getInventory().toBuilder().clearWorn().addWorn(worn).build();
         storage.bs3d$setInventory(next);
+    }
+
+    private static long expectedWearableGrams(String id) {
+        // 自制护甲在清单登记克数；导入的 Bong 穿搭还没定重量，走默认回退。
+        if (id.equals("feng_tie_ma_bu_chen")) {
+            return LINER_GRAMS;
+        }
+        if (id.equals("tie_bi_jia")) {
+            return ARM_GUARD_GRAMS;
+        }
+        return WeightRules.DEFAULT_UNIT_GRAMS;
     }
 
     private static long expectedContainerGrams(String id) {

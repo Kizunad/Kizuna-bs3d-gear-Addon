@@ -26,14 +26,14 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 
 /**
- * 十四件穿搭的生存来源：每件都有一份原版工作台配方，拿到主材料时进配方书。
+ * 十五件穿搭的生存来源：每件都有一份原版工作台配方，拿到主材料时进配方书。
  *
  * <p>配方和解锁进度都从真服务器加载的数据包里取，主材料读自进度本身，改料只改 JSON。</p>
  */
 public final class GearRecipeGameTest {
     private static final String NAMESPACE = "bs3d_gear";
     private static final String ADVANCEMENT_FOLDER = "recipes/combat/";
-    private static final int GEAR_COUNT = 14;
+    private static final int GEAR_COUNT = 16;
     private static final int GRID_SIDE = 3;
 
     @GameTest

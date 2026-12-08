@@ -1,0 +1,16 @@
+{
+  "zh_cn": {
+    "item.bs3d_gear.feng_tie_ma_bu_chen": "缝铁麻布衬",
+    "item.bs3d_gear.feng_tie_ma_bu_chen.description": "防御胜过皮甲、不及铁甲；只占身位，可配头盔护腿靴，不能和原版胸甲或别的身甲同穿",
+    "tooltip.bs3d_gear.piece_cap": "头身腿脚各处护身都有个顶，哪处叠多了再往上加也白穿",
+    "item.bs3d_gear.tie_bi_jia": "铁臂甲",
+    "item.bs3d_gear.tie_bi_jia.description": "护住两臂连手；只占臂位，可和身甲同穿"
+  },
+  "en_us": {
+    "item.bs3d_gear.feng_tie_ma_bu_chen": "Iron-Sewn Linen Liner",
+    "item.bs3d_gear.feng_tie_ma_bu_chen.description": "Defends better than leather, worse than iron; body layer only, pairs with helmets, leggings, and boots, and cannot be worn with a vanilla chestplate or other body armor",
+    "tooltip.bs3d_gear.piece_cap": "Head, body, legs, or feet only take so much armor; pile more onto the same spot and the rest won't block a thing",
+    "item.bs3d_gear.tie_bi_jia": "Iron Arm Guards",
+    "item.bs3d_gear.tie_bi_jia.description": "Guards both arms down to the hands; arm layer only, worn alongside body armor"
+  }
+}

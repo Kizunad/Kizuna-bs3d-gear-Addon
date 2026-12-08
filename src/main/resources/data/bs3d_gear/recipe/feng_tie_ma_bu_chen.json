@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:string",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    "W W",
+    "IWI",
+    "WSW"
+  ],
+  "result": {
+    "id": "bs3d_gear:feng_tie_ma_bu_chen"
+  }
+}

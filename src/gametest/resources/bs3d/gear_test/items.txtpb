@@ -1,0 +1,77 @@
+# 只在 GameTest 装入：验证零件按部位封顶、全身封顶和附魔部位的测试物品，没有模型。
+version: 1
+items {
+  id: "gear_test:wrist_guard"
+  description_translation_key: ""
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":1.5,"id":"gear_test:0","operation":"add_value","slot":"armor"},{"type":"minecraft:armor_toughness","amount":0.75,"id":"gear_test:1","operation":"add_value","slot":"armor"}],"minecraft:max_damage":100}' }
+  wearable {
+    title: "手腕测试零件"
+    model: "gear_test:wrist_guard"
+    slots { layer: "left_wrist" bone: "l_forearm" segment: "wrist_guard_0" }
+    slots { layer: "right_wrist" bone: "r_forearm" segment: "wrist_guard_1" }
+  }
+}
+items {
+  id: "gear_test:shoulder_guard"
+  description_translation_key: ""
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":1.5,"id":"gear_test:0","operation":"add_value","slot":"armor"}],"minecraft:max_damage":100}' }
+  wearable {
+    title: "右肩测试零件"
+    model: "gear_test:shoulder_guard"
+    slots { layer: "right_shoulder" bone: "r_upper_arm" segment: "shoulder_guard_0" }
+  }
+}
+items {
+  id: "gear_test:neck_guard"
+  description_translation_key: ""
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":1.5,"id":"gear_test:0","operation":"add_value","slot":"armor"},{"type":"minecraft:armor_toughness","amount":0.5,"id":"gear_test:1","operation":"add_value","slot":"armor"}],"minecraft:max_damage":100}' }
+  wearable {
+    title: "颈测试零件"
+    model: "gear_test:neck_guard"
+    slots { layer: "neck" bone: "chest" segment: "neck_guard_0" }
+  }
+}
+items {
+  id: "gear_test:eye_guard"
+  description_translation_key: ""
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":0.5,"id":"gear_test:0","operation":"add_value","slot":"armor"}],"minecraft:max_damage":100}' }
+  wearable {
+    title: "眼测试零件"
+    model: "gear_test:eye_guard"
+    slots { layer: "eyes" bone: "head" segment: "eye_guard_0" }
+  }
+}
+items {
+  id: "gear_test:face_guard"
+  description_translation_key: ""
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":0.75,"id":"gear_test:0","operation":"add_value","slot":"armor"}],"minecraft:max_damage":100}' }
+  wearable {
+    title: "面测试零件"
+    model: "gear_test:face_guard"
+    slots { layer: "face" bone: "head" segment: "face_guard_0" }
+  }
+}
+items {
+  id: "gear_test:foot_guard"
+  description_translation_key: ""
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":0.5,"id":"gear_test:0","operation":"add_value","slot":"armor"}],"minecraft:max_damage":100}' }
+  wearable {
+    title: "脚测试零件"
+    model: "gear_test:foot_guard"
+    slots { layer: "left_foot" bone: "l_foot" segment: "foot_guard_0" }
+    slots { layer: "right_foot" bone: "r_foot" segment: "foot_guard_1" }
+  }
+}
+items {
+  id: "gear_test:heavy_suit"
+  description_translation_key: ""
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":6,"id":"gear_test:armor_head","operation":"add_value","slot":"head"},{"type":"minecraft:armor","amount":10,"id":"gear_test:armor_body","operation":"add_value","slot":"chest"},{"type":"minecraft:armor","amount":8,"id":"gear_test:armor_legs","operation":"add_value","slot":"legs"},{"type":"minecraft:armor","amount":6,"id":"gear_test:armor_feet","operation":"add_value","slot":"feet"},{"type":"minecraft:armor_toughness","amount":5,"id":"gear_test:toughness_head","operation":"add_value","slot":"head"},{"type":"minecraft:armor_toughness","amount":5,"id":"gear_test:toughness_body","operation":"add_value","slot":"chest"},{"type":"minecraft:armor_toughness","amount":5,"id":"gear_test:toughness_legs","operation":"add_value","slot":"legs"},{"type":"minecraft:armor_toughness","amount":5,"id":"gear_test:toughness_feet","operation":"add_value","slot":"feet"},{"type":"minecraft:knockback_resistance","amount":0.4,"id":"gear_test:kb","operation":"add_value","slot":"armor"}],"minecraft:max_damage":100}' }
+  wearable {
+    title: "超额测试全甲"
+    model: "gear_test:heavy_suit"
+    slots { layer: "armor_head" bone: "head" segment: "heavy_suit_0" }
+    slots { layer: "armor_body" bone: "chest" segment: "heavy_suit_1" }
+    slots { layer: "armor_legs" bone: "l_thigh" segment: "heavy_suit_2" }
+    slots { layer: "armor_feet" bone: "l_foot" segment: "heavy_suit_3" }
+  }
+}

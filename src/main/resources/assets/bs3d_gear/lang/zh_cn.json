@@ -6,7 +6,7 @@
   "item.bs3d_gear.cu_bu_mian_jin": "粗布面巾",
   "item.bs3d_gear.cu_bu_mian_jin.description": "蒙在脸上，只是外观",
   "item.bs3d_gear.cu_ma_dou_peng": "粗麻斗篷",
-  "item.bs3d_gear.cu_ma_dou_peng.description": "粗麻织的斗篷披在背后，布料粗硬透风，山野赶路的人常拿来挡些尘土。说到底只是外观，护不住身子。",
+  "item.bs3d_gear.cu_ma_dou_peng.description": "披在背后，只是外观",
   "item.bs3d_gear.gu_pian_jian_jia": "骨片肩甲",
   "item.bs3d_gear.gu_pian_jian_jia.description": "戴在左肩，只是外观",
   "item.bs3d_gear.ku_cao_guo_jiao": "枯草裹脚",
@@ -24,8 +24,13 @@
   "item.bs3d_gear.war_legs": "战裙与战靴",
   "item.bs3d_gear.war_legs.description": "按铁护腿加铁靴子算防御；不能和原版护腿、靴子同穿",
   "item.bs3d_gear.war_cloak": "战披风",
-  "item.bs3d_gear.war_cloak.description": "厚实垂坠的披风披在背后，边角都已磨损，一看便是军旅里常穿的那种。防身本就全算在铠甲上，这披风只是外观。",
+  "item.bs3d_gear.war_cloak.description": "披在背后，只是外观",
   "item.bs3d_gear.war_suit": "战装套装",
   "item.bs3d_gear.war_suit.description": "一件占满头、身、腿、脚和披风，按整套铁甲算防御；不能和原版盔甲同穿",
+  "item.bs3d_gear.feng_tie_ma_bu_chen": "缝铁麻布衬",
+  "item.bs3d_gear.feng_tie_ma_bu_chen.description": "防御胜过皮甲、不及铁甲；只占身位，可配头盔护腿靴，不能和原版胸甲或别的身甲同穿",
+  "tooltip.bs3d_gear.piece_cap": "头身腿脚各处护身都有个顶，哪处叠多了再往上加也白穿",
+  "item.bs3d_gear.tie_bi_jia": "铁臂甲",
+  "item.bs3d_gear.tie_bi_jia.description": "护住两臂连手；只占臂位，可和身甲同穿",
   "itemGroup.bs3d_gear.equipment": "Gear 装备"
 }

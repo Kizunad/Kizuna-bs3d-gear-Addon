@@ -1,4 +1,4 @@
-# 固定版本 Bong 穿搭；几何为骨枢轴局部像素，所有装备当前只提供外观。
+# 固定版本 Bong 穿搭；几何为骨枢轴局部像素。战装四件用 bs3d_gear:components 登记原版护甲组件，其余只是外观。
 version: 1
 items {
   id: "bs3d_gear:can_bu_tou_jin"
@@ -139,6 +139,7 @@ items {
   id: "bs3d_gear:war_helm"
   description_translation_key: "item.bs3d_gear.war_helm.description"
   creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":2,"id":"bs3d_gear:war_helm.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":165,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":9}}' }
   wearable {
     title: "战盔"
     model: "bs3d_gear:war_helm"
@@ -151,6 +152,7 @@ items {
   id: "bs3d_gear:war_chest"
   description_translation_key: "item.bs3d_gear.war_chest.description"
   creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":6,"id":"bs3d_gear:war_chest.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":240,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":9}}' }
   wearable {
     title: "战甲"
     model: "bs3d_gear:war_chest"
@@ -165,6 +167,7 @@ items {
   id: "bs3d_gear:war_legs"
   description_translation_key: "item.bs3d_gear.war_legs.description"
   creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":5,"id":"bs3d_gear:war_legs.armor_legs","operation":"add_value","slot":"legs"},{"type":"minecraft:armor","amount":2,"id":"bs3d_gear:war_legs.armor_feet","operation":"add_value","slot":"feet"}],"minecraft:max_damage":360,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":9}}' }
   wearable {
     title: "战裙与战靴"
     model: "bs3d_gear:war_legs"
@@ -192,6 +195,7 @@ items {
   id: "bs3d_gear:war_suit"
   description_translation_key: "item.bs3d_gear.war_suit.description"
   creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":2,"id":"bs3d_gear:war_suit.armor_head","operation":"add_value","slot":"head"},{"type":"minecraft:armor","amount":6,"id":"bs3d_gear:war_suit.armor_body","operation":"add_value","slot":"chest"},{"type":"minecraft:armor","amount":5,"id":"bs3d_gear:war_suit.armor_legs","operation":"add_value","slot":"legs"},{"type":"minecraft:armor","amount":2,"id":"bs3d_gear:war_suit.armor_feet","operation":"add_value","slot":"feet"}],"minecraft:max_damage":360,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":9}}' }
   wearable {
     title: "战装套装"
     model: "bs3d_gear:war_suit"

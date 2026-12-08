@@ -2,7 +2,7 @@
 
 Minecraft 26.2 / Fabric / Java 25 的穿搭附属。物品、穿脱、层冲突、保存和公开外观同步复用 Backpack and Storage 3D；本仓负责 Bong 穿搭资产、物品模型、PA 刚性绑定和原版模型回退。
 
-当前包含 G2 服务端接线：War 按实际 BS3D 甲层覆盖应用铁甲防御，与原版同区装备双向互斥；Weights 统计每个实际穿搭栈一次并提供有效负重。披风、头巾尾、项链和腰带挂件均保持静态。
+当前包含 G2 服务端接线：穿戴物的护甲、韧性、击退抗性、耐久、修补、附魔用原版物品组件登记（见下文「护甲数据」），战装四件按铁甲给值，与原版同区装备双向互斥；Weights 统计每个实际穿搭栈一次并提供有效负重。披风、头巾尾、项链和腰带挂件均保持静态。
 
 ## 安装与物品
 
@@ -10,7 +10,7 @@ Minecraft 26.2 / Fabric / Java 25 的穿搭附属。物品、穿脱、层冲突�
 - 客户端还需 BS3D client、Inventory UI client/server、owo 及各自依赖；专用服务端需 BS3D server 和 Inventory UI server。Fabric API 两端必需。
 - Players Animation 必装（`fabric.mod.json` 的 `depends`）。穿搭按当前实体的 `EntityFrame` 跟随骨骼；该实体这一帧没有 PA 帧时使用原版 `ModelPart`。生产 JAR 不内嵌 PA。
 - 不与旧 `kpa_bs3d_swing` 同装，清单明确拒绝重复挂接。合并边界见 [迁移说明](docs/migration.md)。
-- 生存里在工作台用原版材料合成 14 件正式装备，背包里第一次进了主材料时配方书解锁，见下文「合成配方」；也可在独立的 **Gear 装备** 创造栏取得。将手中或容器内装备拖到 BS3D 人物模型即可穿戴；右键模型打开“脱掉 XXX”列表，选择后取回合法原版主背包槽位。独立背包页、工作台和安装新版 Vanilla Addon 后的原版菜单共用交互，满背包等拒绝保留原物品。
+- 生存里在工作台用原版材料合成 16 件正式装备，背包里第一次进了主材料时配方书解锁，见下文「合成配方」；也可在独立的 **Gear 装备** 创造栏取得。将手中或容器内装备拖到 BS3D 人物模型即可穿戴；右键模型打开“脱掉 XXX”列表，选择后取回合法原版主背包槽位。独立背包页、工作台和安装新版 Vanilla Addon 后的原版菜单共用交互，满背包等拒绝保留原物品。
 
 | 物品 ID（`bs3d_gear:`） | 外观 / 层 |
 |---|---|
@@ -28,8 +28,46 @@ Minecraft 26.2 / Fabric / Java 25 的穿搭附属。物品、穿脱、层冲突�
 | `war_legs` | 战裙与战靴 / armor_legs + armor_feet |
 | `war_cloak` | 战披风 / cape |
 | `war_suit` | 战装组合模型 / 四个甲层 + cape，原子占用 |
+| `feng_tie_ma_bu_chen` | 缝铁麻布衬 / armor_body，胸与双上臂拆段；护甲数据样品，模型由 `scripts/make_armor_models.py` 生成 |
+| `tie_bi_jia` | 铁臂甲 / armor_arms，左右上臂、左右前臂四段（前臂段带手背护板）；模型由 `scripts/make_armor_models.py` 生成 |
 
-普通外观实际为 9 件。原挑选文档的“gear 11 件”包含已移交 BS3D 的枯藤腰带和未选骨灯挂杆；加 War 五个选定源模型后，本仓共 14 件。WarChest 属于 War 套；WarSuit 保留所选组合模型，与其单件因相同占层互斥。
+普通外观实际为 9 件。原挑选文档的“gear 11 件”包含已移交 BS3D 的枯藤腰带和未选骨灯挂杆；加 War 五个选定源模型后为 14 件；再加自制的缝铁麻布衬、铁臂甲，本仓共 16 件。WarChest 属于 War 套；WarSuit 保留所选组合模型，与其单件因相同占层互斥。
+
+## 护甲数据
+
+穿戴物在 BS3D 物品清单里加一条 `optional_fields { id: "bs3d_gear:components" json: '…' }`，JSON 就是原版物品组件的写法，只收四种：
+
+- `minecraft:attribute_modifiers`：槽组写 `armor`，属性只能是 `minecraft:armor`、`minecraft:armor_toughness`、`minecraft:knockback_resistance`，运算只能是 `add_value`；
+- `minecraft:max_damage`：耐久；
+- `minecraft:repairable`：铁砧修补材料；
+- `minecraft:enchantable`：附魔能力。能上哪些附魔照原版看物品标签，物品要进 `data/minecraft/tags/item/enchantable/` 下对应部位的 `head_armor`、`chest_armor`、`leg_armor`、`foot_armor`（这四个合起来就是 `armor`），有耐久的再进 `durability`。
+
+写法不对或用了别的组件，启动时整份拒绝。重量照 Weights 另加 `optional_fields { id: "bs3d_weights:weight" json: '{"grams":4000}' }`。别的附属（鬼市、城镇商人）在自己的清单里这样登记即可，不改 Gear 代码。
+
+部位不用另写，从物品声明的层推：占了任一甲层（`armor_head`、`armor_body`、`armor_arms`、`armor_legs`、`armor_feet`）的是「甲」，只占外观层的是「零件」。零件归部位：头（head、eyes、face）、身（neck、cape）、臂（左右肩、左右腕）、腿（左右腿）、脚（左右脚）。带护甲的零件，外观层必须同属一个部位，且不能给击退抗性。臂甲没有原版槽，附魔按胸甲算（进 `chest_armor` 标签）。
+
+装了 Damage（硬依赖）时，挨打按命中部位读 `GearArmor.parts` 和 `GearArmor.span`，经 `GearDamageArmor` 交给 Damage 结算：
+
+- 头、身、腿、脚：该部位的读数；Gear 在这部位只有零件时，原版槽里那件照样算进去。
+- 颈：Damage 把颈归头槽。颈零件（护颈、挂在颈上的护心镜）归身组、按身的上限封顶，颈挨打时再加在头的读数上；头挨打不算颈零件。
+- 上臂：臂甲加肩零件。没有臂甲时由身甲加肩零件保护；有臂甲时取臂甲和身甲两边较强的一边，戴臂甲不会让上臂变弱。
+- 前臂和手：臂甲加腕零件；都没有时不受保护（身甲不护前臂和手）。
+- 臂的零件上限按段各自套：上臂的肩零件、前臂的腕零件各自不过 `piece_armor.arms`。界面读的整条臂 `parts().get(ARMS)` 是肩、腕零件合起来封顶，所以单段读数不会超过整条臂。
+
+相加：甲全额计入；零件按部位合计后封顶，零件韧性全身合计封顶；全身护甲、韧性最后再封顶。上限在服务端 `config/bs3d_gear/armor.json`，不存在时按默认值写出，改后重启生效：
+
+| 键 | 默认 | 含义 |
+|---|---|---|
+| `piece_armor.head` / `body` / `arms` / `legs` / `feet` | 1 / 2 / 2 / 1 / 1 | 该部位零件护甲合计上限 |
+| `piece_toughness` | 1 | 零件韧性全身合计上限 |
+| `total_armor` | 24 | 全身护甲上限 |
+| `total_toughness` | 14 | 全身韧性上限 |
+
+带护甲的零件，物品提示里统一加一句「同部位叠多了白穿」的提醒（`tooltip.bs3d_gear.piece_cap`）。
+
+挨打时，身上有耐久的穿戴物照原版护甲的算法掉耐久（每 4 点伤害 1 点，至少 1 点，耐久附魔照算），碎了从层上卸下销毁，播碎裂声和碎屑。保护、火焰保护、爆炸保护、弹射物保护、摔落保护和荆棘把身上穿戴物也算进去；一件穿戴物覆盖几个部位也只算一次，附魔看它覆盖的部位里有没有对得上的槽（摔落保护只认脚）。经验修补只修原版装备槽里的东西，身上穿戴物要脱下来拿在手里才修得到。
+
+战装四件的组件由 `scripts/import_bong_wear.py` 生成进 `items.txtpb`，护甲值与原来按铁甲算的一样（战盔 2、战甲 6、战裙与战靴 7、战装套装 15），耐久单件照同部位铁甲、跨几个甲层的照铁胸甲一倍半，铁锭修补。物品默认组件在启动时生成，旧存档里的战装没有存这几项，读出来就是新的默认值。
 
 ## 合成配方
 
@@ -50,6 +88,8 @@ Minecraft 26.2 / Fabric / Java 25 的穿搭附属。物品、穿脱、层冲突�
 | 战甲 | `bs3d_gear:war_chest` | `ILI` / `III` / `III`；I 铁锭，L 皮革 | 铁锭 |
 | 战裙与战靴 | `bs3d_gear:war_legs` | `IBI` / `I·I` / `L·L`；I 铁锭，B 铁块，L 皮革 | 铁锭 |
 | 战披风 | `bs3d_gear:war_cloak` | `N·N` / `WWW` / `WWW`；N 铁粒，W 任意羊毛 | 任意羊毛 |
+| 缝铁麻布衬 | `bs3d_gear:feng_tie_ma_bu_chen` | `W·W` / `IWI` / `WSW`；W 任意羊毛，I 铁锭，S 线 | 铁锭 |
+| 铁臂甲 | `bs3d_gear:tie_bi_jia` | `I·I` / `L·L` / `I·I`；I 铁锭，L 皮革 | 铁锭 |
 | 战装套装 | `bs3d_gear:war_suit` | 无序：战盔 + 战甲 + 战裙与战靴 + 战披风 | 战甲 |
 
 `GearRecipeGameTest` 在真服务器加载数据包后逐件检查：同名配方存在；用配方每格的第一种材料摆满工作台，原版选中的就是这份配方并产出本物品；解锁进度存在、发这份配方；新玩家背包里进了进度写的主材料后配方书里出现它。随本仓 `runGametest` 一起跑。
@@ -64,7 +104,9 @@ python3 "scripts/import_bong_wear.py" --check
 python3 -m unittest discover -s "scripts/tests"
 ```
 
-脚本生成 14 个 `.bbmodel`、穿戴清单、物品入口/展示模型、中英翻译、来源记录及 [骨枢轴叠加三视图](docs/generated/rig-overlays.svg)。不要手改生成文件。
+脚本生成 14 个 `.bbmodel`、穿戴清单、物品入口/展示模型、中英翻译、来源记录及 [骨枢轴叠加三视图](docs/generated/rig-overlays.svg)。不随 Bong 导入的文字（自制护甲的名字、说明、零件提示）写在 `scripts/armor_lang.json`，由导入脚本并进语言文件。不要手改生成文件。
+
+自制护甲（缝铁麻布衬、铁臂甲）不走 Bong 导入：`scripts/make_armor_models.py` 按脚本里写的方块和配色生成 `.bbmodel`（贴图内嵌）和物品模型 JSON，`--check` 核对是否漂移；物品登记在手写的 `bs3d/gear/armor.txtpb`。
 
 gear 沿 X 镜像，包含旋转和逐面 UV；War 不镜像。每个顶层段减去 `rig.json` 中的骨枢轴。渲染使用 PA 全局姿态增量 × 骨枢轴 × 像素转换；PA 帧已含原版姿态，不再重复乘原版部件。回退只用对应部件矩阵加枢轴差值。世界渲染和物品预览共用分段校验；错误覆盖只停用该件，重载后按新资源实例恢复。
 

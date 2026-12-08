@@ -58,7 +58,7 @@ public final class GearClientTestRunner implements ClientModInitializer {
             started = System.currentTimeMillis();
         }
         if (System.currentTimeMillis() - started > TIMEOUT_MILLIS) {
-            throw new IllegalStateException("截图验收超时");
+            throw new IllegalStateException("截图验收超时：" + (preview == null ? "启动或资源重载" : scenes.get(index).name()));
         }
         if (preview == null) {
             if (client.level == null || client.player == null || client.gui.overlay() != null) {
@@ -108,6 +108,8 @@ public final class GearClientTestRunner implements ClientModInitializer {
             return;
         }
         var scene = scenes.get(index);
+        // 超时按每一步计：启动加重载算一步，之后每个场景各算一步；软件渲染下单张约 8 秒，总时限会随场景数被吃光。
+        started = System.currentTimeMillis();
         preview = new GearPreview(scene.type(), scene.mode(), scene.companions());
         client.gui.setScreen(preview);
     }

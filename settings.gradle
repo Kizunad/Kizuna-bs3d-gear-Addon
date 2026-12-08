@@ -18,3 +18,10 @@ kizunaWorkspace.includeSource('bs3d-vanilla', [server: 'dev.kizuna.bs3d.vanilla:
                                            client: 'dev.kizuna.bs3d.vanilla:client'])
 kizunaWorkspace.includeSource('bs3d-pocket', [server: 'dev.kizuna.bs3d.pocket:server',
                                           client: 'dev.kizuna.bs3d.pocket:client'])
+// GameTest 读 Damage 的身体快照（BodyMessages）要 Framework 的协议类；运行时由完整装配装入。
+kizunaWorkspace.includeSource('framework', [client: 'local.meridian:client', server: 'local.meridian:server'])
+// 甲按部位交给 Damage 的命中结算（GearDamageArmor），Damage 以源码组合，编译与开发运行解析为同一组件。
+kizunaWorkspace.includeSource('vanilla-damage', [
+        fabric: 'dev.kizuna.meridian.vanilla:fabric',
+        server: 'dev.kizuna.meridian.vanilla:server'
+])
