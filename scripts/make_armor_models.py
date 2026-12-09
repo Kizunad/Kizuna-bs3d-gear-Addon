@@ -17,35 +17,47 @@ RESOURCE = ROOT / "src/main/resources"
 NAMESPACE = uuid.UUID("6f1f0a52-6a43-4b3c-9d8e-2f4a1c7b5e30")
 TEXTURE_SIZE = 64
 
-# 贴图分区：(左, 上, 右, 下)，单位为贴图像素。
-LINEN = (0, 0, 32, 32)
-IRON = (32, 0, 48, 16)
-BAND = (32, 16, 48, 24)
-STITCH = (48, 0, 64, 16)
-ARM_IRON = (48, 16, 64, 32)
-LEATHER = (32, 24, 48, 32)
+# 缝铁麻布衬：布面甲。厚麻布衬里竖向绗缝，胸腹、后背各三排小铁片缝在布上，片间露布；
+# 贴身一层（比躯干大 0.5），领口、下摆一圈包边；两肩垂一片短披膊盖住上臂上部，压在铁臂甲护肩里面；
+# 下摆续到胯，前后各两片摆片挂在大腿骨上跟腿走，两侧开衩。坐标为绑定骨枢轴局部像素，胸骨 −z 朝前。
+PLATE_COLUMNS = ((-4.4, -1.8), (-1.3, 1.3), (1.8, 4.4))
+PLATE_ROWS = ((1.0, 3.0), (-2.3, -0.3), (-5.6, -3.6))
+LINER_BODY = [
+    ("body", [-4.5, -8.0, -2.5], [4.5, 4.3, 2.5], "quilt"),
+    ("collar", [-3.0, 3.5, -2.8], [3.0, 4.4, 2.8], "binding"),
+    ("hem", [-4.7, -8.0, -2.7], [4.7, -7.1, 2.7], "binding"),
+] + [
+    (f"plate_{side}_{row}{column}", [x0, y0, z0], [x1, y1, z1], "plate")
+    for side, (z0, z1) in (("front", (-2.8, -2.5)), ("back", (2.5, 2.8)))
+    for row, (y0, y1) in enumerate(PLATE_ROWS)
+    for column, (x0, x1) in enumerate(PLATE_COLUMNS)
+]
+LINER_SHOULDER_LEFT = [
+    ("spaulder", [-1.0, 0.4, -2.5], [3.5, 2.4, 2.5], "quilt"),
+    ("spaulder_hem", [-1.0, -0.3, -2.75], [3.75, 0.7, 2.75], "binding"),
+]
+LINER_TASSET_LEFT = [
+    ("tasset_front", [-1.85, -3.2, -2.65], [2.3, 0.5, -2.1], "skirt"),
+    ("tasset_back", [-1.85, -3.2, 2.1], [2.3, 0.5, 2.65], "skirt"),
+]
 
-# 缝铁麻布衬：麻布夹袄，胸前两排、背后一块缝上的铁片，下摆和领口一圈深色布边，两肩各一片护肩铁。
+
+def sided(cubes, side):
+    """左边的块按 x 镜像成右边，块名加左右前缀。"""
+    if side == "left":
+        return [(f"left_{name}", low, high, material) for name, low, high, material in cubes]
+    return [(f"right_{name}", [-high[0], low[1], low[2]], [-low[0], high[1], high[2]], material)
+            for name, low, high, material in cubes]
+
+
 LINER = {
     "id": "feng_tie_ma_bu_chen",
     "file": "FengTieMaBuChen",
-    "segments": [
-        ("liner_body", "chest", [
-            ("torso", [-4.4, -7.6, -2.4], [4.4, 4.1, 2.4], LINEN),
-            ("plates_front_upper", [-3.2, -0.6, -2.65], [3.2, 3.2, -2.4], IRON),
-            ("plates_front_lower", [-3.2, -5.2, -2.65], [3.2, -1.2, -2.4], IRON),
-            ("plates_back", [-3.2, -5.2, 2.4], [3.2, 3.2, 2.65], IRON),
-            ("hem", [-4.6, -8.0, -2.6], [4.6, -6.9, 2.6], BAND),
-            ("collar", [-2.4, 3.8, -2.6], [2.4, 4.5, 2.6], BAND),
-        ]),
-        ("liner_left_arm", "l_upper_arm", [
-            ("sleeve_left", [-1.3, -2.6, -2.35], [3.35, 2.35, 2.35], STITCH),
-            ("shoulder_plate_left", [-0.6, 1.0, -2.6], [3.6, 2.6, 2.6], IRON),
-        ]),
-        ("liner_right_arm", "r_upper_arm", [
-            ("sleeve_right", [-3.35, -2.6, -2.35], [1.3, 2.35, 2.35], STITCH),
-            ("shoulder_plate_right", [-3.6, 1.0, -2.6], [0.6, 2.6, 2.6], IRON),
-        ]),
+    "painter": "liner",
+    "segments": [("liner_body", "chest", LINER_BODY)] + [
+        (f"liner_{side}_arm", f"{side[0]}_upper_arm", sided(LINER_SHOULDER_LEFT, side)) for side in ("left", "right")
+    ] + [
+        (f"liner_{side}_tasset", f"{side[0]}_thigh", sided(LINER_TASSET_LEFT, side)) for side in ("left", "right")
     ],
 }
 
@@ -92,7 +104,7 @@ def mirrored(cubes, side):
 ARM_GUARD = {
     "id": "tie_bi_jia",
     "file": "TieBiJia",
-    "painted": True,
+    "painter": "arm_guard",
     "segments": [
         (f"guard_{side}_{span}", bone if side == "left" else "r" + bone[1:], mirrored(cubes, side))
         for side in ("left", "right") for span, bone, cubes in ARM_GUARD_LEFT
@@ -120,53 +132,7 @@ def shade(color, amount):
     return tuple(max(0, min(255, round(channel + amount))) for channel in color)
 
 
-def texel(x, y):
-    """按分区画麻布、铁片、布边、衣袖、臂甲铁和皮带的像素。"""
-    if x < 32:
-        # 麻布：斜向绗线，粗纱纹理。
-        base = (205, 187, 148)
-        if (x + y) % 6 == 0 or (x - y) % 6 == 0:
-            base = (160, 140, 104)
-        return shade(base, noise(x, y, 1) * 10)
-    if y < 16 and x < 48:
-        # 铁片：四片拼成，片边暗、四角铆钉亮。
-        local_x, local_y = (x - 32) % 8, y % 8
-        base = (122, 128, 134)
-        if local_x in (0, 7) or local_y in (0, 7):
-            base = (78, 84, 90)
-        if local_x in (1, 6) and local_y in (1, 6):
-            base = (205, 210, 214)
-        return shade(base, noise(x, y, 2) * 8)
-    if y < 16:
-        # 衣袖：同一块麻布，横向缝线。
-        base = (196, 178, 140)
-        if y % 4 == 0:
-            base = (150, 130, 96)
-        return shade(base, noise(x, y, 3) * 10)
-    if x >= 48 and y < 32:
-        # 臂甲铁：比衬甲铁片深一档，横向叠瓦，每片下缘一道亮边。
-        base = (96, 102, 110)
-        if y % 4 == 3:
-            base = (168, 174, 180)
-        elif y % 4 == 0:
-            base = (64, 68, 74)
-        return shade(base, noise(x, y, 5) * 7)
-    if 24 <= y < 32 and x < 48:
-        # 皮带：熟皮褐色，两侧压边。
-        base = (122, 84, 52)
-        if y in (24, 31):
-            base = (82, 54, 32)
-        return shade(base, noise(x, y, 6) * 8)
-    if y < 24 and x < 48:
-        # 布边：深褐色，中间一行针脚。
-        base = (101, 76, 50)
-        if y == 20 and x % 3 == 0:
-            base = (196, 178, 140)
-        return shade(base, noise(x, y, 4) * 6)
-    return (0, 0, 0, 0)
-
-
-def png_bytes(pixel=texel, width=TEXTURE_SIZE, height=TEXTURE_SIZE):
+def png_bytes(pixel, width=TEXTURE_SIZE, height=TEXTURE_SIZE):
     rows = []
     for y in range(height):
         row = bytearray([0])
@@ -184,7 +150,7 @@ def png_bytes(pixel=texel, width=TEXTURE_SIZE, height=TEXTURE_SIZE):
     return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IDAT", body) + chunk(b"IEND", b"")
 
 
-# ---- 逐面贴图（铁臂甲）：每个面在贴图上占自己的一格，按材料和朝向画。 ----
+# ---- 逐面贴图：每个面在贴图上占自己的一格，按材料和朝向画。 ----
 
 # BS3D ModelAsset 每面四个角点的编号（第 0 位 x、第 1 位 y、第 2 位 z 取 to）。
 BS3D_FACE_VERTICES = {"west": (0, 4, 6, 2), "east": (5, 1, 3, 7), "north": (1, 0, 2, 3),
@@ -316,26 +282,68 @@ def layout_faces(spec):
     return rects
 
 
+LINEN_LIGHT = (198, 179, 138)
+LINEN_BASE = (172, 152, 112)
+LINEN_SEAM = (128, 110, 78)
+LINEN_UNDER = (112, 96, 68)
+BINDING_LIGHT = (124, 95, 64)
+BINDING_BASE = (98, 74, 49)
+BINDING_DARK = (70, 52, 34)
+BINDING_STITCH = (162, 136, 96)
+
+
+def paint_liner(material, face, x, y, width, height, seed):
+    """缝铁麻布衬：平涂，不加抖动。光从上方来：顶面最亮、底面最暗，侧面按行分档。"""
+    side = face not in ("up", "down")
+    if material == "plate":
+        if face == "up":
+            return IRON_LIGHT
+        if face == "down":
+            return IRON_DEEP
+        if width < 3 or height < 2:
+            return IRON_DARK  # 铁片的薄边
+        # 小铁片：四角铆钉；上行受光，下行背光。
+        top = y == 0
+        if x in (0, width - 1):
+            return IRON_HI if top else IRON_LIGHT
+        return IRON_MID if top else IRON_SHADE
+    if material == "binding":
+        if face == "up":
+            return BINDING_LIGHT
+        if face == "down":
+            return BINDING_DARK
+        return BINDING_STITCH if x % 3 == 1 else BINDING_BASE  # 包边：一行针脚
+    # 麻布：竖向绗缝，每三格一道缝线，缝线左边一格是鼓起受光的一道。
+    if face == "down":
+        return LINEN_UNDER
+    if material == "skirt" and side and y == height - 1:
+        return BINDING_BASE  # 摆片下缘包边
+    if x % 3 == 2:
+        return LINEN_SEAM
+    return LINEN_LIGHT if x % 3 == 0 else LINEN_BASE
+
+
+PAINTERS = {"arm_guard": paint_texel, "liner": paint_liner}
+
+
 def painted_texture(spec, rects):
     materials = {name: material for _, _, cubes in spec["segments"] for name, _, _, material in cubes}
+    painter = PAINTERS[spec["painter"]]
     pixels = {}
     for index, ((name, face), (x0, y0, width, height)) in enumerate(sorted(rects.items())):
         for y in range(height):
             for x in range(width):
-                pixels[(x0 + x, y0 + y)] = paint_texel(materials[name], face, x, y, width, height, index + 7)
+                pixels[(x0 + x, y0 + y)] = painter(materials[name], face, x, y, width, height, index + 7)
     return png_bytes(lambda x, y: pixels.get((x, y), (0, 0, 0, 0)))
 
 
-def cube(model_id, name, low, high, region, rects=None):
-    if rects is None:
-        faces = {face: {"uv": list(region), "texture": 0} for face in FACES}
-    else:
-        faces = {}
-        for face in FACES:
-            coords, rotation = face_uv(face, rects[(name, face)])
-            faces[face] = {"uv": coords, "texture": 0}
-            if rotation:
-                faces[face]["rotation"] = rotation
+def cube(model_id, name, low, high, rects):
+    faces = {}
+    for face in FACES:
+        coords, rotation = face_uv(face, rects[(name, face)])
+        faces[face] = {"uv": coords, "texture": 0}
+        if rotation:
+            faces[face]["rotation"] = rotation
     center = [round((a + b) / 2, 6) for a, b in zip(low, high)]
     return {"name": name, "box_uv": False, "rescale": False, "locked": False, "render_order": "default",
             "allow_mirror_modeling": True, "type": "cube", "uuid": stable_uuid(model_id, name),
@@ -343,16 +351,16 @@ def cube(model_id, name, low, high, region, rects=None):
 
 
 def bbmodel(spec):
-    rects = layout_faces(spec) if spec.get("painted") else None
+    rects = layout_faces(spec)
     elements, outliner = [], []
     for segment, _, cubes in spec["segments"]:
-        made = [cube(spec["id"], *entry, rects=rects) for entry in cubes]
+        made = [cube(spec["id"], name, low, high, rects) for name, low, high, _ in cubes]
         elements.extend(made)
         outliner.append({"name": segment, "origin": [0, 0, 0], "rotation": [0, 0, 0], "color": 0,
                          "uuid": stable_uuid(spec["id"], segment), "export": True, "mirror_uv": False,
                          "isOpen": True, "locked": False, "visibility": True, "autouv": 0,
                          "children": [c["uuid"] for c in made]})
-    png = painted_texture(spec, rects) if rects else png_bytes()
+    png = painted_texture(spec, rects)
     source = "data:image/png;base64," + base64.b64encode(png).decode()
     texture = {"name": spec["id"] + ".png", "namespace": "bs3d_gear", "id": "0",
                "width": TEXTURE_SIZE, "height": TEXTURE_SIZE, "uv_width": TEXTURE_SIZE,

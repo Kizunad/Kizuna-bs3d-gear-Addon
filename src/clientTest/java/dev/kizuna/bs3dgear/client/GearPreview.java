@@ -45,6 +45,7 @@ final class GearPreview extends Screen {
     private final GearRenderer renderer = new GearRenderer(GearClient.bindings());
     private final List<WornModel> worn;
     private final List<WornModel> companions;
+    private final String alongsideLabel;
     private int frames;
 
     enum PoseMode { REST, BENT }
@@ -54,6 +55,12 @@ final class GearPreview extends Screen {
     }
 
     GearPreview(WearableItems.Definition type, PoseMode mode, List<WornModel> companions) {
+        this(type, mode, companions, List.of());
+    }
+
+    /** alongside：同穿的其他穿戴物，按各自的槽位一起画，看两件叠穿时是否打架。 */
+    GearPreview(WearableItems.Definition type, PoseMode mode, List<WornModel> companions,
+            List<WearableItems.Definition> alongside) {
         super(Component.literal(type.title()));
         this.type = type;
         this.mode = mode;
@@ -72,8 +79,16 @@ final class GearPreview extends Screen {
                 .setItemType(itemType)
                 .setWearableSlot(slot)
                 .build()).toList());
+        for (var other : alongside) {
+            String otherType = other.id().toString();
+            entries.addAll(other.slots().stream().map(slot -> WornModel.newBuilder()
+                    .setItemType(otherType)
+                    .setWearableSlot(slot)
+                    .build()).toList());
+        }
         entries.addAll(companions);
         worn = List.copyOf(entries);
+        alongsideLabel = alongside.stream().map(other -> " / 同穿" + other.title()).reduce("", String::concat);
     }
 
     @Override
@@ -85,7 +100,7 @@ final class GearPreview extends Screen {
         if (!companions.isEmpty()) {
             companionLabel = " / 骨架背篓共穿";
         }
-        String title = type.title() + " / " + itemId.getPath() + " / " + mode + companionLabel;
+        String title = type.title() + " / " + itemId.getPath() + " / " + mode + companionLabel + alongsideLabel;
         context.text(font, title, MARGIN_PIXELS, MARGIN_PIXELS, TEXT);
         String path = "真实 PA 骨架与 EntityFrame 刚性绑定";
         context.text(font, path, MARGIN_PIXELS, MARGIN_PIXELS * 2, TEXT);

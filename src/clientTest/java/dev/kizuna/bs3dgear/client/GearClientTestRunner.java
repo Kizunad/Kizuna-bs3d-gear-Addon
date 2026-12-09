@@ -110,7 +110,7 @@ public final class GearClientTestRunner implements ClientModInitializer {
         var scene = scenes.get(index);
         // 超时按每一步计：启动加重载算一步，之后每个场景各算一步；软件渲染下单张约 8 秒，总时限会随场景数被吃光。
         started = System.currentTimeMillis();
-        preview = new GearPreview(scene.type(), scene.mode(), scene.companions());
+        preview = new GearPreview(scene.type(), scene.mode(), scene.companions(), scene.alongside());
         client.gui.setScreen(preview);
     }
 
@@ -153,9 +153,15 @@ public final class GearClientTestRunner implements ClientModInitializer {
         for (var type : GearClientTest.types()) {
             String name = type.id().getPath();
             for (var mode : GearPreview.PoseMode.values()) {
-                scenes.add(new Scene(type, mode, List.of(), name + "-" + mode));
+                scenes.add(new Scene(type, mode, List.of(), List.of(), name + "-" + mode));
                 if (name.equals("war_cloak") || name.equals("war_suit") || name.equals("cu_ma_dou_peng")) {
-                    scenes.add(new Scene(type, mode, List.of(backpack), name + "-backpack-" + mode));
+                    scenes.add(new Scene(type, mode, List.of(backpack), List.of(), name + "-backpack-" + mode));
+                }
+                if (name.equals("feng_tie_ma_bu_chen")) {
+                    // 衬的披膊压在铁臂甲护肩里面：同穿一张看肩部是否打架。
+                    var guard = GearClientTest.types().stream()
+                            .filter(other -> other.id().getPath().equals("tie_bi_jia")).findFirst().orElseThrow();
+                    scenes.add(new Scene(type, mode, List.of(), List.of(guard), name + "-with-tie_bi_jia-" + mode));
                 }
             }
         }
@@ -163,5 +169,5 @@ public final class GearClientTestRunner implements ClientModInitializer {
     }
 
     private record Scene(WearableItems.Definition type, GearPreview.PoseMode mode,
-            List<WornModel> companions, String name) {}
+            List<WornModel> companions, List<WearableItems.Definition> alongside, String name) {}
 }

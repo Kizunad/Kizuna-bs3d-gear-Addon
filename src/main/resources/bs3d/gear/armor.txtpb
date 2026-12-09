@@ -16,6 +16,8 @@ items {
     slots { layer: "armor_body" bone: "chest" segment: "liner_body" }
     slots { layer: "armor_body" bone: "l_upper_arm" segment: "liner_left_arm" }
     slots { layer: "armor_body" bone: "r_upper_arm" segment: "liner_right_arm" }
+    slots { layer: "armor_body" bone: "l_thigh" segment: "liner_left_tasset" }
+    slots { layer: "armor_body" bone: "r_thigh" segment: "liner_right_tasset" }
     asset { file: "models/FengTieMaBuChen.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
       open_animation: "" close_animation: "" }
   }
