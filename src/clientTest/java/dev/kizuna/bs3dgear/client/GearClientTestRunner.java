@@ -23,7 +23,11 @@ public final class GearClientTestRunner implements ClientModInitializer {
     private static final int READY_FRAMES = 5;
     private static final int VIEWS = 3;
     private static final int EXPECTED_TESTS = 10;
-    private static final long TIMEOUT_MILLIS = 180_000;
+    // 进世界和重载限 180 秒；截图阶段另起计时，按场景数给（每张约 6 秒，留足余量），加件不会再撑爆总时限。
+    private static final long LOAD_TIMEOUT_MILLIS = 180_000;
+    private static final long SCENE_BASE_MILLIS = 60_000;
+    private static final long SCENE_MILLIS = 15_000;
+    private long timeoutMillis = LOAD_TIMEOUT_MILLIS;
     private GearPreview preview;
     private int index;
     private boolean capturing;
@@ -57,7 +61,7 @@ public final class GearClientTestRunner implements ClientModInitializer {
         if (started == 0) {
             started = System.currentTimeMillis();
         }
-        if (System.currentTimeMillis() - started > TIMEOUT_MILLIS) {
+        if (System.currentTimeMillis() - started > timeoutMillis) {
             throw new IllegalStateException("截图验收超时：" + (preview == null ? "启动或资源重载" : scenes.get(index).name()));
         }
         if (preview == null) {
@@ -69,6 +73,8 @@ public final class GearClientTestRunner implements ClientModInitializer {
             }
             runTests(client);
             scenes = scenes();
+            started = System.currentTimeMillis();
+            timeoutMillis = SCENE_BASE_MILLIS + SCENE_MILLIS * scenes.size();
             showNext(client);
         } else if (captured) {
             captured = false;

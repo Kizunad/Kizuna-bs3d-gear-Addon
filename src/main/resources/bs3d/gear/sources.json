@@ -398,5 +398,108 @@
         }
       ]
     }
+  ],
+  "ghost": [
+    {
+      "id": "po_mian_tie_kui",
+      "path": "model-source/ghost/po_mian_tie_kui",
+      "design_sha1": "5dac6b406435b2baf6b1818790496635f3213768",
+      "texture_sha1": "d600848e937bb637cb00f7e369eba2754e7f5426",
+      "cubes": 30,
+      "bindings": [
+        {
+          "segment": "armorHead",
+          "layer": "armor_head",
+          "bone": "head"
+        }
+      ]
+    },
+    {
+      "id": "xue_wu_zha_jia",
+      "path": "model-source/ghost/xue_wu_zha_jia",
+      "design_sha1": "b17137c0221e814bc3d5b5ee7b05e1402cef25dc",
+      "texture_sha1": "42ee21e77f1630bb551b669b6348de8cc134aad2",
+      "cubes": 30,
+      "bindings": [
+        {
+          "segment": "armorBody",
+          "layer": "armor_body",
+          "bone": "chest"
+        },
+        {
+          "segment": "armorRightArm",
+          "layer": "armor_body",
+          "bone": "r_upper_arm"
+        },
+        {
+          "segment": "armorLeftArm",
+          "layer": "armor_body",
+          "bone": "l_upper_arm"
+        },
+        {
+          "segment": "armorPelvis",
+          "layer": "armor_body",
+          "bone": "pelvis"
+        },
+        {
+          "segment": "armorRightForearm",
+          "layer": "armor_body",
+          "bone": "r_forearm"
+        }
+      ]
+    },
+    {
+      "id": "xing_tu_tie_jing",
+      "path": "model-source/ghost/xing_tu_tie_jing",
+      "design_sha1": "d1d9eacb90916cb612d44ccb6870384fdfa6f724",
+      "texture_sha1": "9f07da46e1bf99aa862fab238f7081fd483e4db3",
+      "cubes": 29,
+      "bindings": [
+        {
+          "segment": "armorRightLeg",
+          "layer": "armor_legs",
+          "bone": "r_thigh"
+        },
+        {
+          "segment": "armorLeftLeg",
+          "layer": "armor_legs",
+          "bone": "l_thigh"
+        },
+        {
+          "segment": "armorRightBoot",
+          "layer": "armor_feet",
+          "bone": "r_shin"
+        },
+        {
+          "segment": "armorLeftBoot",
+          "layer": "armor_feet",
+          "bone": "l_shin"
+        }
+      ]
+    },
+    {
+      "id": "guo_shi_bu_dou_peng",
+      "path": "model-source/ghost/guo_shi_bu_dou_peng",
+      "design_sha1": "6055fae793fbc51b14cc0e613bc7ca267b4035ee",
+      "texture_sha1": "2d0252527f6369af52bccd575ca7470b7479bf48",
+      "cubes": 25,
+      "bindings": [
+        {
+          "segment": "cloak",
+          "layer": "cape",
+          "bone": "chest"
+        },
+        {
+          "segment": "cloakRightArm",
+          "layer": "cape",
+          "bone": "r_upper_arm"
+        },
+        {
+          "segment": "cloakLeftArm",
+          "layer": "cape",
+          "bone": "l_upper_arm"
+        }
+      ]
+    }
   ]
 }

@@ -51,7 +51,8 @@ public final class GearArmorGameTest {
     private static final Map<String, Integer> EXPECTED = Map.of(
             "war_helm", IRON_HEAD, "war_chest", IRON_BODY,
             "war_legs", IRON_LEGS_AND_FEET, "war_suit", IRON_SUIT, "feng_tie_ma_bu_chen", LINER,
-            "tie_bi_jia", ARM_GUARD);
+            "tie_bi_jia", ARM_GUARD, "po_mian_tie_kui", IRON_HEAD, "xue_wu_zha_jia", IRON_BODY,
+            "xing_tu_tie_jing", IRON_LEGS_AND_FEET);
     private static final TransferService TRANSFERS = new TransferService(stack -> Volumes.UNIT);
 
     @GameTest

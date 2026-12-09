@@ -1,0 +1,595 @@
+{
+  "kind": "chest",
+  "designer": "opus",
+  "paint": {
+    "overall": "Lamellar armour looted from a corpse, painted exactly like a vanilla Minecraft armor texture: one texel per pixel, flat shading, 3-5 shades per material, crisp hard pixels. Small overlapping iron scales in horizontal rows, rusted to a dirty red-brown, laced together with dark leather cords; old dried blood (dark maroon, near-black) splashed and dripped over the plates.",
+    "base": "Rows of small rust-red lamellar scales (each scale about 2 texels wide, a lighter top edge and a dark gap row under every row of scales), dark brown lacing visible between rows; a large dried blood stain across the chest and down the wearer's left side, a sword cut across the back with bright raw iron edges; the sleeves are the same lamellar but darker and more rusted.",
+    "base_color": "#7a4a3a",
+    "parts": {
+      "high_pauldron": "Raised shoulder guard of three overlapping rust-red iron lames, each with a lighter top edge and rivets, the upright neck flange darker iron with a bright scratched rim.",
+      "slumped_pauldron": "Two loose lamellar lames hanging off the shoulder, rusted dark red-brown, torn holes where the lacing ripped out, a blood smear.",
+      "heart_mirror": "Half of a round iron heart-protector mirror: dull polished iron with a bright highlight arc, the broken lower edge jagged and bright, rust and a blood spatter; dark iron rim; the centre boss slightly brighter.",
+      "skirt": "Lamellar skirt flaps of rust-red scales in rows, the lower edges ragged, the front-right flap torn short, dried blood dripping down the front flaps.",
+      "belt": "Wide dark leather belt, cracked, with a dull iron buckle plate and a knotted end; blood soaked near the knot.",
+      "cords": "Broken leather lacing cords, dark brown with lighter frayed ends.",
+      "arm_cord": "A single broken leather lacing cord, dark brown, frayed light end.",
+      "lame_rows": "Raised horizontal rows of lamellar scale edges: lighter rusty-red top texel row, dark shadow underneath, one row broken off with bright torn metal.",
+      "gorget": "Iron collar plates, darker rusted iron, a nick in the front plate.",
+      "bracer": "A lamellar forearm bracer of small dark iron scales, rusted, held by a dark leather strap with a blood-soaked lower edge."
+    }
+  },
+  "notes": "一边高（右肩三层甲叶上翘加立起的护颈翼）一边塌（左肩只剩两片松脱下垂的甲叶）；胸前歪挂半片护心镜；甲裙挂骨盆，弯腰时跟着走；系绳断几根；右小臂一截护臂，左臂光着。",
+  "parts": [
+    {
+      "name": "high_pauldron",
+      "label": "右肩高耸甲叶",
+      "color": "#7a3b2e",
+      "bone": "r_upper_arm",
+      "cubes": [
+        {
+          "name": "lame_1",
+          "from": [
+            -9.6,
+            23.8,
+            -3.6
+          ],
+          "to": [
+            -3.5,
+            25.8,
+            3.6
+          ],
+          "rotation": [
+            0,
+            0,
+            -10
+          ],
+          "origin": [
+            -3.5,
+            25,
+            0
+          ]
+        },
+        {
+          "name": "lame_2",
+          "from": [
+            -9.8,
+            22.2,
+            -3.7
+          ],
+          "to": [
+            -5,
+            24.3,
+            3.7
+          ],
+          "rotation": [
+            0,
+            0,
+            -5
+          ],
+          "origin": [
+            -5,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "lame_3",
+          "from": [
+            -9.9,
+            20.6,
+            -3.5
+          ],
+          "to": [
+            -6,
+            22.6,
+            3.5
+          ]
+        },
+        {
+          "name": "flange",
+          "from": [
+            -6,
+            25.5,
+            -3
+          ],
+          "to": [
+            -5,
+            27.5,
+            3
+          ],
+          "rotation": [
+            0,
+            0,
+            -15
+          ],
+          "origin": [
+            -5.5,
+            25.5,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "slumped_pauldron",
+      "label": "左肩塌落甲叶",
+      "color": "#6e3a2c",
+      "bone": "l_upper_arm",
+      "cubes": [
+        {
+          "name": "loose_lame_1",
+          "from": [
+            9,
+            18.5,
+            -3.4
+          ],
+          "to": [
+            10.2,
+            24.5,
+            3.4
+          ],
+          "rotation": [
+            0,
+            0,
+            12
+          ],
+          "origin": [
+            9.5,
+            24.5,
+            0
+          ]
+        },
+        {
+          "name": "loose_lame_2",
+          "from": [
+            8.6,
+            16,
+            -3
+          ],
+          "to": [
+            9.8,
+            20,
+            2
+          ],
+          "rotation": [
+            0,
+            0,
+            25
+          ],
+          "origin": [
+            9,
+            20,
+            -0.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "heart_mirror",
+      "label": "半片护心镜",
+      "color": "#8f9398",
+      "bone": "chest",
+      "cubes": [
+        {
+          "name": "mirror_half",
+          "from": [
+            -3,
+            17,
+            -4
+          ],
+          "to": [
+            1,
+            19.5,
+            -3
+          ],
+          "rotation": [
+            0,
+            0,
+            22.5
+          ],
+          "origin": [
+            -1,
+            19.5,
+            -3.5
+          ]
+        },
+        {
+          "name": "mirror_rim",
+          "from": [
+            -3.5,
+            19.5,
+            -4.2
+          ],
+          "to": [
+            1.5,
+            20.5,
+            -3
+          ],
+          "rotation": [
+            0,
+            0,
+            22.5
+          ],
+          "origin": [
+            -1,
+            19.5,
+            -3.5
+          ]
+        },
+        {
+          "name": "mirror_boss",
+          "from": [
+            -1.5,
+            18,
+            -4.5
+          ],
+          "to": [
+            -0.5,
+            19,
+            -4
+          ],
+          "rotation": [
+            0,
+            0,
+            22.5
+          ],
+          "origin": [
+            -1,
+            19.5,
+            -3.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "skirt",
+      "label": "甲裙",
+      "color": "#74392c",
+      "bone": "pelvis",
+      "cubes": [
+        {
+          "name": "front_left",
+          "from": [
+            0.2,
+            7,
+            -3.5
+          ],
+          "to": [
+            5,
+            11,
+            -2.5
+          ],
+          "rotation": [
+            10,
+            0,
+            0
+          ],
+          "origin": [
+            2.6,
+            11,
+            -3
+          ]
+        },
+        {
+          "name": "front_right_torn",
+          "from": [
+            -5,
+            8.5,
+            -3.5
+          ],
+          "to": [
+            -0.2,
+            11,
+            -2.5
+          ],
+          "rotation": [
+            10,
+            0,
+            0
+          ],
+          "origin": [
+            -2.6,
+            11,
+            -3
+          ]
+        },
+        {
+          "name": "back",
+          "from": [
+            -5,
+            7,
+            2.5
+          ],
+          "to": [
+            5,
+            11,
+            3.5
+          ],
+          "rotation": [
+            -10,
+            0,
+            0
+          ],
+          "origin": [
+            0,
+            11,
+            3
+          ]
+        },
+        {
+          "name": "side_right",
+          "from": [
+            -5.5,
+            7.5,
+            -2.5
+          ],
+          "to": [
+            -4.5,
+            11,
+            2.5
+          ],
+          "rotation": [
+            0,
+            0,
+            -10
+          ],
+          "origin": [
+            -5,
+            11,
+            0
+          ]
+        },
+        {
+          "name": "side_left_loose",
+          "from": [
+            4.5,
+            8,
+            -2.5
+          ],
+          "to": [
+            5.5,
+            11,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            10
+          ],
+          "origin": [
+            5,
+            11,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "belt",
+      "label": "腰带",
+      "color": "#3e2a1e",
+      "bone": "pelvis",
+      "cubes": [
+        {
+          "name": "band",
+          "from": [
+            -5.5,
+            11,
+            -3.5
+          ],
+          "to": [
+            5.5,
+            12.5,
+            3.5
+          ]
+        },
+        {
+          "name": "knot",
+          "from": [
+            1.5,
+            10,
+            -4
+          ],
+          "to": [
+            3,
+            12.5,
+            -3.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cords",
+      "label": "断系绳",
+      "color": "#5a4030",
+      "bone": "chest",
+      "cubes": [
+        {
+          "name": "mirror_cord",
+          "from": [
+            -3.8,
+            20,
+            -3.5
+          ],
+          "to": [
+            -3.2,
+            24.5,
+            -3.1
+          ]
+        },
+        {
+          "name": "mirror_cord_cut",
+          "from": [
+            1.2,
+            19.5,
+            -3.5
+          ],
+          "to": [
+            1.7,
+            21.5,
+            -3.1
+          ],
+          "rotation": [
+            0,
+            0,
+            20
+          ],
+          "origin": [
+            1.45,
+            21.5,
+            -3.3
+          ]
+        },
+        {
+          "name": "back_cord_cut",
+          "from": [
+            1,
+            15,
+            3
+          ],
+          "to": [
+            1.5,
+            19,
+            3.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "arm_cord",
+      "label": "左肩断绳",
+      "color": "#5a4030",
+      "bone": "l_upper_arm",
+      "cubes": [
+        {
+          "name": "dangling",
+          "from": [
+            9.6,
+            15.5,
+            -0.5
+          ],
+          "to": [
+            10.2,
+            20,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lame_rows",
+      "label": "甲片行",
+      "color": "#7d4232",
+      "bone": "chest",
+      "cubes": [
+        {
+          "name": "row_upper",
+          "from": [
+            -5.3,
+            20.5,
+            -3.5
+          ],
+          "to": [
+            5.3,
+            21.5,
+            -2.9
+          ]
+        },
+        {
+          "name": "row_lower_broken",
+          "from": [
+            -5.3,
+            15.5,
+            -3.5
+          ],
+          "to": [
+            2,
+            16.5,
+            -2.9
+          ]
+        },
+        {
+          "name": "row_back",
+          "from": [
+            -5.3,
+            18,
+            2.9
+          ],
+          "to": [
+            5.3,
+            19,
+            3.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gorget",
+      "label": "护颈",
+      "color": "#5f5a58",
+      "bone": "chest",
+      "cubes": [
+        {
+          "name": "front",
+          "from": [
+            -3.5,
+            24.5,
+            -3.5
+          ],
+          "to": [
+            3.5,
+            25.5,
+            -2.5
+          ]
+        },
+        {
+          "name": "back",
+          "from": [
+            -4,
+            24.5,
+            2.5
+          ],
+          "to": [
+            4,
+            26,
+            3.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bracer",
+      "label": "右护臂",
+      "color": "#5c4a44",
+      "bone": "r_forearm",
+      "cubes": [
+        {
+          "name": "scales",
+          "from": [
+            -8.6,
+            13,
+            -2.6
+          ],
+          "to": [
+            -3.4,
+            17.5,
+            2.6
+          ]
+        },
+        {
+          "name": "strap",
+          "from": [
+            -8.8,
+            14.5,
+            -2.8
+          ],
+          "to": [
+            -3.2,
+            15.2,
+            2.8
+          ]
+        }
+      ]
+    }
+  ]
+}

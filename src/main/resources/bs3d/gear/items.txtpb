@@ -1,4 +1,4 @@
-# 固定版本 Bong 穿搭；几何为骨枢轴局部像素。战装四件用 bs3d_gear:components 登记原版护甲组件，其余只是外观。
+# 固定版本 Bong 穿搭与鬼市盔甲；几何为骨枢轴局部像素。战装四件和鬼市盔甲用 bs3d_gear:components 登记原版护甲组件，其余只是外观。
 version: 1
 items {
   id: "bs3d_gear:can_bu_tou_jin"
@@ -209,6 +209,66 @@ items {
     slots { layer: "armor_feet" bone: "r_foot" segment: "armorRightBoot" }
     slots { layer: "cape" bone: "chest" segment: "cloak" }
     asset { file: "models/WarSuit.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:po_mian_tie_kui"
+  description_translation_key: "item.bs3d_gear.po_mian_tie_kui.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":2,"id":"bs3d_gear:po_mian_tie_kui.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":165,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":9}}' }
+  wearable {
+    title: "破面铁盔"
+    model: "bs3d_gear:po_mian_tie_kui"
+    slots { layer: "armor_head" bone: "head" segment: "armorHead" }
+    asset { file: "models/PoMianTieKui.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:xue_wu_zha_jia"
+  description_translation_key: "item.bs3d_gear.xue_wu_zha_jia.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":6,"id":"bs3d_gear:xue_wu_zha_jia.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":240,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":9}}' }
+  wearable {
+    title: "血污札甲"
+    model: "bs3d_gear:xue_wu_zha_jia"
+    slots { layer: "armor_body" bone: "chest" segment: "armorBody" }
+    slots { layer: "armor_body" bone: "r_upper_arm" segment: "armorRightArm" }
+    slots { layer: "armor_body" bone: "l_upper_arm" segment: "armorLeftArm" }
+    slots { layer: "armor_body" bone: "pelvis" segment: "armorPelvis" }
+    slots { layer: "armor_body" bone: "r_forearm" segment: "armorRightForearm" }
+    asset { file: "models/XueWuZhaJia.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:xing_tu_tie_jing"
+  description_translation_key: "item.bs3d_gear.xing_tu_tie_jing.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":5,"id":"bs3d_gear:xing_tu_tie_jing.armor_legs","operation":"add_value","slot":"legs"},{"type":"minecraft:armor","amount":2,"id":"bs3d_gear:xing_tu_tie_jing.armor_feet","operation":"add_value","slot":"feet"}],"minecraft:max_damage":360,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":9}}' }
+  wearable {
+    title: "刑徒铁胫"
+    model: "bs3d_gear:xing_tu_tie_jing"
+    slots { layer: "armor_legs" bone: "r_thigh" segment: "armorRightLeg" }
+    slots { layer: "armor_legs" bone: "l_thigh" segment: "armorLeftLeg" }
+    slots { layer: "armor_feet" bone: "r_shin" segment: "armorRightBoot" }
+    slots { layer: "armor_feet" bone: "l_shin" segment: "armorLeftBoot" }
+    asset { file: "models/XingTuTieJing.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:guo_shi_bu_dou_peng"
+  description_translation_key: "item.bs3d_gear.guo_shi_bu_dou_peng.description"
+  creative_tab: "bs3d_gear:equipment"
+  wearable {
+    title: "裹尸布斗篷"
+    model: "bs3d_gear:guo_shi_bu_dou_peng"
+    slots { layer: "cape" bone: "chest" segment: "cloak" }
+    slots { layer: "cape" bone: "r_upper_arm" segment: "cloakRightArm" }
+    slots { layer: "cape" bone: "l_upper_arm" segment: "cloakLeftArm" }
+    asset { file: "models/GuoShiBuDouPeng.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
       open_animation: "" close_animation: "" }
   }
 }

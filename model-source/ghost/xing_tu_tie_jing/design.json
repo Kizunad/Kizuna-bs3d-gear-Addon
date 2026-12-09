@@ -1,0 +1,478 @@
+{
+  "kind": "legs",
+  "designer": "opus",
+  "paint": {
+    "overall": "Convict's iron leg armour stripped from a dead prisoner, painted exactly like a vanilla Minecraft armor texture: one texel per pixel, flat shading, 3-5 shades per material, crisp hard pixels. Crude hammered iron in MID GREYS (only one or two shades darker than vanilla iron leggings, never near-black), rust-orange streaks, mud and old dried blood near the ankles. Keep near-black only for the shackles and chain so they stand out against the grey greaves.",
+    "base": "Thigh guards of dull mid-grey hammered iron plates with a lighter top edge, grimy grey-brown cloth showing at the seams; the greave-boots are mid-grey iron a shade darker than the thighs, with a highlight row along the top, rust running down, scuffed toes, mud-brown soles, a few dried blood splashes low on the shins.",
+    "base_color": "#6e6a66",
+    "parts": {
+      "knee_guards": "Domed iron knee guards in light-to-mid grey (the brightest metal on the legs): a light highlight on the dome, darker rim, rust spots.",
+      "left_knee": "Dented, bent iron knee guard in light-to-mid grey with a bright scratch across the dent, rust spots.",
+      "shackles": "Heavy near-black iron ankle shackle ring, worn lighter grey on its top edge where it rubbed, rust, a square lock lug.",
+      "left_shackle": "Heavy near-black iron ankle shackle ring, worn lighter grey on its top edge, rust.",
+      "chain": "Thick black-iron chain links, each link lighter on the top edge, rusty, the last link split open with bright broken metal.",
+      "left_chain": "Two black-iron chain links, rusty, the end link broken.",
+      "thigh_straps": "Dark brown leather strap with a dull iron buckle; a hip plate of mid-grey iron.",
+      "left_thigh": "Dark brown leather strap, and a dirty grey-brown cloth rag strip tied on, frayed.",
+      "greaves": "Raised mid-grey iron shin plate with dents and rust, a round rivet head lighter grey.",
+      "left_greave": "Raised mid-grey iron shin plate, scratched, a lighter grey rivet head.",
+      "calf_rag": "Dirty torn grey-brown cloth rag, stained with dried blood."
+    }
+  },
+  "notes": "膝前铁护膝（左膝少护膝帽、斜歪）；两脚踝铁镣，右镣挂一截断链拖在地上，左镣内侧剩两节断口；小腿铁胫板带铆钉；大腿绑带和布条。底子：护腿到膝（大腿骨），靴子是小腿下半（小腿骨），弯膝跟得上。",
+  "parts": [
+    {
+      "name": "knee_guards",
+      "label": "右护膝",
+      "color": "#77777a",
+      "bone": "r_shin",
+      "cubes": [
+        {
+          "name": "r_plate",
+          "from": [
+            -4.2,
+            4.5,
+            -3.8
+          ],
+          "to": [
+            0.4,
+            7.5,
+            -2.8
+          ]
+        },
+        {
+          "name": "r_cop",
+          "from": [
+            -3.2,
+            5,
+            -4.6
+          ],
+          "to": [
+            -0.6,
+            7,
+            -3.8
+          ]
+        },
+        {
+          "name": "r_wing",
+          "from": [
+            -5.4,
+            4.8,
+            -3
+          ],
+          "to": [
+            -4.6,
+            7.2,
+            -0.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "left_knee",
+      "label": "左护膝",
+      "color": "#6f6f72",
+      "bone": "l_shin",
+      "cubes": [
+        {
+          "name": "l_plate_bent",
+          "from": [
+            -0.4,
+            4.5,
+            -3.8
+          ],
+          "to": [
+            4.2,
+            7.5,
+            -2.8
+          ],
+          "rotation": [
+            0,
+            0,
+            10
+          ],
+          "origin": [
+            1.9,
+            7.5,
+            -3.3
+          ]
+        },
+        {
+          "name": "l_wing",
+          "from": [
+            4.6,
+            4.8,
+            -3
+          ],
+          "to": [
+            5.4,
+            7.2,
+            -0.5
+          ]
+        },
+        {
+          "name": "l_cop",
+          "from": [
+            0.8,
+            5.2,
+            -4.5
+          ],
+          "to": [
+            3,
+            6.8,
+            -3.8
+          ],
+          "rotation": [
+            0,
+            0,
+            10
+          ],
+          "origin": [
+            1.9,
+            7.5,
+            -3.3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shackles",
+      "label": "右脚镣",
+      "color": "#2f2d2c",
+      "bone": "r_shin",
+      "cubes": [
+        {
+          "name": "r_ring",
+          "from": [
+            -5.4,
+            1.5,
+            -3.8
+          ],
+          "to": [
+            1.2,
+            3,
+            3.6
+          ]
+        },
+        {
+          "name": "r_lug",
+          "from": [
+            -2.6,
+            0.6,
+            -4.4
+          ],
+          "to": [
+            -1.2,
+            2.6,
+            -3.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "left_shackle",
+      "label": "左脚镣",
+      "color": "#2f2d2c",
+      "bone": "l_shin",
+      "cubes": [
+        {
+          "name": "l_ring",
+          "from": [
+            -1.2,
+            1.5,
+            -3.8
+          ],
+          "to": [
+            5.4,
+            3,
+            3.6
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chain",
+      "label": "断链",
+      "color": "#3a3836",
+      "bone": "r_shin",
+      "cubes": [
+        {
+          "name": "link_1",
+          "from": [
+            -6.2,
+            0.4,
+            -0.5
+          ],
+          "to": [
+            -5.4,
+            2.4,
+            0.5
+          ]
+        },
+        {
+          "name": "link_2",
+          "from": [
+            -6.5,
+            0,
+            0.3
+          ],
+          "to": [
+            -5.1,
+            0.6,
+            2.3
+          ]
+        },
+        {
+          "name": "link_3",
+          "from": [
+            -6.1,
+            0,
+            2.1
+          ],
+          "to": [
+            -5.5,
+            1.2,
+            4.3
+          ]
+        },
+        {
+          "name": "link_4",
+          "from": [
+            -6.6,
+            0,
+            4.1
+          ],
+          "to": [
+            -5,
+            0.6,
+            6.1
+          ]
+        },
+        {
+          "name": "link_broken",
+          "from": [
+            -6.2,
+            0,
+            5.9
+          ],
+          "to": [
+            -5.6,
+            1,
+            7.3
+          ],
+          "rotation": [
+            0,
+            20,
+            0
+          ],
+          "origin": [
+            -5.9,
+            0.5,
+            5.9
+          ]
+        }
+      ]
+    },
+    {
+      "name": "left_chain",
+      "label": "左镣断口",
+      "color": "#3a3836",
+      "bone": "l_shin",
+      "cubes": [
+        {
+          "name": "stub_1",
+          "from": [
+            -1.8,
+            0.4,
+            -0.5
+          ],
+          "to": [
+            -1.2,
+            2.2,
+            0.5
+          ]
+        },
+        {
+          "name": "stub_2",
+          "from": [
+            -2,
+            0,
+            0.3
+          ],
+          "to": [
+            -0.8,
+            0.6,
+            1.9
+          ]
+        }
+      ]
+    },
+    {
+      "name": "thigh_straps",
+      "label": "大腿绑带",
+      "color": "#4a3426",
+      "bone": "r_thigh",
+      "cubes": [
+        {
+          "name": "r_strap",
+          "from": [
+            -4.7,
+            9,
+            -2.8
+          ],
+          "to": [
+            0.9,
+            10,
+            2.8
+          ]
+        },
+        {
+          "name": "r_tasset",
+          "from": [
+            -5.2,
+            8.5,
+            -2.5
+          ],
+          "to": [
+            -4.4,
+            12.5,
+            2
+          ],
+          "rotation": [
+            0,
+            0,
+            -8
+          ],
+          "origin": [
+            -4.8,
+            12.5,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "left_thigh",
+      "label": "左腿布条",
+      "color": "#5b4a3a",
+      "bone": "l_thigh",
+      "cubes": [
+        {
+          "name": "l_strap",
+          "from": [
+            -0.9,
+            8,
+            -2.8
+          ],
+          "to": [
+            4.7,
+            9,
+            2.8
+          ]
+        },
+        {
+          "name": "l_rag",
+          "from": [
+            3.2,
+            5.5,
+            -2.9
+          ],
+          "to": [
+            4.4,
+            8.2,
+            -2.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "greaves",
+      "label": "右胫板",
+      "color": "#58575a",
+      "bone": "r_shin",
+      "cubes": [
+        {
+          "name": "r_plate",
+          "from": [
+            -3.6,
+            0.5,
+            -3.6
+          ],
+          "to": [
+            -0.2,
+            5,
+            -2.9
+          ]
+        },
+        {
+          "name": "r_rivet",
+          "from": [
+            -2.3,
+            3.6,
+            -4
+          ],
+          "to": [
+            -1.5,
+            4.4,
+            -3.6
+          ]
+        }
+      ]
+    },
+    {
+      "name": "left_greave",
+      "label": "左胫板",
+      "color": "#58575a",
+      "bone": "l_shin",
+      "cubes": [
+        {
+          "name": "l_plate",
+          "from": [
+            0.2,
+            0.5,
+            -3.6
+          ],
+          "to": [
+            3.6,
+            5,
+            -2.9
+          ]
+        },
+        {
+          "name": "l_rivet",
+          "from": [
+            1.5,
+            3.6,
+            -4
+          ],
+          "to": [
+            2.3,
+            4.4,
+            -3.6
+          ]
+        }
+      ]
+    },
+    {
+      "name": "calf_rag",
+      "label": "小腿布条",
+      "color": "#6a5a48",
+      "bone": "r_shin",
+      "cubes": [
+        {
+          "name": "rag",
+          "from": [
+            -3,
+            2,
+            3.1
+          ],
+          "to": [
+            -1.5,
+            6,
+            3.5
+          ]
+        }
+      ]
+    }
+  ]
+}

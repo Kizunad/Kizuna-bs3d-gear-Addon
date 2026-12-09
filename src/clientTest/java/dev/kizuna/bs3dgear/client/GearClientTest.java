@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test;
 
 /** 资源和原版模型均来自已启动客户端，不以手写几何代替实际导入资产。 */
 final class GearClientTest {
-    static final int GEAR_COUNT = 16;
+    static final int GEAR_COUNT = 20;
 
     static List<WearableItems.Definition> types() {
         return WearableItems.types().values().stream()

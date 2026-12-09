@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "bs3d_gear:item/po_mian_tie_kui",
+    "model": {
+      "type": "bs3d_gear:wearable"
+    }
+  }
+}

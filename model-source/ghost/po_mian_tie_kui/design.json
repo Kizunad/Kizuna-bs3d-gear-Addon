@@ -1,0 +1,630 @@
+{
+  "designer": "opus",
+  "paint": {
+    "overall": "A looted iron war helmet stripped off a corpse, painted exactly like a vanilla Minecraft armor texture: one texel per pixel, flat shading, 3-5 shades per material, crisp hard pixels. Dull grey iron, rust-orange and brown corrosion creeping in from the edges, dents and scratches, small dark-red dried blood spots.",
+    "base": "Iron helmet shell like the vanilla iron helmet but battered: light-to-dark grey plating with a highlight row along the brow, a diagonal sword-cut gash on the wearer's right side with a bright raw-metal edge, rust streaks running down from rivets, the inner rim of the face opening shows a blackened rotten cloth lining (near-black brown), a few dried blood spots near the cut.",
+    "parts": {
+      "face_guard": "The surviving left half of the face visor and the brow: iron plates with dark breathing slits, bright scratched metal along the jagged cut edge, a splash of dried blood, rust at the hinge; the brow band is darker iron with a deep nick where it is bent down.",
+      "crest": "Thin dark iron crest spike and ridge, bent, the broken end bright raw metal, rust in the joints.",
+      "tassel": "Chopped red horsehair plume: crimson with dark-red and near-black blood-clotted texels, a few lighter frayed tips; hanging locks darker and matted toward the ends.",
+      "neck_guard": "Back neck-guard lames of riveted iron, each lame lighter on its top edge, rusty lower edge, one torn lame bent out.",
+      "cheek_guard": "Hinged iron cheek guards: the left one intact with a rim highlight and rust, the right one only a cut stub with a bright cut edge and blood.",
+      "torn_shell": "Shell plates peeled outward by the cut and the bottom rim band: bright torn metal edges, dark inner side, heavy rust.",
+      "chin_strap": "Dark brown leather chin strap, the right one cut with a lighter frayed end and a blood stain, the left one intact with a small dull iron buckle.",
+      "rivets": "Round iron rivet heads: light grey top texel, darker rim, some rusty."
+    }
+  },
+  "target": 30,
+  "count": 30,
+  "base_mask": {
+    "front": [
+      "########",
+      "########",
+      "########",
+      "#..##..#",
+      "#...#...",
+      "##......",
+      "#.......",
+      "........"
+    ],
+    "right": [
+      "########",
+      "########",
+      "########",
+      "######..",
+      "####....",
+      "###.....",
+      "##......",
+      "#......."
+    ],
+    "left": [
+      "########",
+      "########",
+      "########",
+      "########",
+      "..######",
+      "...#####",
+      "....####",
+      "......##"
+    ],
+    "back": [
+      "########",
+      "########",
+      "########",
+      "########",
+      "########",
+      "########",
+      "..####..",
+      "........"
+    ],
+    "top": [
+      "########",
+      "########",
+      "########",
+      "########",
+      "########",
+      "########",
+      "########",
+      "########"
+    ]
+  },
+  "parts": [
+    {
+      "name": "face_guard",
+      "label": "残半面甲",
+      "color": "#80838a",
+      "cubes": [
+        {
+          "name": "brow_left",
+          "from": [
+            -1,
+            29,
+            -6
+          ],
+          "to": [
+            5.5,
+            30,
+            -5
+          ]
+        },
+        {
+          "name": "brow_right_bent",
+          "from": [
+            -5.5,
+            28.5,
+            -6
+          ],
+          "to": [
+            -1,
+            29.5,
+            -5
+          ],
+          "rotation": [
+            0,
+            0,
+            -22.5
+          ],
+          "origin": [
+            -1,
+            29.5,
+            -5.5
+          ]
+        },
+        {
+          "name": "visor_plate",
+          "from": [
+            0,
+            24,
+            -6
+          ],
+          "to": [
+            5,
+            29,
+            -5
+          ],
+          "rotation": [
+            0,
+            -22.5,
+            0
+          ],
+          "origin": [
+            5,
+            26.5,
+            -5
+          ]
+        },
+        {
+          "name": "visor_chin",
+          "from": [
+            1,
+            22.5,
+            -6.5
+          ],
+          "to": [
+            5,
+            24,
+            -5
+          ],
+          "rotation": [
+            0,
+            -22.5,
+            0
+          ],
+          "origin": [
+            5,
+            26.5,
+            -5
+          ]
+        },
+        {
+          "name": "visor_hinge",
+          "from": [
+            4.5,
+            25,
+            -6
+          ],
+          "to": [
+            6,
+            28,
+            -4.5
+          ]
+        },
+        {
+          "name": "nasal_stub",
+          "from": [
+            -0.5,
+            26,
+            -6
+          ],
+          "to": [
+            0.5,
+            29,
+            -5
+          ],
+          "rotation": [
+            0,
+            0,
+            -22.5
+          ],
+          "origin": [
+            0,
+            29,
+            -5.5
+          ]
+        },
+        {
+          "name": "brow_peak",
+          "from": [
+            -3,
+            29.5,
+            -7
+          ],
+          "to": [
+            5,
+            30.5,
+            -6
+          ]
+        },
+        {
+          "name": "visor_slit_ridge",
+          "from": [
+            1,
+            26.5,
+            -6.5
+          ],
+          "to": [
+            4.5,
+            27.5,
+            -6
+          ],
+          "rotation": [
+            0,
+            -22.5,
+            0
+          ],
+          "origin": [
+            5,
+            26.5,
+            -5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "crest",
+      "label": "断缨枪",
+      "color": "#55575c",
+      "cubes": [
+        {
+          "name": "crest_spike",
+          "from": [
+            -0.5,
+            34,
+            -0.5
+          ],
+          "to": [
+            0.5,
+            38,
+            0.5
+          ],
+          "rotation": [
+            0,
+            0,
+            22.5
+          ],
+          "origin": [
+            0,
+            35,
+            0
+          ]
+        },
+        {
+          "name": "crest_ridge_front",
+          "from": [
+            -0.5,
+            33,
+            -5
+          ],
+          "to": [
+            0.5,
+            34,
+            -1.5
+          ]
+        },
+        {
+          "name": "crest_ridge_back",
+          "from": [
+            -0.5,
+            33,
+            1.5
+          ],
+          "to": [
+            0.5,
+            34,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tassel",
+      "label": "红缨",
+      "color": "#8e2420",
+      "cubes": [
+        {
+          "name": "tassel_tuft",
+          "from": [
+            -1.5,
+            33,
+            -1.5
+          ],
+          "to": [
+            1.5,
+            35,
+            1.5
+          ]
+        },
+        {
+          "name": "tassel_chunk",
+          "from": [
+            -1,
+            35,
+            -0.5
+          ],
+          "to": [
+            0.5,
+            36,
+            1
+          ]
+        },
+        {
+          "name": "tassel_strand",
+          "from": [
+            -0.5,
+            27,
+            5
+          ],
+          "to": [
+            0.5,
+            34,
+            6
+          ]
+        },
+        {
+          "name": "tassel_tuft_side",
+          "from": [
+            0.5,
+            33,
+            -1
+          ],
+          "to": [
+            2,
+            34.5,
+            1
+          ]
+        },
+        {
+          "name": "tassel_strand_2",
+          "from": [
+            0.5,
+            28.5,
+            5
+          ],
+          "to": [
+            1.5,
+            33,
+            6
+          ]
+        },
+        {
+          "name": "tassel_strand_top",
+          "from": [
+            -2.5,
+            33,
+            0
+          ],
+          "to": [
+            -1.5,
+            34,
+            2
+          ],
+          "rotation": [
+            0,
+            0,
+            22.5
+          ],
+          "origin": [
+            -2,
+            34,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "neck_guard",
+      "label": "顿项",
+      "color": "#70737a",
+      "cubes": [
+        {
+          "name": "neck_lame_1",
+          "from": [
+            -4,
+            21.5,
+            4
+          ],
+          "to": [
+            4,
+            24,
+            5
+          ],
+          "rotation": [
+            10,
+            0,
+            0
+          ],
+          "origin": [
+            0,
+            24,
+            4.5
+          ]
+        },
+        {
+          "name": "neck_lame_2",
+          "from": [
+            -3.5,
+            22.5,
+            5
+          ],
+          "to": [
+            3.5,
+            24.5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cheek_guard",
+      "label": "护颊",
+      "color": "#767980",
+      "cubes": [
+        {
+          "name": "cheek_left",
+          "from": [
+            5,
+            22.5,
+            -4
+          ],
+          "to": [
+            6,
+            27,
+            0.5
+          ],
+          "rotation": [
+            0,
+            0,
+            10
+          ],
+          "origin": [
+            5.5,
+            27,
+            -1.75
+          ]
+        },
+        {
+          "name": "cheek_right_stub",
+          "from": [
+            -6,
+            24,
+            -4
+          ],
+          "to": [
+            -5,
+            26.5,
+            -0.5
+          ],
+          "rotation": [
+            0,
+            0,
+            -10
+          ],
+          "origin": [
+            -5.5,
+            26.5,
+            -2
+          ]
+        },
+        {
+          "name": "cheek_left_upper",
+          "from": [
+            5,
+            27,
+            -4.5
+          ],
+          "to": [
+            6,
+            29,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "torn_shell",
+      "label": "翻卷的砍口",
+      "color": "#8a8d93",
+      "cubes": [
+        {
+          "name": "peeled_plate",
+          "from": [
+            -6,
+            28,
+            -4
+          ],
+          "to": [
+            -5,
+            31,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            15
+          ],
+          "origin": [
+            -5.5,
+            28,
+            -2
+          ]
+        },
+        {
+          "name": "peeled_plate_2",
+          "from": [
+            -6,
+            26,
+            1
+          ],
+          "to": [
+            -5,
+            28,
+            3
+          ],
+          "rotation": [
+            0,
+            0,
+            15
+          ],
+          "origin": [
+            -5.5,
+            26,
+            2
+          ]
+        },
+        {
+          "name": "rim_back",
+          "from": [
+            -5.5,
+            23,
+            5
+          ],
+          "to": [
+            5.5,
+            24,
+            6
+          ]
+        },
+        {
+          "name": "rim_left",
+          "from": [
+            5,
+            23,
+            -4
+          ],
+          "to": [
+            6,
+            24,
+            5.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chin_strap",
+      "label": "颔带",
+      "color": "#4c3322",
+      "cubes": [
+        {
+          "name": "strap_cut",
+          "from": [
+            -4.5,
+            21,
+            -3
+          ],
+          "to": [
+            -3.5,
+            24,
+            -2
+          ],
+          "rotation": [
+            0,
+            0,
+            -15
+          ],
+          "origin": [
+            -4,
+            24,
+            -2.5
+          ]
+        },
+        {
+          "name": "strap_left",
+          "from": [
+            3.5,
+            22,
+            -3
+          ],
+          "to": [
+            4.5,
+            24,
+            -2
+          ]
+        },
+        {
+          "name": "strap_buckle",
+          "from": [
+            3.2,
+            22,
+            -3.4
+          ],
+          "to": [
+            4.8,
+            23.2,
+            -2.1
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "破面铁盔"
+}

@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "bs3d_gear:item/xing_tu_tie_jing",
+    "model": {
+      "type": "bs3d_gear:wearable"
+    }
+  }
+}

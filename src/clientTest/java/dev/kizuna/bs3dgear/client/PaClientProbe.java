@@ -23,6 +23,7 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
 import org.joml.Vector3f;
 import org.joml.Matrix4f;
@@ -39,6 +40,8 @@ final class PaClientProbe {
     private static final float WAIST_SHIFT_PIXELS = 2;
     private static final float CHEST_SHIFT_PIXELS = -3;
     private static final int BODY_COLOR = 0xff7f8890;
+    private static final int WHITE = 0xffffffff;
+    private static final Identifier STEVE = Identifier.withDefaultNamespace("textures/entity/player/wide/steve.png");
     private static final float EPSILON = 0.00001f;
     private static final float SAMPLE_X_PIXELS = 0.25f;
     private static final float SAMPLE_Z_PIXELS = 0.5f;
@@ -74,7 +77,14 @@ final class PaClientProbe {
         var frame = EntityFrame.of(state).pose();
         collector.submitCustomGeometry(matrices, RenderTypes.entityCutout(ModelAsset.WHITE), (pose, vertices) -> {
             PlayerMeshRenderer.draw(frame, frame.model().mesh().surfaces(), pose, vertices,
-                    LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, BODY_COLOR, surface -> !surface.outer());
+                    LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, BODY_COLOR,
+                    surface -> !surface.outer() && surface.bone() != BoneId.HEAD);
+        });
+        // 头用原版 Steve 皮肤画出脸，露脸的头盔（破面、开口）在截图里才看得出开口。
+        collector.submitCustomGeometry(matrices, RenderTypes.entityCutout(STEVE), (pose, vertices) -> {
+            PlayerMeshRenderer.draw(frame, frame.model().mesh().surfaces(), pose, vertices,
+                    LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, WHITE,
+                    surface -> !surface.outer() && surface.bone() == BoneId.HEAD);
         });
     }
 

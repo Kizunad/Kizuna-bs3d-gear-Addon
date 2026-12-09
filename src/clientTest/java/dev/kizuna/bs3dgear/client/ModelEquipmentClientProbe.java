@@ -39,7 +39,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 /** 实际鼠标路由、网络事务和 GPU 截图共同验证模型穿脱。 */
 final class ModelEquipmentClientProbe {
     private static final int READY_TICKS = 4;
-    private static final int GEAR_COUNT = 16;
+    private static final int GEAR_COUNT = 20;
     private static final int SCROLL_TO_END_ROWS = 100;
     private static final long TIMEOUT_MILLIS = 600_000;
     private static final int HEAD_SLOT = PlayerSlots.armorSlot(EquipmentSlot.HEAD);

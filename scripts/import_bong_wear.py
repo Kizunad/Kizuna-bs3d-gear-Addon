@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
-"""导入穿搭：源模型随仓放在 bong-source/（取自 Bong 固定提交，路径照原仓），逐文件核对 Git blob；不需要 Bong 仓。"""
+"""导入穿搭，两处来源：
+- bong-source/：取自 Bong 固定提交的 14 件，路径照原仓，逐文件核对 Git blob；不需要 Bong 仓。
+- model-source/ghost/<id>/：鬼市独卖的盔甲，design.json（底子遮罩加凸出部件）和 texture.png，由 ghost_wear.py 生成模型。
+"""
 
 import argparse
 import copy
 import hashlib
 import json
 import math
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ghost_wear  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_REF = "c01576513e451490bd73df12513227bb8637222b"
@@ -68,6 +75,22 @@ IRON_ARMOR = {
 IRON_ENCHANTABILITY = 9
 # 不随 Bong 导入、由本仓自写的文字（护甲说明、零件提示），和导入文字一起写进语言文件。
 EXTRA_LANG = ROOT / "scripts/armor_lang.json"
+GHOST_SOURCE = ROOT / "model-source/ghost"
+# 鬼市盔甲：id → (模型文件名, 部位, 中文名, 英文名, 中文描述, 英文描述)。名字和描述待 Gemini 4 定稿。
+# 防御照原版同部位铁甲（IRON_ARMOR 同一取值规矩），只占一个部位的写 armor 槽组。
+GHOST_ITEMS = {
+    "po_mian_tie_kui": ("PoMianTieKui", "head", "破面铁盔", "Broken-Visor Iron Helm",
+                        "按铁头盔算防御；不能和原版头盔同穿",
+                        "Defends like an iron helmet; cannot be worn with a vanilla helmet"),
+    "xue_wu_zha_jia": ("XueWuZhaJia", "chest", "血污札甲", "Blood-Fouled Lamellar",
+                       "按铁胸甲算防御；不能和原版胸甲同穿",
+                       "Defends like an iron chestplate; cannot be worn with a vanilla chestplate"),
+    "xing_tu_tie_jing": ("XingTuTieJing", "legs", "刑徒铁胫", "Convict's Iron Greaves",
+                         "按铁护腿加铁靴算防御；不能和原版护腿、靴子同穿",
+                         "Defends like iron leggings plus iron boots; cannot be worn with vanilla leggings or boots"),
+    "guo_shi_bu_dou_peng": ("GuoShiBuDouPeng", "cloak", "裹尸布斗篷", "Shroud Cloak",
+                            "只是外观，不加防御", "Appearance only; adds no defense"),
+}
 WAR_BINDINGS = {
     "armorHead": ("armor_head", "head"), "armorBody": ("armor_body", "chest"),
     "armorLeftArm": ("armor_body", "l_upper_arm"), "armorRightArm": ("armor_body", "r_upper_arm"),
@@ -84,6 +107,21 @@ def war_components(item_id):
     return {"minecraft:attribute_modifiers": modifiers, "minecraft:max_damage": IRON_DURABILITY[item_id],
             "minecraft:repairable": {"items": "minecraft:iron_ingot"},
             "minecraft:enchantable": {"value": IRON_ENCHANTABILITY}}
+
+
+# 鬼市盔甲照同部位的战甲取值；斗篷只是外观，没有组件。
+GHOST_IRON = {"head": "war_helm", "chest": "war_chest", "legs": "war_legs"}
+
+
+def ghost_components(item_id, slot):
+    """鬼市盔甲按同部位的铁甲取值（护甲、耐久、修补、附魔），修饰 id 换成本件自己的、后缀照旧。"""
+    source = GHOST_IRON.get(slot)
+    if source is None:
+        return None
+    components = war_components(source)
+    for modifier in components["minecraft:attribute_modifiers"]:
+        modifier["id"] = modifier["id"].replace(f"bs3d_gear:{source}.", f"bs3d_gear:{item_id}.")
+    return components
 
 
 def json_text(value):
@@ -211,41 +249,36 @@ def adapt(original, item_id):
 def build_outputs():
     outputs, sources, languages = {}, [], {"zh_cn": {}, "en_us": {}}
     previews = []
-    catalog = ["# 固定版本 Bong 穿搭；几何为骨枢轴局部像素。战装四件用 bs3d_gear:components 登记原版护甲组件，"
+    catalog = ["# 固定版本 Bong 穿搭与鬼市盔甲；几何为骨枢轴局部像素。战装四件和鬼市盔甲用 bs3d_gear:components 登记原版护甲组件，"
                "其余只是外观。", "version: 1"]
     for (item_id, (name, blob, title)), english in zip(SOURCE_BLOBS.items(), ENGLISH, strict=True):
         path = source_path(item_id, name)
         model, bindings = adapt(read_source(path, blob), item_id)
         previews.append((item_id, model, bindings))
-        outputs[RESOURCE / f"bs3d/gear/models/{name}.bbmodel"] = json_text(model)
-        description_key = f"item.bs3d_gear.{item_id}.description"
-        catalog.extend(["items {", f'  id: "bs3d_gear:{item_id}"',
-                        f'  description_translation_key: "{description_key}"',
-                        '  creative_tab: "bs3d_gear:equipment"'])
-        if item_id in IRON_ARMOR:
-            components = json.dumps(war_components(item_id), separators=(",", ":"))
-            catalog.append(f"  optional_fields {{ id: \"bs3d_gear:components\" json: '{components}' }}")
-        catalog.extend(["  wearable {",
-                        f'    title: "{title}"', f'    model: "bs3d_gear:{item_id}"'])
-        for b in bindings:
-            catalog.append('    slots { layer: "%(layer)s" bone: "%(bone)s" segment: "%(segment)s" }' % b)
-        catalog.extend([f'    asset {{ file: "models/{name}.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS',
-                        '      open_animation: "" close_animation: "" }', "  }", "}"])
-        outputs[RESOURCE / f"assets/bs3d_gear/items/{item_id}.json"] = json_text({
-            "model": {"type": "minecraft:special", "base": f"bs3d_gear:item/{item_id}",
-                      "model": {"type": "bs3d_gear:wearable"}}})
-        outputs[RESOURCE / f"assets/bs3d_gear/models/item/{item_id}.json"] = json_text({
-            "gui_light": "front", "display": {"gui": {"rotation": [10, 35, 0]},
-            "firstperson_righthand": {"scale": [0.5, 0.5, 0.5]},
-            "thirdperson_righthand": {"scale": [0.5, 0.5, 0.5]}}})
-        languages["zh_cn"][f"item.bs3d_gear.{item_id}"] = title
-        languages["en_us"][f"item.bs3d_gear.{item_id}"] = english
-        languages["zh_cn"][description_key], languages["en_us"][description_key] = DESCRIPTIONS[item_id]
+        components = war_components(item_id) if item_id in IRON_ARMOR else None
+        add_item(outputs, catalog, languages, item_id, name, title, english, DESCRIPTIONS[item_id], bindings, model,
+                 components)
         sources.append({"id": item_id, "path": path, "blob_sha1": blob, "mirror_x": not item_id.startswith("war_"),
                         "cubes": len(model["elements"]), "bindings": bindings})
+    ghost_sources = []
+    for item_id, (name, slot, title, english, zh, en) in GHOST_ITEMS.items():
+        folder = GHOST_SOURCE / item_id
+        design, texture = (folder / "design.json").read_bytes(), (folder / "texture.png").read_bytes()
+        spec = {**json.loads(design), "id": item_id, "slot": slot}
+        model, bindings = ghost_wear.bbmodel(spec, texture), ghost_wear.bindings(spec)
+        previews.append((item_id, model, bindings))
+        add_item(outputs, catalog, languages, item_id, name, title, english, (zh, en), bindings, model,
+                 ghost_components(item_id, slot), f"bs3d_gear:item/{item_id}")
+        ghost_sources.append({"id": item_id, "path": f"model-source/ghost/{item_id}",
+                              "design_sha1": hashlib.sha1(design).hexdigest(),
+                              "texture_sha1": hashlib.sha1(texture).hexdigest(),
+                              "cubes": len(model["elements"]), "bindings": bindings})
+    # 鬼市货进 Story 庙会鬼市的独有货标签：标签跨模组合并，Gear 只出数据，Story 不必反过来依赖 Gear。
+    outputs[RESOURCE / "data/meridian_story/tags/item/ghost_market/temple_wares.json"] = json_text(
+        {"replace": False, "values": [f"bs3d_gear:{item_id}" for item_id in GHOST_ITEMS]})
     outputs[RESOURCE / "bs3d/gear/items.txtpb"] = "\n".join(catalog) + "\n"
     outputs[RESOURCE / "bs3d/gear/sources.json"] = json_text({"repository": "Kizunad/Bong", "commit": SOURCE_REF,
-                                                            "models": sources})
+                                                            "models": sources, "ghost": ghost_sources})
     extra = json.loads(EXTRA_LANG.read_text(encoding="utf-8"))
     for locale, values in languages.items():
         for key, value in extra[locale].items():
@@ -256,6 +289,37 @@ def build_outputs():
         outputs[RESOURCE / f"assets/bs3d_gear/lang/{locale}.json"] = json_text(values)
     outputs[ROOT / "docs/generated/rig-overlays.svg"] = preview_svg(previews)
     return outputs
+
+
+def add_item(outputs, catalog, languages, item_id, name, title, english, descriptions, bindings, model,
+             components=None, particle=None):
+    """一件穿搭的模型、清单条目（有护甲时带原版组件）、物品模型和中英文字。"""
+    outputs[RESOURCE / f"bs3d/gear/models/{name}.bbmodel"] = json_text(model)
+    description_key = f"item.bs3d_gear.{item_id}.description"
+    catalog.extend(["items {", f'  id: "bs3d_gear:{item_id}"',
+                    f'  description_translation_key: "{description_key}"',
+                    '  creative_tab: "bs3d_gear:equipment"'])
+    if components:
+        text = json.dumps(components, separators=(",", ":"))
+        catalog.append(f"  optional_fields {{ id: \"bs3d_gear:components\" json: '{text}' }}")
+    catalog.extend(["  wearable {", f'    title: "{title}"', f'    model: "bs3d_gear:{item_id}"'])
+    for b in bindings:
+        catalog.append('    slots { layer: "%(layer)s" bone: "%(bone)s" segment: "%(segment)s" }' % b)
+    catalog.extend([f'    asset {{ file: "models/{name}.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS',
+                    '      open_animation: "" close_animation: "" }', "  }", "}"])
+    outputs[RESOURCE / f"assets/bs3d_gear/items/{item_id}.json"] = json_text({
+        "model": {"type": "minecraft:special", "base": f"bs3d_gear:item/{item_id}",
+                  "model": {"type": "bs3d_gear:wearable"}}})
+    item_model = {"gui_light": "front", "display": {"gui": {"rotation": [10, 35, 0]},
+                  "firstperson_righthand": {"scale": [0.5, 0.5, 0.5]},
+                  "thirdperson_righthand": {"scale": [0.5, 0.5, 0.5]}}}
+    if particle:
+        # 背包栏照旧画 3D 模型；粒子贴图指向这件自己的 2D 图标（CPA 照模型出，放 textures/item/，不是生成物）。
+        item_model = {"gui_light": "front", "textures": {"particle": particle}, "display": item_model["display"]}
+    outputs[RESOURCE / f"assets/bs3d_gear/models/item/{item_id}.json"] = json_text(item_model)
+    languages["zh_cn"][f"item.bs3d_gear.{item_id}"] = title
+    languages["en_us"][f"item.bs3d_gear.{item_id}"] = english
+    languages["zh_cn"][description_key], languages["en_us"][description_key] = descriptions
 
 
 def rotated(point, node):
@@ -344,7 +408,7 @@ def main():
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(value, encoding="utf-8")
-    print(f"Bong 穿搭：{len(SOURCE_BLOBS)} 件，{len(outputs)} 个生成资源，固定源校验通过")
+    print(f"Bong 穿搭 {len(SOURCE_BLOBS)} 件、鬼市盔甲 {len(GHOST_ITEMS)} 件，{len(outputs)} 个生成资源，固定源校验通过")
 
 
 if __name__ == "__main__":

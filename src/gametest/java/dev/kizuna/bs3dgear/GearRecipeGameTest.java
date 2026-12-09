@@ -2,6 +2,9 @@ package dev.kizuna.bs3dgear;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
@@ -15,6 +18,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -33,20 +37,70 @@ import net.minecraft.world.item.crafting.ShapedRecipe;
 public final class GearRecipeGameTest {
     private static final String NAMESPACE = "bs3d_gear";
     private static final String ADVANCEMENT_FOLDER = "recipes/combat/";
-    private static final int GEAR_COUNT = 16;
+    private static final int GEAR_COUNT = 20;
     private static final int GRID_SIDE = 3;
+    // 鬼市来路不明的货只在鬼市卖，没有配方，也不出现在配方书里。
+    private static final Set<String> GHOST_MARKET = Set.of("po_mian_tie_kui", "xue_wu_zha_jia", "xing_tu_tie_jing",
+            "guo_shi_bu_dou_peng");
+    // 三件铁货照同部位的铁战甲附魔：附魔台、铁砧按 enchantable 标签挑物品。
+    private static final Map<String, String> GHOST_IRON = Map.of("po_mian_tie_kui", "war_helm",
+            "xue_wu_zha_jia", "war_chest", "xing_tu_tie_jing", "war_legs");
 
     @GameTest
     public void everyWearableCraftsFromVanillaMaterialsAndUnlocksOnItsMainMaterial(GameTestHelper context) {
         // 每件：工作台按配方摆料选中的就是这份配方并产出本物品；新玩家拿到主材料后配方书里出现它。
         List<Identifier> items = items();
         context.assertTrue(items.size() == GEAR_COUNT, "穿搭物品数量不符：" + items);
+        var manager = context.getLevel().getServer().getRecipeManager();
         for (Identifier item : items) {
             ResourceKey<Recipe<?>> recipe = ResourceKey.create(Registries.RECIPE, item);
+            if (GHOST_MARKET.contains(item.getPath())) {
+                context.assertTrue(manager.byKey(recipe).isEmpty(), item + " 是鬼市货，不应有配方");
+                continue;
+            }
             assertCrafts(context, recipe, item);
             assertUnlocks(context, recipe);
         }
         context.succeed();
+    }
+
+    @GameTest
+    public void ghostMarketGoodsAreTaggedForTheTempleFair(GameTestHelper context) {
+        // 鬼市货不合成，只经 Story 庙会鬼市的独有货标签上摊；标签由 Gear 自己的数据包补进去。
+        TagKey<Item> wares = TagKey.create(Registries.ITEM,
+                Identifier.fromNamespaceAndPath("meridian_story", "ghost_market/temple_wares"));
+        for (String id : GHOST_MARKET) {
+            var item = BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(NAMESPACE, id));
+            var stack = new ItemStack(item);
+            context.assertTrue(!stack.isEmpty() && stack.is(wares), id + " 没进庙会鬼市的货单标签");
+        }
+        context.succeed();
+    }
+
+    @GameTest
+    public void ghostMarketGoodsJoinOnlyEnchantableVanillaTags(GameTestHelper context) {
+        // 原版标签里只许进 enchantable/*：能附魔是本来就要的；别的原版标签会被按标签发货的系统（类人出生兵器、
+        // 随机穿戴）当成寻常货抽出去，鬼市独有货就从鬼市以外出来了（orch 12-09 21:59）。
+        for (String id : GHOST_MARKET) {
+            Set<String> vanilla = vanillaTags(id);
+            context.assertTrue(vanilla.stream().allMatch(tag -> tag.startsWith("enchantable/")),
+                    id + " 进了能被当货源抽的原版标签：" + vanilla);
+            String iron = GHOST_IRON.get(id);
+            Set<String> expected = iron == null ? Set.of() : vanillaTags(iron);
+            context.assertTrue(iron == null || !expected.isEmpty(), iron + " 不能附魔，对照失效");
+            context.assertTrue(vanilla.equals(expected), id + " 的附魔标签 " + vanilla + " 应与 " + iron + " 相同：" + expected);
+        }
+        context.succeed();
+    }
+
+    private static Set<String> vanillaTags(String id) {
+        // 物品所在的 minecraft 命名空间标签，只留路径。
+        var item = BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(NAMESPACE, id));
+        return item.builtInRegistryHolder().tags()
+                .map(TagKey::location)
+                .filter(tag -> tag.getNamespace().equals(Identifier.DEFAULT_NAMESPACE))
+                .map(Identifier::getPath)
+                .collect(Collectors.toSet());
     }
 
     private static List<Identifier> items() {

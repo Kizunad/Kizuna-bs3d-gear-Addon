@@ -1,0 +1,516 @@
+{
+  "kind": "cloak",
+  "designer": "opus",
+  "paint": {
+    "overall": "A burial shroud worn as a cloak, painted exactly like a vanilla Minecraft texture: one texel per pixel, flat shading, 3-5 shades per material, crisp hard pixels. Coarse undyed linen gone yellow-grey with age, darker grime in the folds, yellowed brown edges, and several rust-brown dried HANDPRINTS smeared on it. Every handprint must read as a hand: a 3x2 texel palm with four 1-texel finger stripes 2-3 texels long above it, in one rust-brown colour. Do not use black or near-black anywhere: the darkest colour is a dark brown-grey for grime.",
+    "base": "The outer face (seen from behind) is coarse yellow-grey shroud linen with faint vertical weave streaks, two clear rust-brown handprints (one high on the wearer's right, one lower and dragged downward on the left), mildew spots; edges darker yellow-brown. The inner face is darker, stained.",
+    "base_color": "#b8ad8f",
+    "parts": {
+      "collar": "Stiff turned-up collar of the same shroud linen, the outer face lighter, a darker yellowed rim, a smudged fingerprint on the back.",
+      "collar_fold": "Folded-over top edge of the collar showing a darker stained lining.",
+      "mantle": "Shoulder cape layers of shroud linen, yellow-grey, grimy darker lower edge, one clear rust-brown handprint on the outer side of the upper layer.",
+      "mantle_left": "Shoulder cape layers of shroud linen, yellow-grey, the lower layer torn, grimy edges.",
+      "mantle_back": "A rolled fold of shroud linen across the upper back, yellow-grey with a darker crease.",
+      "lapels": "The cloak's front edges hanging down the chest, linen with yellow-brown frayed edges.",
+      "hem_strips": "Torn hanging strips of shroud linen, ragged frayed ends, yellow-brown edges, grime and a dried brown stain on one.",
+      "ties": "Thin dark hemp burial cords knotted at the throat, one end dangling.",
+      "torn_flap": "A torn flap of linen peeled loose, darker underside, frayed edges.",
+      "patch": "A rough patch of darker grave cloth stitched on with coarse black thread."
+    }
+  },
+  "notes": "翻起的立领（背、两侧外翻，顶边折回露里子）；下摆撕成七条，长短不一；两肩两层披肩跟上臂走；前襟两片和喉口系带；背后一块撕开的翻片和一块补丁；手印画在贴图上。",
+  "parts": [
+    {
+      "name": "collar",
+      "label": "立领",
+      "color": "#c2b796",
+      "bone": "chest",
+      "cubes": [
+        {
+          "name": "back",
+          "from": [
+            -5,
+            24,
+            3.5
+          ],
+          "to": [
+            5,
+            28,
+            4.5
+          ],
+          "rotation": [
+            15,
+            0,
+            0
+          ],
+          "origin": [
+            0,
+            24,
+            4
+          ]
+        },
+        {
+          "name": "left",
+          "from": [
+            4.5,
+            24,
+            -1.5
+          ],
+          "to": [
+            5.5,
+            27.5,
+            4.5
+          ],
+          "rotation": [
+            0,
+            0,
+            -15
+          ],
+          "origin": [
+            5,
+            24,
+            1.5
+          ]
+        },
+        {
+          "name": "right",
+          "from": [
+            -5.5,
+            24,
+            -1.5
+          ],
+          "to": [
+            -4.5,
+            27.5,
+            4.5
+          ],
+          "rotation": [
+            0,
+            0,
+            15
+          ],
+          "origin": [
+            -5,
+            24,
+            1.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "collar_fold",
+      "label": "领口折边",
+      "color": "#8f8468",
+      "bone": "chest",
+      "cubes": [
+        {
+          "name": "fold",
+          "from": [
+            -5.2,
+            27.3,
+            4.3
+          ],
+          "to": [
+            5.2,
+            28.3,
+            5.6
+          ],
+          "rotation": [
+            15,
+            0,
+            0
+          ],
+          "origin": [
+            0,
+            24,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mantle",
+      "label": "右披肩",
+      "color": "#b5aa8a",
+      "bone": "r_upper_arm",
+      "cubes": [
+        {
+          "name": "r_upper",
+          "from": [
+            -9.3,
+            21.8,
+            -3.4
+          ],
+          "to": [
+            -3.6,
+            25.5,
+            3.4
+          ]
+        },
+        {
+          "name": "r_lower",
+          "from": [
+            -9.5,
+            19.8,
+            -3.6
+          ],
+          "to": [
+            -3.8,
+            21.8,
+            3.6
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mantle_left",
+      "label": "左披肩",
+      "color": "#b0a585",
+      "bone": "l_upper_arm",
+      "cubes": [
+        {
+          "name": "l_upper",
+          "from": [
+            3.6,
+            21.3,
+            -3.4
+          ],
+          "to": [
+            9.3,
+            25.5,
+            3.4
+          ]
+        },
+        {
+          "name": "l_lower_torn",
+          "from": [
+            3.8,
+            18.8,
+            -3.6
+          ],
+          "to": [
+            9.5,
+            21.3,
+            1.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mantle_back",
+      "label": "背披",
+      "color": "#ada282",
+      "bone": "chest",
+      "cubes": [
+        {
+          "name": "roll",
+          "from": [
+            -5.2,
+            21.5,
+            2.6
+          ],
+          "to": [
+            5.2,
+            25.6,
+            4.6
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lapels",
+      "label": "前襟",
+      "color": "#bcb192",
+      "bone": "chest",
+      "cubes": [
+        {
+          "name": "right",
+          "from": [
+            -5,
+            16,
+            -3.4
+          ],
+          "to": [
+            -3,
+            24.8,
+            -2.4
+          ]
+        },
+        {
+          "name": "left",
+          "from": [
+            3,
+            14.5,
+            -3.4
+          ],
+          "to": [
+            5,
+            24.8,
+            -2.4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hem_strips",
+      "label": "撕开的下摆",
+      "color": "#a89d7e",
+      "bone": "chest",
+      "cubes": [
+        {
+          "name": "strip_1",
+          "from": [
+            -5,
+            3,
+            3.3
+          ],
+          "to": [
+            -3.4,
+            8.2,
+            4.1
+          ],
+          "rotation": [
+            0,
+            0,
+            5
+          ],
+          "origin": [
+            -4.2,
+            8.2,
+            3.7
+          ]
+        },
+        {
+          "name": "strip_2",
+          "from": [
+            -3.2,
+            1.5,
+            3.3
+          ],
+          "to": [
+            -1.6,
+            8.2,
+            4.1
+          ]
+        },
+        {
+          "name": "strip_3",
+          "from": [
+            -1.4,
+            4.5,
+            3.3
+          ],
+          "to": [
+            0,
+            8.2,
+            4.1
+          ],
+          "rotation": [
+            0,
+            0,
+            -6
+          ],
+          "origin": [
+            -0.7,
+            8.2,
+            3.7
+          ]
+        },
+        {
+          "name": "strip_4",
+          "from": [
+            0.2,
+            2,
+            3.3
+          ],
+          "to": [
+            1.8,
+            8.2,
+            4.1
+          ],
+          "rotation": [
+            -8,
+            0,
+            0
+          ],
+          "origin": [
+            1,
+            8.2,
+            3.7
+          ]
+        },
+        {
+          "name": "strip_5",
+          "from": [
+            2,
+            3.5,
+            3.3
+          ],
+          "to": [
+            3.4,
+            8.2,
+            4.1
+          ]
+        },
+        {
+          "name": "strip_6",
+          "from": [
+            3.6,
+            5,
+            3.3
+          ],
+          "to": [
+            5,
+            8.2,
+            4.1
+          ],
+          "rotation": [
+            0,
+            0,
+            -10
+          ],
+          "origin": [
+            4.3,
+            8.2,
+            3.7
+          ]
+        },
+        {
+          "name": "strip_7_short",
+          "from": [
+            -1.6,
+            6,
+            3.4
+          ],
+          "to": [
+            0.4,
+            8.2,
+            4.2
+          ],
+          "rotation": [
+            0,
+            0,
+            12
+          ],
+          "origin": [
+            -0.6,
+            8.2,
+            3.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ties",
+      "label": "喉口系带",
+      "color": "#4a3e30",
+      "bone": "chest",
+      "cubes": [
+        {
+          "name": "knot",
+          "from": [
+            -1,
+            22.5,
+            -3.6
+          ],
+          "to": [
+            1,
+            24,
+            -2.6
+          ]
+        },
+        {
+          "name": "cord_left",
+          "from": [
+            1,
+            23,
+            -3.4
+          ],
+          "to": [
+            3,
+            23.6,
+            -2.8
+          ]
+        },
+        {
+          "name": "cord_right",
+          "from": [
+            -3,
+            23,
+            -3.4
+          ],
+          "to": [
+            -1,
+            23.6,
+            -2.8
+          ]
+        },
+        {
+          "name": "cord_end",
+          "from": [
+            -0.5,
+            19,
+            -3.6
+          ],
+          "to": [
+            0,
+            22.5,
+            -3.1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "torn_flap",
+      "label": "撕开的翻片",
+      "color": "#9c9172",
+      "bone": "chest",
+      "cubes": [
+        {
+          "name": "flap",
+          "from": [
+            1,
+            8.6,
+            4.2
+          ],
+          "to": [
+            4,
+            12.6,
+            4.8
+          ],
+          "rotation": [
+            0,
+            0,
+            20
+          ],
+          "origin": [
+            2.5,
+            12.6,
+            4.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "patch",
+      "label": "补丁",
+      "color": "#7d735c",
+      "bone": "chest",
+      "cubes": [
+        {
+          "name": "patch",
+          "from": [
+            -4,
+            15,
+            4.2
+          ],
+          "to": [
+            -1.5,
+            18,
+            4.5
+          ]
+        }
+      ]
+    }
+  ]
+}
