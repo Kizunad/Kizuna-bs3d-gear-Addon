@@ -20,11 +20,22 @@ public final class GearRenderer {
     public GearRenderer(RigidBindings bindings) {
         this.bindings = bindings;
         for (var type : WearableItems.types().values()) {
-            var id = type.id();
-            if (id.getNamespace().equals("bs3d_gear")) {
-                types.put(id.toString(), type);
+            types.put(type.id().toString(), type);
+        }
+    }
+
+    /** 别的附属登记的穿戴物（比如医疗的夹板、绷带）也由这里画；晚于本渲染器登记的类型第一次见到时补进来。 */
+    private WearableItems.Definition type(String id) {
+        var type = types.get(id);
+        if (type == null) {
+            for (var candidate : WearableItems.types().values()) {
+                if (candidate.id().toString().equals(id)) {
+                    types.put(id, candidate);
+                    return candidate;
+                }
             }
         }
+        return type;
     }
 
     public void submit(PoseStack base, List<WornModel> worn, Context context) {
@@ -34,7 +45,7 @@ public final class GearRenderer {
             return;
         }
         for (WornModel entry : worn) {
-            WearableItems.Definition type = types.get(entry.getItemType());
+            WearableItems.Definition type = type(entry.getItemType());
             if (type == null || !entry.hasWearableSlot()) {
                 continue;
             }
