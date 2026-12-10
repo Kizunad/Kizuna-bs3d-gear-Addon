@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "bs3d_gear:item/xiu_pian_hu_mu_icon"
+  }
+}

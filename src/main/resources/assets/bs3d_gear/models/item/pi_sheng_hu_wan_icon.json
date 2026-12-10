@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "bs3d_gear:item/pi_sheng_hu_wan_icon"
+  }
+}

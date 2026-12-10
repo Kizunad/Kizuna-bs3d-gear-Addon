@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "bs3d_gear:item/gu_pian_jian_jia_icon"
+  }
+}

@@ -80,16 +80,21 @@ GHOST_SOURCE = ROOT / "model-source/ghost"
 # 防御照原版同部位铁甲（IRON_ARMOR 同一取值规矩），只占一个部位的写 armor 槽组。
 GHOST_ITEMS = {
     "po_mian_tie_kui": ("PoMianTieKui", "head", "破面铁盔", "Broken-Visor Iron Helm",
-                        "按铁头盔算防御；不能和原版头盔同穿",
-                        "Defends like an iron helmet; cannot be worn with a vanilla helmet"),
+                        "半边面甲裂了一大块，护身本事同铁头盔一样，戴了就套不上寻常头盔。",
+                        "Half the visor is split wide open. It guards like an iron helmet, and no ordinary "
+                        "helmet fits over it."),
     "xue_wu_zha_jia": ("XueWuZhaJia", "chest", "血污札甲", "Blood-Fouled Lamellar",
-                       "按铁胸甲算防御；不能和原版胸甲同穿",
-                       "Defends like an iron chestplate; cannot be worn with a vanilla chestplate"),
+                       "黑渍干在层层铁片缝中，防身抵得上铁胸甲，不可再与寻常胸甲同穿。",
+                       "Black stains have dried between the rows of iron plates. Protects like an iron "
+                       "chestplate; cannot be worn with an ordinary one."),
     "xing_tu_tie_jing": ("XingTuTieJing", "legs", "刑徒铁胫", "Convict's Iron Greaves",
-                         "按铁护腿加铁靴算防御；不能和原版护腿、靴子同穿",
-                         "Defends like iron leggings plus iron boots; cannot be worn with vanilla leggings or boots"),
+                         "脚踝悬着半截断链，防御抵铁护腿加铁靴，只是再穿不上寻常护腿与靴子。",
+                         "Half a broken chain hangs at one ankle. Protects like iron leggings plus iron "
+                         "boots, and leaves no room for ordinary leggings or boots."),
     "guo_shi_bu_dou_peng": ("GuoShiBuDouPeng", "cloak", "裹尸布斗篷", "Shroud Cloak",
-                            "只是外观，不加防御", "Appearance only; adds no defense"),
+                            "背上印着张开五指的红手印，灰白下摆烂成条。披着只作外观，半点不加防御。",
+                            "A red handprint, five fingers spread, marks the back; the grey-white hem is in "
+                            "ribbons. Worn for looks only, with no defense at all."),
 }
 WAR_BINDINGS = {
     "armorHead": ("armor_head", "head"), "armorBody": ("armor_body", "chest"),
@@ -268,7 +273,7 @@ def build_outputs():
         model, bindings = ghost_wear.bbmodel(spec, texture), ghost_wear.bindings(spec)
         previews.append((item_id, model, bindings))
         add_item(outputs, catalog, languages, item_id, name, title, english, (zh, en), bindings, model,
-                 ghost_components(item_id, slot), f"bs3d_gear:item/{item_id}")
+                 ghost_components(item_id, slot))
         ghost_sources.append({"id": item_id, "path": f"model-source/ghost/{item_id}",
                               "design_sha1": hashlib.sha1(design).hexdigest(),
                               "texture_sha1": hashlib.sha1(texture).hexdigest(),
@@ -292,7 +297,7 @@ def build_outputs():
 
 
 def add_item(outputs, catalog, languages, item_id, name, title, english, descriptions, bindings, model,
-             components=None, particle=None):
+             components=None):
     """一件穿搭的模型、清单条目（有护甲时带原版组件）、物品模型和中英文字。"""
     outputs[RESOURCE / f"bs3d/gear/models/{name}.bbmodel"] = json_text(model)
     description_key = f"item.bs3d_gear.{item_id}.description"
@@ -307,19 +312,20 @@ def add_item(outputs, catalog, languages, item_id, name, title, english, descrip
         catalog.append('    slots { layer: "%(layer)s" bone: "%(bone)s" segment: "%(segment)s" }' % b)
     catalog.extend([f'    asset {{ file: "models/{name}.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS',
                     '      open_animation: "" close_animation: "" }', "  }", "}"])
-    outputs[RESOURCE / f"assets/bs3d_gear/items/{item_id}.json"] = json_text({
-        "model": {"type": "minecraft:special", "base": f"bs3d_gear:item/{item_id}",
-                  "model": {"type": "bs3d_gear:wearable"}}})
-    item_model = {"gui_light": "front", "display": {"gui": {"rotation": [10, 35, 0]},
-                  "firstperson_righthand": {"scale": [0.5, 0.5, 0.5]},
-                  "thirdperson_righthand": {"scale": [0.5, 0.5, 0.5]}}}
-    if particle:
-        # 背包栏照旧画 3D 模型；粒子贴图指向这件自己的 2D 图标（CPA 照模型出，放 textures/item/，不是生成物）。
-        item_model = {"gui_light": "front", "textures": {"particle": particle}, "display": item_model["display"]}
-    outputs[RESOURCE / f"assets/bs3d_gear/models/item/{item_id}.json"] = json_text(item_model)
+    item_icon(outputs, item_id)
     languages["zh_cn"][f"item.bs3d_gear.{item_id}"] = title
     languages["en_us"][f"item.bs3d_gear.{item_id}"] = english
     languages["zh_cn"][description_key], languages["en_us"][description_key] = descriptions
+
+
+
+def item_icon(outputs, item_id):
+    """照原版盔甲：只有穿在身上是 3D 模型；背包、手持、掉地上、展示框都画这件自己的 2D 图标。
+    图标 textures/item/<id>_icon.png 是 CPA 照游戏内实拍画的，不是生成物；这里只出指向它的两份 json。"""
+    outputs[RESOURCE / f"assets/bs3d_gear/items/{item_id}.json"] = json_text(
+        {"model": {"type": "minecraft:model", "model": f"bs3d_gear:item/{item_id}_icon"}})
+    outputs[RESOURCE / f"assets/bs3d_gear/models/item/{item_id}_icon.json"] = json_text(
+        {"parent": "minecraft:item/generated", "textures": {"layer0": f"bs3d_gear:item/{item_id}_icon"}})
 
 
 def rotated(point, node):

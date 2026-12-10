@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "bs3d_gear:item/xing_tu_tie_jing_icon"
+  }
+}

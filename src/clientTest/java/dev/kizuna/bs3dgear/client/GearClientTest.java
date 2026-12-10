@@ -24,10 +24,9 @@ final class GearClientTest {
     }
 
     @Test
-    void everyRegisteredAssetLoadsAllDeclaredSegmentsAndItemRenderer() {
+    void everyRegisteredAssetLoadsAllDeclaredSegments() {
         var types = types();
         assertEquals(GEAR_COUNT, types.size());
-        var itemModel = new GearItemModel();
         for (var type : types) {
             var stack = WearableItems.create(type.id());
             assertNull(ContainerItems.definition(stack));
@@ -43,7 +42,6 @@ final class GearClientTest {
                 }
                 assertNotNull(WearRig.bone(slot.getBone()));
             }
-            assertNotNull(itemModel.extractArgument(stack));
         }
     }
 

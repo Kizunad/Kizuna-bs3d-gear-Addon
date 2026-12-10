@@ -34,7 +34,6 @@ public final class GearClient implements ClientModInitializer {
                 .map(VolumeModule.class::cast)
                 .findFirst().orElseThrow();
         var renderer = new GearRenderer(bindings);
-        GearItemModel.register();
         PieceTooltip.register();
         LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, parent, helper, context) -> {
             if (parent instanceof AvatarRenderer<?> avatar) {

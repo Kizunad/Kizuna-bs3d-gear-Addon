@@ -1,9 +1,6 @@
 {
   "model": {
-    "type": "minecraft:special",
-    "base": "bs3d_gear:item/war_suit",
-    "model": {
-      "type": "bs3d_gear:wearable"
-    }
+    "type": "minecraft:model",
+    "model": "bs3d_gear:item/war_suit_icon"
   }
 }
