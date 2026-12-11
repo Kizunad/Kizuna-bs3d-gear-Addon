@@ -2,6 +2,7 @@ package dev.kizuna.bs3dgear;
 
 import dev.kizuna.backpack3d.item.ContainerItems;
 import dev.kizuna.backpack3d.item.WearableItems;
+import dev.kizuna.backpack3d.item.WearableRemoval;
 import dev.kizuna.backpack3d.protocol.StackCodec;
 import dev.kizuna.backpack3d.protocol.Volumes;
 import dev.kizuna.backpack3d.protocol.pb.VolumeProtocol.MoveRequest;
@@ -35,7 +36,7 @@ public final class GearEquipmentGameTest {
         try (var fixture = new GearTestPlayer(context)) {
             var player = fixture.player;
             var stacks = new ArrayList<ItemStack>();
-            WearableItems.types().values().forEach(type -> stacks.add(WearableItems.create(type.id())));
+            stacks.addAll(wearables(false /* ownerManaged */));
             ContainerItems.types().values().stream().filter(type -> !type.mounts().isEmpty())
                     .forEach(type -> stacks.add(ContainerItems.create(type.id())));
             for (ItemStack stack : stacks) {
@@ -54,13 +55,25 @@ public final class GearEquipmentGameTest {
         context.succeed();
     }
 
+    /** 由主人附属接管取下的穿戴物（例如上在伤处的夹板）只能由那个附属穿上；取下后给什么由它定，在它自己仓里验。 */
+    @GameTest
+    public void ownerManagedWearablesCannotBeWornByHand(GameTestHelper context) throws IOException {
+        try (var fixture = new GearTestPlayer(context)) {
+            var player = fixture.player;
+            for (ItemStack stack : wearables(true /* ownerManaged */)) {
+                rejectedUnchanged(context, player, wearRequest(player, stack));
+                player.getInventory().clearContent();
+            }
+        }
+        context.succeed();
+    }
+
     @GameTest
     public void fullInventoryStaleRevisionAndForeignIdentityLeaveEquipmentUntouched(GameTestHelper context)
             throws IOException {
         try (var owner = new GearTestPlayer(context); var stranger = new GearTestPlayer(context)) {
             var player = owner.player;
-            var type = WearableItems.types().values().iterator().next();
-            var stack = WearableItems.create(type.id());
+            var stack = wearables(false /* ownerManaged */).getFirst();
             String id = wear(player, stack);
             var remove = request(player, id, Volumes.PLAYER).build();
             for (int slot = 0; slot < Inventory.INVENTORY_SIZE; slot++) {
@@ -93,6 +106,14 @@ public final class GearEquipmentGameTest {
             rejectedUnchanged(context, player, wearRequest(player, ContainerItems.create(BELT)));
         }
         context.succeed();
+    }
+
+    /** 每种已登记的穿戴物各一件：ownerManaged 为真时只要由主人附属接管取下的，为假时只要玩家自己能穿脱的。 */
+    private static List<ItemStack> wearables(boolean ownerManaged) {
+        return WearableItems.types().values().stream()
+                .map(type -> WearableItems.create(type.id()))
+                .filter(stack -> WearableRemoval.managed(stack) == ownerManaged)
+                .toList();
     }
 
     private static void rejectedUnchanged(GameTestHelper context, ServerPlayer player, MoveRequest request)
