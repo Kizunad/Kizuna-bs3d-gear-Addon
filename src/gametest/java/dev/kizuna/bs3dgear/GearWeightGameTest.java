@@ -8,6 +8,7 @@ import dev.kizuna.backpack3d.protocol.pb.VolumeProtocol.WornContainer;
 import dev.kizuna.backpack3d.server.PlayerStorage;
 import dev.kizuna.bs3d.weights.server.Burden;
 import dev.kizuna.bs3d.weights.server.WeightRules;
+import java.util.Set;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
@@ -17,6 +18,9 @@ import net.minecraft.world.item.ItemStack;
 
 /** 生产 Weights API 读取 Gear 的真实清单和 BS3D 穿脱结果。 */
 public final class GearWeightGameTest {
+    // BS3D 自带的容器里只有这十件来自 Bong；后来加的自制背包各自在 BS3D 清单里登记重量，不归这里核。
+    private static final Set<String> BONG_CONTAINERS = Set.of("gu_jia_bei_lou", "xiu_kuang_bei_jia", "za_pi_xing_nang",
+            "pi_nang_xiong_gua", "herb_pouch", "ore_sack", "water_skin", "moisture_guard", "coin_box", "ku_teng_yao_dai");
     private static final int REFRESH_TICKS = 6;
     private static final int TEST_TIMEOUT = 240;
     private static final long POUCH_GRAMS = 300;
@@ -57,7 +61,7 @@ public final class GearWeightGameTest {
         var player = fixture.player;
         var sequence = context.startSequence();
         for (var type : ContainerItems.types().values()) {
-            if (!type.id().getNamespace().equals("bs3d")) {
+            if (!type.id().getNamespace().equals("bs3d") || !BONG_CONTAINERS.contains(type.id().getPath())) {
                 continue;
             }
             sequence.thenExecute(() -> wearContainer(player, type.id()));
