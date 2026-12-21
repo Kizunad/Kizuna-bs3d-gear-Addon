@@ -207,6 +207,26 @@ def mirror_cube(cube):
         face["rotation"] = (-face.get("rotation", 0)) % 360
 
 
+# 战裙护胫：源模型侧板外表面正好落在腿面 x=±2 上，和人体腿深度打架、时隐时现；
+# 侧板整块往外挪，前后板和绑带的外缘跟到新位置。
+GREAVE_OUT = 0.25
+GREAVE_EDGE = 2.0
+
+
+def push_greave(cube):
+    name = cube["name"]
+    if not name.startswith("greave_"):
+        return
+    sign = 1 if name.endswith("_l") else -1
+    outer = "to" if sign > 0 else "from"
+    if abs(cube[outer][0] - sign * GREAVE_EDGE) > 1e-6:
+        raise ValueError(f"护胫外缘不在腿面上，源模型变了要重新核对：{name}")
+    cube[outer][0] = round(cube[outer][0] + sign * GREAVE_OUT, 6)
+    if name.startswith("greave_side_"):
+        inner = "from" if sign > 0 else "to"
+        cube[inner][0] = round(cube[inner][0] + sign * GREAVE_OUT, 6)
+        cube["origin"][0] = round(cube["origin"][0] + sign * GREAVE_OUT, 6)
+
 def adapt(original, item_id):
     model = copy.deepcopy(original)
     if model.get("animations"):
@@ -238,6 +258,8 @@ def adapt(original, item_id):
                 mirror_cube(cube)
             for key in ("from", "to", "origin"):
                 cube[key] = [round(v - p, 6) for v, p in zip(cube[key], pivot)]
+            if war:
+                push_greave(cube)
             selected.append(cube)
         bindings.append({"segment": group["name"], "layer": layer, "bone": bone})
     if len({c["uuid"] for c in selected}) != len(selected):
