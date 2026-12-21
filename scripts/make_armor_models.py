@@ -156,7 +156,7 @@ def png_bytes(pixel, width=TEXTURE_SIZE, height=TEXTURE_SIZE):
 
 # BS3D ModelAsset 每面四个角点的编号（第 0 位 x、第 1 位 y、第 2 位 z 取 to）。
 BS3D_FACE_VERTICES = {"west": (0, 4, 6, 2), "east": (5, 1, 3, 7), "north": (1, 0, 2, 3),
-                      "south": (4, 5, 7, 6), "up": (2, 6, 7, 3), "down": (1, 5, 4, 0)}
+                      "south": (4, 5, 7, 6), "up": (6, 7, 3, 2), "down": (0, 1, 5, 4)}
 FACES = ("north", "east", "south", "west", "up", "down")
 
 # 配色取原版铁甲的亮灰，往暗处多加两档，好画包边和铆钉阴影；皮带取熟皮。
@@ -194,10 +194,10 @@ def face_uv(face, rect):
         s, t = texture_fraction(face, (vertex & 1, (vertex >> 1) & 1, (vertex >> 2) & 1))
         wanted.append((x0 + s * width, y0 + t * height))
     for turns in range(4):
-        # ModelAsset.bakeFace：角点 c 取 coords[(c − turns) mod 4]，coords = (u0,v1),(u1,v1),(u1,v0),(u0,v0)。
+        # ModelAsset.bakeFace：角点 c 取 coords[(c + turns) mod 4]，coords = (u0,v1),(u1,v1),(u1,v0),(u0,v0)。
         slots = {}
         for corner, (u, v) in enumerate(wanted):
-            key = (corner - turns) % 4
+            key = (corner + turns) % 4
             if (slots.setdefault(("u0", "u1", "u1", "u0")[key], u) != u
                     or slots.setdefault(("v1", "v1", "v0", "v0")[key], v) != v):
                 break

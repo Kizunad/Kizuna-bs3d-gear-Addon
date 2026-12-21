@@ -21,7 +21,7 @@ FACES = ("right", "left", "front", "back", "top", "bottom")
 BB_FACE = {"right": "west", "left": "east", "front": "north", "back": "south", "top": "up", "bottom": "down"}
 # BS3D ModelAsset：面序 west、east、north、south、up、down；顶点编号第 0、1、2 位分别取 x、y、z 的 to。
 BS3D_FACE_VERTICES = {"west": (0, 4, 6, 2), "east": (5, 1, 3, 7), "north": (1, 0, 2, 3),
-                      "south": (4, 5, 7, 6), "up": (2, 6, 7, 3), "down": (1, 5, 4, 0)}
+                      "south": (4, 5, 7, 6), "up": (6, 7, 3, 2), "down": (0, 1, 5, 4)}
 MASK_FACES = ("front", "right", "left", "back", "top")
 
 
@@ -107,10 +107,10 @@ def face_uv(face, rect):
         s, t = _texture_fraction(face, corner)
         wanted.append((x0 + s * width, y0 + t * height))
     for turns in range(4):
-        # ModelAsset.bakeFace：角点 c 取 coords[(c − turns) mod 4]，coords = (u0,v1),(u1,v1),(u1,v0),(u0,v0)。
+        # ModelAsset.bakeFace：角点 c 取 coords[(c + turns) mod 4]，coords = (u0,v1),(u1,v1),(u1,v0),(u0,v0)。
         slots = {}
         for corner, (u, v) in enumerate(wanted):
-            key = (corner - turns) % 4
+            key = (corner + turns) % 4
             if (slots.setdefault(("u0", "u1", "u1", "u0")[key], u) != u
                     or slots.setdefault(("v1", "v1", "v0", "v0")[key], v) != v):
                 break

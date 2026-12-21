@@ -202,8 +202,8 @@ def mirror_cube(cube):
     for name, face in faces.items():
         if "uv" not in face:
             continue
-        a, b = (1, 3) if name in ("up", "down") else (0, 2)
-        face["uv"][a], face["uv"][b] = face["uv"][b], face["uv"][a]
+        # 六个面的贴图横向都沿 x（顶底面同原版、Blockbench），左右镜像一律翻 u。
+        face["uv"][0], face["uv"][2] = face["uv"][2], face["uv"][0]
         face["rotation"] = (-face.get("rotation", 0)) % 360
 
 

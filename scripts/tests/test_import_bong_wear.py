@@ -12,7 +12,7 @@ class ImportContractTest(unittest.TestCase):
     def test_mirror_maps_every_face_vertex_and_uv_rotation(self):
         # 将反射前后相同空间顶点的 UV 对拍，覆盖六个面、四种 UV 朝向和非正方贴图。
         vertices = {"west": [0, 4, 6, 2], "east": [5, 1, 3, 7], "north": [1, 0, 2, 3],
-                    "south": [4, 5, 7, 6], "up": [2, 6, 7, 3], "down": [1, 5, 4, 0]}
+                    "south": [4, 5, 7, 6], "up": [6, 7, 3, 2], "down": [0, 1, 5, 4]}
         for rotation in (0, 90, 180, 270):
             cube = {"from": [1, 2, 3], "to": [4, 5, 6], "origin": [7, 8, 9], "rotation": [10, 20, 30],
                     "faces": {name: {"uv": [2, 3, 7, 11], "rotation": rotation} for name in vertices}}
@@ -61,7 +61,7 @@ class ImportContractTest(unittest.TestCase):
     def uv(face, vertex):
         u0, v0, u1, v1 = face["uv"]
         corners = [(u0, v1), (u1, v1), (u1, v0), (u0, v0)]
-        return corners[(vertex - face.get("rotation", 0) // 90) % 4]
+        return corners[(vertex + face.get("rotation", 0) // 90) % 4]
 
 
 if __name__ == "__main__":

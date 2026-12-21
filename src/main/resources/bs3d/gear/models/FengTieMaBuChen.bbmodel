@@ -86,18 +86,16 @@
             9,
             12
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            18,
-            17,
             9,
-            12
+            12,
+            18,
+            17
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -171,18 +169,16 @@
             34,
             0
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            40,
-            6,
             34,
-            0
+            0,
+            40,
+            6
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -256,18 +252,16 @@
             27,
             12
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            36,
-            17,
             27,
-            12
+            12,
+            36,
+            17
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -341,18 +335,16 @@
             18,
             29
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            21,
-            30,
             18,
-            29
+            29,
+            21,
+            30
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -426,18 +418,16 @@
             24,
             29
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            27,
-            30,
             24,
-            29
+            29,
+            27,
+            30
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -511,18 +501,16 @@
             30,
             29
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
+            30,
+            29,
             33,
-            30,
-            30,
-            29
+            30
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -596,18 +584,16 @@
             36,
             29
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            39,
-            30,
             36,
-            29
+            29,
+            39,
+            30
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -681,18 +667,16 @@
             42,
             29
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            45,
-            30,
             42,
-            29
+            29,
+            45,
+            30
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -766,18 +750,16 @@
             48,
             29
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            51,
-            30,
             48,
-            29
+            29,
+            51,
+            30
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -851,18 +833,16 @@
             54,
             29
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            57,
-            30,
             54,
-            29
+            29,
+            57,
+            30
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -936,18 +916,16 @@
             60,
             29
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            63,
-            30,
             60,
-            29
+            29,
+            63,
+            30
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -1021,18 +999,16 @@
             3,
             30
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            6,
-            31,
             3,
-            30
+            30,
+            6,
+            31
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -1106,18 +1082,16 @@
             27,
             28
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            30,
-            29,
             27,
-            28
+            28,
+            30,
+            29
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -1191,18 +1165,16 @@
             33,
             28
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            36,
-            29,
             33,
-            28
+            28,
+            36,
+            29
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -1276,18 +1248,16 @@
             39,
             28
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            42,
-            29,
             39,
-            28
+            28,
+            42,
+            29
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -1361,18 +1331,16 @@
             45,
             28
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            48,
-            29,
             45,
-            28
+            28,
+            48,
+            29
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -1446,18 +1414,16 @@
             51,
             28
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            54,
-            29,
             51,
-            28
+            28,
+            54,
+            29
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -1531,18 +1497,16 @@
             57,
             28
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            60,
-            29,
             57,
-            28
+            28,
+            60,
+            29
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -1616,18 +1580,16 @@
             63,
             28
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            3,
-            30,
             0,
-            29
+            29,
+            3,
+            30
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -1701,18 +1663,16 @@
             6,
             29
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            9,
-            30,
             6,
-            29
+            29,
+            9,
+            30
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -1786,18 +1746,16 @@
             12,
             29
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            15,
-            30,
             12,
-            29
+            29,
+            15,
+            30
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -1871,18 +1829,16 @@
             40,
             12
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            44,
-            17,
             40,
-            12
+            12,
+            44,
+            17
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -1956,18 +1912,16 @@
             45,
             0
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            50,
-            6,
             45,
-            0
+            0,
+            50,
+            6
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -2041,18 +1995,16 @@
             48,
             12
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            52,
-            17,
             48,
-            12
+            12,
+            52,
+            17
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -2126,18 +2078,16 @@
             55,
             0
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            60,
-            6,
             55,
-            0
+            0,
+            60,
+            6
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -2211,18 +2161,16 @@
             4,
             28
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            8,
-            29,
             4,
-            28
+            28,
+            8,
+            29
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -2296,18 +2244,16 @@
             58,
             27
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            62,
-            28,
             58,
-            27
+            27,
+            62,
+            28
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -2381,18 +2327,16 @@
             20,
             28
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            24,
-            29,
             20,
-            28
+            28,
+            24,
+            29
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     },
@@ -2466,18 +2410,16 @@
             12,
             28
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         },
         "down": {
           "uv": [
-            16,
-            29,
             12,
-            28
+            28,
+            16,
+            29
           ],
-          "texture": 0,
-          "rotation": 90
+          "texture": 0
         }
       }
     }

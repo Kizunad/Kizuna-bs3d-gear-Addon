@@ -5,7 +5,7 @@
 ## 确定性转换
 
 1. `git show <commit>:<path>` 获取源 JSON，重算 Git blob 摘要并与固定表对拍。源仓脏工作区不参与导入。
-2. 普通 gear 提升未旋转 root 的直属子组，沿 X 反射立方体、组枢轴和旋转 Y/Z。交换东西面；侧面翻 U、顶底面翻 V；反转面 UV 旋转。六面、四个 UV 朝向均有逐顶点对拍测试。
+2. 普通 gear 提升未旋转 root 的直属子组，沿 X 反射立方体、组枢轴和旋转 Y/Z。交换东西面；六个面都翻 U（BS3D 顶底面的贴图横向沿 X，同原版、Blockbench）；反转面 UV 旋转。六面、四个 UV 朝向均有逐顶点对拍测试。
 3. War 坐标不镜像，清除 WarHelm/WarSuit 的 armorHead 编辑残余旋转，移除 WarSuit 的 reference 组及其五个参考方块。可见模型与内嵌 PNG 保留；只清除机器相关外部纹理路径。
 4. 每个顶层分组减去绑定骨枢轴，内部组链和 UUID 保留。`raw_segments` 阻止 BS3D 自动居中或缩放。跨关节形状目前只做刚性跟骨。
 5. `assets/bs3d_gear/rig.json` 同时供导入脚本和 Java 使用。clientTest 对拍实际 PA 骨架的枢轴，并以真实骨矩阵变换采样点校验转换。
