@@ -10,14 +10,15 @@ import net.minecraft.world.entity.EquipmentSlotGroup;
 
 /**
  * 身体五个部位：头、身、臂、腿、脚各有一个甲层，外观层按所在位置归入其中一个部位。
+ * 衣裳（cloth_body、cloth_legs）是穿在甲里面的零件，能和同部位的甲同穿。
  * 臂甲没有原版槽，附魔按身甲的原版槽（胸）判断。
  */
 public enum ArmorPart {
     HEAD(WearableLayers.ARMOR_HEAD, EquipmentSlot.HEAD, Set.of("head", "eyes", "face")),
-    BODY(WearableLayers.ARMOR_BODY, EquipmentSlot.CHEST, Set.of("neck", "cape")),
+    BODY(WearableLayers.ARMOR_BODY, EquipmentSlot.CHEST, Set.of("neck", "cape", "cloth_body")),
     ARMS(WearableLayers.ARMOR_ARMS, EquipmentSlot.CHEST, Set.of(WearableLayers.LEFT_SHOULDER, "right_shoulder",
             "left_wrist", "right_wrist")),
-    LEGS(WearableLayers.ARMOR_LEGS, EquipmentSlot.LEGS, Set.of("left_leg", "right_leg")),
+    LEGS(WearableLayers.ARMOR_LEGS, EquipmentSlot.LEGS, Set.of("left_leg", "right_leg", "cloth_legs")),
     FEET(WearableLayers.ARMOR_FEET, EquipmentSlot.FEET, Set.of("left_foot", "right_foot"));
 
     private final String armorLayer;

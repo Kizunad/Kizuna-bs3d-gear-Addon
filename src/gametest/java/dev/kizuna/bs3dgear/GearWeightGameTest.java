@@ -23,6 +23,8 @@ public final class GearWeightGameTest {
             "pi_nang_xiong_gua", "herb_pouch", "ore_sack", "water_skin", "moisture_guard", "coin_box", "ku_teng_yao_dai");
     private static final int REFRESH_TICKS = 6;
     private static final int TEST_TIMEOUT = 240;
+    // 每件穿一次、脱一次，各等一轮刷新；件数多了要按件数给够。
+    private static final int WEARABLES_TIMEOUT = 900;
     private static final long POUCH_GRAMS = 300;
     private static final long COIN_BOX_GRAMS = 800;
     private static final long MOISTURE_GUARD_GRAMS = 100;
@@ -30,7 +32,7 @@ public final class GearWeightGameTest {
     private static final long LINER_GRAMS = 4000;
     private static final long ARM_GUARD_GRAMS = 3000;
 
-    @GameTest(maxTicks = TEST_TIMEOUT)
+    @GameTest(maxTicks = WEARABLES_TIMEOUT)
     public void everyWearableCountsOnceAndUnequippingKeepsItsRealWeight(GameTestHelper context) {
         var fixture = new GearTestPlayer(context);
         var player = fixture.player;
@@ -91,6 +93,9 @@ public final class GearWeightGameTest {
         }
         if (id.equals("tie_bi_jia")) {
             return ARM_GUARD_GRAMS;
+        }
+        if (GearSets.contains(id)) {
+            return GearSets.piece(id).grams();
         }
         return WeightRules.DEFAULT_UNIT_GRAMS;
     }

@@ -1,0 +1,35 @@
+{
+  "texture": [64, 32],
+  "segments": [
+    {"segment": "upper_l", "layer": "armor_arms", "bone": "l_upper_arm"},
+    {"segment": "lower_l", "layer": "armor_arms", "bone": "l_forearm"},
+    {"segment": "upper_r", "layer": "armor_arms", "bone": "r_upper_arm"},
+    {"segment": "lower_r", "layer": "armor_arms", "bone": "r_forearm"}
+  ],
+  "cubes": [
+    {"name": "sleeve", "segment": "upper_l", "from": [3.95, 18.8, -2.3], "to": [8.3, 24.8, 2.3], "faces": {"right": [0, 0, 5, 6], "left": [5, 0, 5, 6], "front": [22, 0, 4, 6], "back": [18, 0, 4, 6], "top": [58, 6, 4, 5], "bottom": [54, 6, 4, 5]}},
+    {"name": "sleeve_roll", "segment": "upper_l", "from": [3.9, 18.6, -2.6], "to": [8.6, 19.9, 2.6], "faces": {"right": [11, 16, 5, 1], "left": [21, 16, 5, 1], "front": [51, 16, 5, 1], "back": [36, 16, 5, 1], "top": [10, 6, 5, 5], "bottom": [31, 0, 5, 5]}},
+    {"name": "armband", "segment": "upper_l", "from": [3.9, 21.2, -2.45], "to": [8.45, 22.3, 2.45], "faces": {"right": [0, 19, 5, 1], "left": [25, 19, 5, 1], "front": [5, 19, 5, 1], "back": [10, 19, 5, 1], "top": [40, 6, 5, 5], "bottom": [51, 0, 5, 5]}},
+    {"name": "armband_knot", "segment": "upper_l", "from": [8.3, 21.1, -0.6], "to": [8.95, 22.4, 0.6], "faces": {"right": [49, 20, 1, 1], "left": [51, 20, 1, 1], "front": [51, 20, 1, 1], "back": [49, 20, 1, 1], "top": [51, 20, 1, 1], "bottom": [45, 20, 1, 1]}},
+    {"name": "armband_tail", "segment": "upper_l", "from": [8.45, 19.6, -0.2], "to": [8.8, 21.4, 0.5], "origin": [8.625, 20.5, 0.15], "rotation": [0, 0, 8], "faces": {"right": [10, 16, 1, 2], "left": [10, 16, 1, 2], "front": [8, 16, 1, 2], "back": [9, 16, 1, 2], "top": [49, 20, 1, 1], "bottom": [44, 20, 1, 1]}},
+    {"name": "guard", "segment": "lower_l", "from": [3.9, 13.2, -2.5], "to": [8.5, 17.4, 2.5], "faces": {"right": [34, 11, 5, 4], "left": [14, 11, 5, 4], "front": [4, 11, 5, 4], "back": [24, 11, 5, 4], "top": [30, 6, 5, 5], "bottom": [0, 6, 5, 5]}},
+    {"name": "guard_top", "segment": "lower_l", "from": [3.85, 16.9, -2.7], "to": [8.7, 17.8, 2.7], "faces": {"right": [46, 16, 5, 1], "left": [31, 16, 5, 1], "front": [26, 16, 5, 1], "back": [31, 16, 5, 1], "top": [20, 6, 5, 5], "bottom": [46, 0, 5, 5]}},
+    {"name": "guard_low", "segment": "lower_l", "from": [3.85, 12.8, -2.7], "to": [8.7, 13.7, 2.7], "faces": {"right": [46, 16, 5, 1], "left": [46, 16, 5, 1], "front": [41, 16, 5, 1], "back": [26, 16, 5, 1], "top": [20, 6, 5, 5], "bottom": [41, 0, 5, 5]}},
+    {"name": "plate", "segment": "lower_l", "from": [8.4, 13.9, -1.5], "to": [8.85, 16.7, 1.5], "faces": {"right": [0, 16, 3, 3], "left": [60, 11, 3, 3], "front": [6, 16, 1, 3], "back": [4, 16, 1, 3], "top": [7, 16, 1, 3], "bottom": [3, 16, 1, 3]}},
+    {"name": "lace0", "segment": "lower_l", "from": [4.4, 14.4, -2.75], "to": [7.9, 14.85, -2.45], "origin": [6.15, 14.625, -2.6], "rotation": [0, 0, -9], "faces": {"right": [52, 20, 1, 1], "left": [50, 20, 1, 1], "front": [46, 19, 4, 1], "back": [54, 19, 4, 1], "top": [32, 20, 4, 1], "bottom": [34, 19, 4, 1]}},
+    {"name": "lace1", "segment": "lower_l", "from": [4.4, 15.8, -2.75], "to": [7.9, 16.25, -2.45], "origin": [6.15, 16.025, -2.6], "rotation": [0, 0, 9], "faces": {"right": [48, 20, 1, 1], "left": [50, 20, 1, 1], "front": [24, 20, 4, 1], "back": [50, 19, 4, 1], "top": [28, 20, 4, 1], "bottom": [42, 19, 4, 1]}},
+    {"name": "hand_wrap", "segment": "lower_l", "from": [3.95, 11.95, -2.25], "to": [8.25, 12.9, 2.25], "faces": {"right": [4, 20, 4, 1], "left": [8, 20, 4, 1], "front": [12, 20, 4, 1], "back": [0, 20, 4, 1], "top": [56, 11, 4, 4], "bottom": [48, 11, 4, 4]}},
+    {"name": "sleeve", "segment": "upper_r", "from": [-8.3, 18.8, -2.3], "to": [-3.95, 24.8, 2.3], "faces": {"right": [0, 0, 5, 6], "left": [5, 0, 5, 6], "front": [14, 0, 4, 6], "back": [10, 0, 4, 6], "top": [0, 11, 4, 5], "bottom": [50, 6, 4, 5]}},
+    {"name": "sleeve_roll", "segment": "upper_r", "from": [-8.6, 18.6, -2.6], "to": [-3.9, 19.9, 2.6], "faces": {"right": [11, 16, 5, 1], "left": [21, 16, 5, 1], "front": [56, 16, 5, 1], "back": [16, 16, 5, 1], "top": [25, 6, 5, 5], "bottom": [26, 0, 5, 5]}},
+    {"name": "armband", "segment": "upper_r", "from": [-8.45, 21.2, -2.45], "to": [-3.9, 22.3, 2.45], "faces": {"right": [0, 19, 5, 1], "left": [25, 19, 5, 1], "front": [15, 19, 5, 1], "back": [20, 19, 5, 1], "top": [45, 6, 5, 5], "bottom": [15, 6, 5, 5]}},
+    {"name": "armband_knot", "segment": "upper_r", "from": [-8.95, 21.1, -0.6], "to": [-8.3, 22.4, 0.6], "faces": {"right": [49, 20, 1, 1], "left": [51, 20, 1, 1], "front": [51, 20, 1, 1], "back": [47, 20, 1, 1], "top": [49, 20, 1, 1], "bottom": [46, 20, 1, 1]}},
+    {"name": "armband_tail", "segment": "upper_r", "from": [-8.8, 19.6, -0.2], "to": [-8.45, 21.4, 0.5], "origin": [-8.625, 20.5, 0.15], "rotation": [0, 0, -8], "faces": {"right": [10, 16, 1, 2], "left": [10, 16, 1, 2], "front": [9, 16, 1, 2], "back": [8, 16, 1, 2], "top": [49, 20, 1, 1], "bottom": [44, 20, 1, 1]}},
+    {"name": "guard", "segment": "lower_r", "from": [-8.5, 13.2, -2.5], "to": [-3.9, 17.4, 2.5], "faces": {"right": [29, 11, 5, 4], "left": [9, 11, 5, 4], "front": [19, 11, 5, 4], "back": [39, 11, 5, 4], "top": [35, 6, 5, 5], "bottom": [5, 6, 5, 5]}},
+    {"name": "guard_top", "segment": "lower_r", "from": [-8.7, 16.9, -2.7], "to": [-3.85, 17.8, 2.7], "faces": {"right": [46, 16, 5, 1], "left": [31, 16, 5, 1], "front": [26, 16, 5, 1], "back": [41, 16, 5, 1], "top": [20, 6, 5, 5], "bottom": [36, 0, 5, 5]}},
+    {"name": "guard_low", "segment": "lower_r", "from": [-8.7, 12.8, -2.7], "to": [-3.85, 13.7, 2.7], "faces": {"right": [46, 16, 5, 1], "left": [46, 16, 5, 1], "front": [46, 16, 5, 1], "back": [26, 16, 5, 1], "top": [20, 6, 5, 5], "bottom": [56, 0, 5, 5]}},
+    {"name": "plate", "segment": "lower_r", "from": [-8.85, 13.9, -1.5], "to": [-8.4, 16.7, 1.5], "faces": {"right": [0, 16, 3, 3], "left": [60, 11, 3, 3], "front": [6, 16, 1, 3], "back": [4, 16, 1, 3], "top": [5, 16, 1, 3], "bottom": [3, 16, 1, 3]}},
+    {"name": "lace0", "segment": "lower_r", "from": [-7.9, 14.4, -2.75], "to": [-4.4, 14.85, -2.45], "origin": [-6.15, 14.625, -2.6], "rotation": [0, 0, 9], "faces": {"right": [52, 20, 1, 1], "left": [50, 20, 1, 1], "front": [58, 19, 4, 1], "back": [24, 20, 4, 1], "top": [36, 20, 4, 1], "bottom": [30, 19, 4, 1]}},
+    {"name": "lace1", "segment": "lower_r", "from": [-7.9, 15.8, -2.75], "to": [-4.4, 16.25, -2.45], "origin": [-6.15, 16.025, -2.6], "rotation": [0, 0, -9], "faces": {"right": [48, 20, 1, 1], "left": [50, 20, 1, 1], "front": [24, 20, 4, 1], "back": [20, 20, 4, 1], "top": [40, 20, 4, 1], "bottom": [38, 19, 4, 1]}},
+    {"name": "hand_wrap", "segment": "lower_r", "from": [-8.25, 11.95, -2.25], "to": [-3.95, 12.9, 2.25], "faces": {"right": [4, 20, 4, 1], "left": [8, 20, 4, 1], "front": [16, 20, 4, 1], "back": [0, 20, 4, 1], "top": [52, 11, 4, 4], "bottom": [44, 11, 4, 4]}}
+  ]
+}

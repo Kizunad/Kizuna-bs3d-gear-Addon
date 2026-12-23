@@ -1,0 +1,382 @@
+# 六套成套护具，由 scripts/make_armor_sets.py 生成，不要手改。防御、耐久、修补、附魔登记在 bs3d_gear:components，
+# 重量登记在 bs3d_weights:weight（克）。
+version: 1
+items {
+  id: "bs3d_gear:biao_mao"
+  description_translation_key: "item.bs3d_gear.biao_mao.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":1,"id":"bs3d_gear:biao_mao.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":55,"minecraft:repairable":{"items":"#minecraft:wool"},"minecraft:enchantable":{"value":15}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":300}' }
+  wearable {
+    title: "镖师毡帽"
+    model: "bs3d_gear:biao_mao"
+    slots { layer: "armor_head" bone: "head" segment: "hat" }
+    slots { layer: "armor_head" bone: "head" segment: "side_l" }
+    slots { layer: "armor_head" bone: "head" segment: "side_r" }
+    asset { file: "models/BiaoMao.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:biao_hao_kan"
+  description_translation_key: "item.bs3d_gear.biao_hao_kan.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":3,"id":"bs3d_gear:biao_hao_kan.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":80,"minecraft:repairable":{"items":"#minecraft:wool"},"minecraft:enchantable":{"value":15}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":900}' }
+  wearable {
+    title: "镖师号坎"
+    model: "bs3d_gear:biao_hao_kan"
+    slots { layer: "armor_body" bone: "chest" segment: "chest" }
+    slots { layer: "armor_body" bone: "waist" segment: "waist" }
+    slots { layer: "armor_body" bone: "pelvis" segment: "skirt" }
+    slots { layer: "armor_body" bone: "chest" segment: "chest_l" }
+    slots { layer: "armor_body" bone: "pelvis" segment: "skirt_l" }
+    slots { layer: "armor_body" bone: "chest" segment: "chest_r" }
+    slots { layer: "armor_body" bone: "pelvis" segment: "skirt_r" }
+    asset { file: "models/BiaoHaoKan.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:biao_hu_wan"
+  description_translation_key: "item.bs3d_gear.biao_hu_wan.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":2,"id":"bs3d_gear:biao_hu_wan.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":65,"minecraft:repairable":{"items":"minecraft:leather"},"minecraft:enchantable":{"value":15}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":600}' }
+  wearable {
+    title: "镖师护腕"
+    model: "bs3d_gear:biao_hu_wan"
+    slots { layer: "armor_arms" bone: "l_upper_arm" segment: "upper_l" }
+    slots { layer: "armor_arms" bone: "l_forearm" segment: "lower_l" }
+    slots { layer: "armor_arms" bone: "r_upper_arm" segment: "upper_r" }
+    slots { layer: "armor_arms" bone: "r_forearm" segment: "lower_r" }
+    asset { file: "models/BiaoHuWan.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:biao_bang_tui"
+  description_translation_key: "item.bs3d_gear.biao_bang_tui.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":2,"id":"bs3d_gear:biao_bang_tui.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":75,"minecraft:repairable":{"items":"#minecraft:wool"},"minecraft:enchantable":{"value":15}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":700}' }
+  wearable {
+    title: "镖师绑腿"
+    model: "bs3d_gear:biao_bang_tui"
+    slots { layer: "armor_legs" bone: "pelvis" segment: "band" }
+    slots { layer: "armor_legs" bone: "l_thigh" segment: "thigh_l" }
+    slots { layer: "armor_legs" bone: "l_shin" segment: "shin_l" }
+    slots { layer: "armor_legs" bone: "r_thigh" segment: "thigh_r" }
+    slots { layer: "armor_legs" bone: "r_shin" segment: "shin_r" }
+    asset { file: "models/BiaoBangTui.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:shan_zei_kui"
+  description_translation_key: "item.bs3d_gear.shan_zei_kui.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":1,"id":"bs3d_gear:shan_zei_kui.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":55,"minecraft:repairable":{"items":"minecraft:leather"},"minecraft:enchantable":{"value":12}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":600}' }
+  wearable {
+    title: "山贼破皮盔"
+    model: "bs3d_gear:shan_zei_kui"
+    slots { layer: "armor_head" bone: "head" segment: "cap" }
+    asset { file: "models/ShanZeiKui.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:shou_pi_pi_jian"
+  description_translation_key: "item.bs3d_gear.shou_pi_pi_jian.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":0.5,"id":"bs3d_gear:shou_pi_pi_jian.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":55,"minecraft:repairable":{"items":"minecraft:leather"}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":1500}' }
+  wearable {
+    title: "兽皮披肩"
+    model: "bs3d_gear:shou_pi_pi_jian"
+    slots { layer: "cape" bone: "chest" segment: "mantle" }
+    slots { layer: "cape" bone: "l_upper_arm" segment: "arm_l" }
+    slots { layer: "cape" bone: "r_upper_arm" segment: "arm_r" }
+    asset { file: "models/ShouPiPiJian.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:tie_pian_hu_xin"
+  description_translation_key: "item.bs3d_gear.tie_pian_hu_xin.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":3,"id":"bs3d_gear:tie_pian_hu_xin.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":80,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":12}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":2200}' }
+  wearable {
+    title: "铁片护心"
+    model: "bs3d_gear:tie_pian_hu_xin"
+    slots { layer: "armor_body" bone: "chest" segment: "chest" }
+    slots { layer: "armor_body" bone: "waist" segment: "waist" }
+    slots { layer: "armor_body" bone: "pelvis" segment: "skirt" }
+    asset { file: "models/TiePianHuXin.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:shan_zei_chan_shou"
+  description_translation_key: "item.bs3d_gear.shan_zei_chan_shou.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":2,"id":"bs3d_gear:shan_zei_chan_shou.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":65,"minecraft:repairable":{"items":"minecraft:leather"},"minecraft:enchantable":{"value":12}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":500}' }
+  wearable {
+    title: "山贼缠手"
+    model: "bs3d_gear:shan_zei_chan_shou"
+    slots { layer: "armor_arms" bone: "l_forearm" segment: "lower_l" }
+    slots { layer: "armor_arms" bone: "l_upper_arm" segment: "upper_l" }
+    slots { layer: "armor_arms" bone: "r_forearm" segment: "lower_r" }
+    asset { file: "models/ShanZeiChanShou.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:pi_jia_kui"
+  description_translation_key: "item.bs3d_gear.pi_jia_kui.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":1.25,"id":"bs3d_gear:pi_jia_kui.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":77,"minecraft:repairable":{"items":"minecraft:leather"},"minecraft:enchantable":{"value":15}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":900}' }
+  wearable {
+    title: "皮盔"
+    model: "bs3d_gear:pi_jia_kui"
+    slots { layer: "armor_head" bone: "head" segment: "cap" }
+    slots { layer: "armor_head" bone: "head" segment: "ear_l" }
+    slots { layer: "armor_head" bone: "head" segment: "ear_r" }
+    asset { file: "models/PiJiaKui.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:pi_jia_shen"
+  description_translation_key: "item.bs3d_gear.pi_jia_shen.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":3.5,"id":"bs3d_gear:pi_jia_shen.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":112,"minecraft:repairable":{"items":"minecraft:leather"},"minecraft:enchantable":{"value":15}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":3500}' }
+  wearable {
+    title: "皮甲"
+    model: "bs3d_gear:pi_jia_shen"
+    slots { layer: "armor_body" bone: "chest" segment: "chest" }
+    slots { layer: "armor_body" bone: "waist" segment: "waist" }
+    slots { layer: "armor_body" bone: "chest" segment: "chest_l" }
+    slots { layer: "armor_body" bone: "pelvis" segment: "tabs_l" }
+    slots { layer: "armor_body" bone: "chest" segment: "chest_r" }
+    slots { layer: "armor_body" bone: "pelvis" segment: "tabs_r" }
+    asset { file: "models/PiJiaShen.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:pi_jia_bi"
+  description_translation_key: "item.bs3d_gear.pi_jia_bi.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":2.25,"id":"bs3d_gear:pi_jia_bi.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":91,"minecraft:repairable":{"items":"minecraft:leather"},"minecraft:enchantable":{"value":15}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":1200}' }
+  wearable {
+    title: "皮护臂"
+    model: "bs3d_gear:pi_jia_bi"
+    slots { layer: "armor_arms" bone: "l_upper_arm" segment: "upper_l" }
+    slots { layer: "armor_arms" bone: "l_forearm" segment: "lower_l" }
+    slots { layer: "armor_arms" bone: "r_upper_arm" segment: "upper_r" }
+    slots { layer: "armor_arms" bone: "r_forearm" segment: "lower_r" }
+    asset { file: "models/PiJiaBi.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:pi_jia_tui"
+  description_translation_key: "item.bs3d_gear.pi_jia_tui.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":2.5,"id":"bs3d_gear:pi_jia_tui.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":105,"minecraft:repairable":{"items":"minecraft:leather"},"minecraft:enchantable":{"value":15}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":2200}' }
+  wearable {
+    title: "皮护腿"
+    model: "bs3d_gear:pi_jia_tui"
+    slots { layer: "armor_legs" bone: "pelvis" segment: "band" }
+    slots { layer: "armor_legs" bone: "l_thigh" segment: "thigh_l" }
+    slots { layer: "armor_legs" bone: "l_shin" segment: "shin_l" }
+    slots { layer: "armor_legs" bone: "r_thigh" segment: "thigh_r" }
+    slots { layer: "armor_legs" bone: "r_shin" segment: "shin_r" }
+    asset { file: "models/PiJiaTui.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:mian_jia_kui"
+  description_translation_key: "item.bs3d_gear.mian_jia_kui.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":2,"id":"bs3d_gear:mian_jia_kui.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":165,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":12}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":1800}' }
+  wearable {
+    title: "棉甲盔"
+    model: "bs3d_gear:mian_jia_kui"
+    slots { layer: "armor_head" bone: "head" segment: "helm" }
+    slots { layer: "armor_head" bone: "head" segment: "helm_side_l" }
+    slots { layer: "armor_head" bone: "head" segment: "helm_side_r" }
+    asset { file: "models/MianJiaKui.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:mian_jia_shen"
+  description_translation_key: "item.bs3d_gear.mian_jia_shen.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":5.25,"id":"bs3d_gear:mian_jia_shen.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":240,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":12}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":6500}' }
+  wearable {
+    title: "棉甲"
+    model: "bs3d_gear:mian_jia_shen"
+    slots { layer: "armor_body" bone: "chest" segment: "chest" }
+    slots { layer: "armor_body" bone: "waist" segment: "waist" }
+    slots { layer: "armor_body" bone: "pelvis" segment: "skirt" }
+    slots { layer: "armor_body" bone: "chest" segment: "chest_l" }
+    slots { layer: "armor_body" bone: "pelvis" segment: "skirt_l" }
+    slots { layer: "armor_body" bone: "chest" segment: "chest_r" }
+    slots { layer: "armor_body" bone: "pelvis" segment: "skirt_r" }
+    asset { file: "models/MianJiaShen.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:mian_jia_bi"
+  description_translation_key: "item.bs3d_gear.mian_jia_bi.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":3.5,"id":"bs3d_gear:mian_jia_bi.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":195,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":12}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":2400}' }
+  wearable {
+    title: "棉甲披膊"
+    model: "bs3d_gear:mian_jia_bi"
+    slots { layer: "armor_arms" bone: "l_upper_arm" segment: "upper_l" }
+    slots { layer: "armor_arms" bone: "l_forearm" segment: "lower_l" }
+    slots { layer: "armor_arms" bone: "r_upper_arm" segment: "upper_r" }
+    slots { layer: "armor_arms" bone: "r_forearm" segment: "lower_r" }
+    asset { file: "models/MianJiaBi.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:mian_jia_tui"
+  description_translation_key: "item.bs3d_gear.mian_jia_tui.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":4.25,"id":"bs3d_gear:mian_jia_tui.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":225,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":12}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":3600}' }
+  wearable {
+    title: "棉甲腿裙"
+    model: "bs3d_gear:mian_jia_tui"
+    slots { layer: "armor_legs" bone: "pelvis" segment: "band" }
+    slots { layer: "armor_legs" bone: "l_thigh" segment: "thigh_l" }
+    slots { layer: "armor_legs" bone: "l_shin" segment: "shin_l" }
+    slots { layer: "armor_legs" bone: "r_thigh" segment: "thigh_r" }
+    slots { layer: "armor_legs" bone: "r_shin" segment: "shin_r" }
+    asset { file: "models/MianJiaTui.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:suo_zi_dou_mou"
+  description_translation_key: "item.bs3d_gear.suo_zi_dou_mou.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":2.25,"id":"bs3d_gear:suo_zi_dou_mou.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":187,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":12}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":2000}' }
+  wearable {
+    title: "锁子兜鍪"
+    model: "bs3d_gear:suo_zi_dou_mou"
+    slots { layer: "armor_head" bone: "head" segment: "helm" }
+    slots { layer: "armor_head" bone: "head" segment: "side_l" }
+    slots { layer: "armor_head" bone: "head" segment: "side_r" }
+    asset { file: "models/SuoZiDouMou.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:suo_zi_shan"
+  description_translation_key: "item.bs3d_gear.suo_zi_shan.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":6,"id":"bs3d_gear:suo_zi_shan.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":272,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":12}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":8000}' }
+  wearable {
+    title: "锁子甲衫"
+    model: "bs3d_gear:suo_zi_shan"
+    slots { layer: "armor_body" bone: "chest" segment: "chest" }
+    slots { layer: "armor_body" bone: "waist" segment: "waist" }
+    slots { layer: "armor_body" bone: "pelvis" segment: "skirt" }
+    slots { layer: "armor_body" bone: "pelvis" segment: "skirt_l" }
+    slots { layer: "armor_body" bone: "l_upper_arm" segment: "sleeve_l" }
+    slots { layer: "armor_body" bone: "pelvis" segment: "skirt_r" }
+    slots { layer: "armor_body" bone: "r_upper_arm" segment: "sleeve_r" }
+    asset { file: "models/SuoZiShan.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:zha_jia_kui"
+  description_translation_key: "item.bs3d_gear.zha_jia_kui.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":2.5,"id":"bs3d_gear:zha_jia_kui.armor","operation":"add_value","slot":"armor"},{"type":"minecraft:armor_toughness","amount":1,"id":"bs3d_gear:zha_jia_kui.armor_toughness","operation":"add_value","slot":"armor"}],"minecraft:max_damage":264,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":9}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":2600}' }
+  wearable {
+    title: "札甲盔"
+    model: "bs3d_gear:zha_jia_kui"
+    slots { layer: "armor_head" bone: "head" segment: "helm" }
+    slots { layer: "armor_head" bone: "head" segment: "side_l" }
+    slots { layer: "armor_head" bone: "head" segment: "side_r" }
+    asset { file: "models/ZhaJiaKui.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:zha_jia_shen"
+  description_translation_key: "item.bs3d_gear.zha_jia_shen.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":7,"id":"bs3d_gear:zha_jia_shen.armor","operation":"add_value","slot":"armor"},{"type":"minecraft:armor_toughness","amount":1,"id":"bs3d_gear:zha_jia_shen.armor_toughness","operation":"add_value","slot":"armor"}],"minecraft:max_damage":384,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":9}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":9500}' }
+  wearable {
+    title: "札甲"
+    model: "bs3d_gear:zha_jia_shen"
+    slots { layer: "armor_body" bone: "chest" segment: "chest" }
+    slots { layer: "armor_body" bone: "waist" segment: "waist" }
+    slots { layer: "armor_body" bone: "pelvis" segment: "skirt" }
+    slots { layer: "armor_body" bone: "chest" segment: "chest_l" }
+    slots { layer: "armor_body" bone: "chest" segment: "chest_r" }
+    asset { file: "models/ZhaJiaShen.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:zha_jia_bi"
+  description_translation_key: "item.bs3d_gear.zha_jia_bi.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":4.5,"id":"bs3d_gear:zha_jia_bi.armor","operation":"add_value","slot":"armor"},{"type":"minecraft:armor_toughness","amount":1,"id":"bs3d_gear:zha_jia_bi.armor_toughness","operation":"add_value","slot":"armor"}],"minecraft:max_damage":312,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":9}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":3800}' }
+  wearable {
+    title: "札甲披膊"
+    model: "bs3d_gear:zha_jia_bi"
+    slots { layer: "armor_arms" bone: "l_upper_arm" segment: "upper_l" }
+    slots { layer: "armor_arms" bone: "l_forearm" segment: "lower_l" }
+    slots { layer: "armor_arms" bone: "r_upper_arm" segment: "upper_r" }
+    slots { layer: "armor_arms" bone: "r_forearm" segment: "lower_r" }
+    asset { file: "models/ZhaJiaBi.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:zha_jia_qun"
+  description_translation_key: "item.bs3d_gear.zha_jia_qun.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":5.5,"id":"bs3d_gear:zha_jia_qun.armor","operation":"add_value","slot":"armor"},{"type":"minecraft:armor_toughness","amount":1,"id":"bs3d_gear:zha_jia_qun.armor_toughness","operation":"add_value","slot":"armor"}],"minecraft:max_damage":360,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":9}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":6000}' }
+  wearable {
+    title: "札甲裙甲"
+    model: "bs3d_gear:zha_jia_qun"
+    slots { layer: "armor_legs" bone: "pelvis" segment: "band" }
+    slots { layer: "armor_legs" bone: "l_thigh" segment: "thigh_l" }
+    slots { layer: "armor_legs" bone: "l_shin" segment: "shin_l" }
+    slots { layer: "armor_legs" bone: "r_thigh" segment: "thigh_r" }
+    slots { layer: "armor_legs" bone: "r_shin" segment: "shin_r" }
+    asset { file: "models/ZhaJiaQun.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}

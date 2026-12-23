@@ -11,7 +11,8 @@
       "dev.kizuna.bs3dgear.GearEquipmentGameTest",
       "dev.kizuna.bs3dgear.GearRecipeGameTest",
       "dev.kizuna.bs3dgear.GearArmorDataGameTest",
-      "dev.kizuna.bs3dgear.GearDamageArmorGameTest"
+      "dev.kizuna.bs3dgear.GearDamageArmorGameTest",
+      "dev.kizuna.bs3dgear.GearSetsGameTest"
     ]
   },
   "custom": {

@@ -1,0 +1,38 @@
+{
+  "texture": [64, 32],
+  "segments": [
+    {"segment": "chest", "layer": "armor_body", "bone": "chest"},
+    {"segment": "waist", "layer": "armor_body", "bone": "waist"},
+    {"segment": "skirt", "layer": "armor_body", "bone": "pelvis"},
+    {"segment": "skirt_l", "layer": "armor_body", "bone": "pelvis"},
+    {"segment": "sleeve_l", "layer": "armor_body", "bone": "l_upper_arm"},
+    {"segment": "skirt_r", "layer": "armor_body", "bone": "pelvis"},
+    {"segment": "sleeve_r", "layer": "armor_body", "bone": "r_upper_arm"}
+  ],
+  "cubes": [
+    {"name": "mail", "segment": "chest", "from": [-4.5, 17.0, -2.55], "to": [4.5, 24.5, 2.55], "faces": {"right": [23, 0, 5, 8], "left": [18, 0, 5, 8], "front": [9, 0, 9, 8], "back": [0, 0, 9, 8], "top": [27, 8, 9, 5], "bottom": [51, 0, 9, 5]}},
+    {"name": "collar_f", "segment": "chest", "from": [-2.6, 22.9, -2.85], "to": [2.6, 24.6, -2.4], "faces": {"right": [42, 23, 1, 2], "left": [42, 23, 1, 2], "front": [27, 23, 5, 2], "back": [32, 23, 5, 2], "top": [5, 26, 5, 1], "bottom": [52, 25, 5, 1]}},
+    {"name": "collar_b", "segment": "chest", "from": [-2.8, 23.4, 2.3], "to": [2.8, 25.0, 2.9], "faces": {"right": [42, 23, 1, 2], "left": [42, 23, 1, 2], "front": [0, 23, 6, 2], "back": [6, 23, 6, 2], "top": [46, 25, 6, 1], "bottom": [28, 25, 6, 1]}},
+    {"name": "slit", "segment": "chest", "from": [-0.4, 20.3, -2.8], "to": [0.4, 23.2, -2.45], "faces": {"right": [56, 18, 1, 3], "left": [54, 18, 1, 3], "front": [55, 18, 1, 3], "back": [55, 18, 1, 3], "top": [48, 26, 1, 1], "bottom": [46, 26, 1, 1]}},
+    {"name": "toggle0", "segment": "chest", "from": [-1.1, 20.7, -3.05], "to": [1.1, 21.2, -2.65], "faces": {"right": [54, 26, 1, 1], "left": [55, 26, 1, 1], "front": [36, 26, 2, 1], "back": [40, 26, 2, 1], "top": [42, 26, 2, 1], "bottom": [34, 26, 2, 1]}},
+    {"name": "toggle1", "segment": "chest", "from": [-1.1, 21.9, -3.05], "to": [1.1, 22.4, -2.65], "faces": {"right": [55, 26, 1, 1], "left": [53, 26, 1, 1], "front": [40, 26, 2, 1], "back": [44, 26, 2, 1], "top": [44, 26, 2, 1], "bottom": [32, 26, 2, 1]}},
+    {"name": "mail_low", "segment": "waist", "from": [-4.45, 12.3, -2.5], "to": [4.45, 17.2, 2.5], "faces": {"right": [35, 13, 5, 5], "left": [45, 13, 5, 5], "front": [9, 8, 9, 5], "back": [18, 8, 9, 5], "top": [45, 8, 9, 5], "bottom": [0, 8, 9, 5]}},
+    {"name": "belt", "segment": "waist", "from": [-4.75, 13.4, -2.85], "to": [4.75, 14.8, 2.85], "faces": {"right": [34, 25, 6, 1], "left": [40, 25, 6, 1], "front": [0, 25, 10, 1], "back": [46, 23, 10, 1], "top": [38, 0, 10, 6], "bottom": [28, 0, 10, 6]}},
+    {"name": "buckle", "segment": "waist", "from": [-1.0, 13.1, -3.2], "to": [1.0, 15.1, -2.75], "faces": {"right": [45, 23, 1, 2], "left": [44, 23, 1, 2], "front": [39, 23, 2, 2], "back": [37, 23, 2, 2], "top": [38, 26, 2, 1], "bottom": [30, 26, 2, 1]}},
+    {"name": "belt_ring", "segment": "waist", "from": [3.0, 12.7, -3.15], "to": [4.0, 13.8, -2.8], "faces": {"right": [51, 26, 1, 1], "left": [51, 26, 1, 1], "front": [52, 26, 1, 1], "back": [51, 26, 1, 1], "top": [52, 26, 1, 1], "bottom": [47, 26, 1, 1]}},
+    {"name": "belt_end", "segment": "skirt", "from": [1.3, 9.9, -3.35], "to": [2.2, 13.7, -3.0], "origin": [1.75, 11.8, -3.175], "rotation": [-3, 0, -4], "faces": {"right": [52, 18, 1, 4], "left": [51, 18, 1, 4], "front": [53, 18, 1, 4], "back": [50, 18, 1, 4], "top": [50, 26, 1, 1], "bottom": [49, 26, 1, 1]}},
+    {"name": "skirt_back", "segment": "skirt", "from": [-4.6, 8.0, 2.35], "to": [4.6, 13.0, 2.85], "origin": [0, 13, 2.6], "rotation": [-6, 0, 0], "faces": {"right": [48, 18, 1, 5], "left": [48, 18, 1, 5], "front": [54, 8, 9, 5], "back": [36, 8, 9, 5], "top": [19, 25, 9, 1], "bottom": [10, 25, 9, 1]}},
+    {"name": "skirt_front", "segment": "skirt_l", "from": [0.15, 7.8, -2.85], "to": [4.6, 13.0, -2.35], "origin": [0, 13, -2.6], "rotation": [6, 0, 0], "faces": {"right": [48, 18, 1, 5], "left": [47, 18, 1, 5], "front": [32, 18, 4, 5], "back": [0, 18, 4, 5], "top": [18, 26, 4, 1], "bottom": [10, 26, 4, 1]}},
+    {"name": "skirt_side", "segment": "skirt_l", "from": [4.25, 8.0, -2.4], "to": [4.75, 13.0, 2.4], "origin": [4.5, 13, 0], "rotation": [0, 0, 6], "faces": {"right": [25, 13, 5, 5], "left": [20, 13, 5, 5], "front": [47, 18, 1, 5], "back": [46, 18, 1, 5], "top": [49, 18, 1, 5], "bottom": [44, 18, 1, 5]}},
+    {"name": "sleeve", "segment": "sleeve_l", "from": [3.95, 19.6, -2.35], "to": [8.35, 24.8, 2.35], "faces": {"right": [30, 13, 5, 5], "left": [40, 13, 5, 5], "front": [4, 18, 4, 5], "back": [28, 18, 4, 5], "top": [20, 18, 4, 5], "bottom": [50, 13, 4, 5]}},
+    {"name": "sleeve_flare", "segment": "sleeve_l", "from": [3.9, 18.3, -2.6], "to": [8.7, 20.0, 2.6], "faces": {"right": [22, 23, 5, 2], "left": [17, 23, 5, 2], "front": [22, 23, 5, 2], "back": [12, 23, 5, 2], "top": [10, 13, 5, 5], "bottom": [5, 13, 5, 5]}},
+    {"name": "shoulder", "segment": "sleeve_l", "from": [4.0, 24.0, -2.6], "to": [8.0, 25.0, 2.6], "origin": [4.5, 25, 0], "rotation": [0, 0, 3], "faces": {"right": [57, 25, 5, 1], "left": [0, 26, 5, 1], "front": [22, 26, 4, 1], "back": [26, 26, 4, 1], "top": [36, 18, 4, 5], "bottom": [54, 13, 4, 5]}},
+    {"name": "shoulder_strap", "segment": "sleeve_l", "from": [5.3, 22.2, -2.75], "to": [6.5, 24.4, 2.75], "faces": {"right": [57, 18, 6, 2], "left": [57, 18, 6, 2], "front": [43, 23, 1, 2], "back": [41, 23, 1, 2], "top": [50, 0, 1, 6], "bottom": [49, 0, 1, 6]}},
+    {"name": "skirt_front", "segment": "skirt_r", "from": [-4.6, 7.8, -2.85], "to": [-0.15, 13.0, -2.35], "origin": [0, 13, -2.6], "rotation": [6, 0, 0], "faces": {"right": [48, 18, 1, 5], "left": [47, 18, 1, 5], "front": [16, 18, 4, 5], "back": [58, 13, 4, 5], "top": [18, 26, 4, 1], "bottom": [10, 26, 4, 1]}},
+    {"name": "skirt_side", "segment": "skirt_r", "from": [-4.75, 8.0, -2.4], "to": [-4.25, 13.0, 2.4], "origin": [-4.5, 13, 0], "rotation": [0, 0, -6], "faces": {"right": [25, 13, 5, 5], "left": [20, 13, 5, 5], "front": [45, 18, 1, 5], "back": [46, 18, 1, 5], "top": [49, 18, 1, 5], "bottom": [44, 18, 1, 5]}},
+    {"name": "sleeve", "segment": "sleeve_r", "from": [-8.35, 19.6, -2.35], "to": [-3.95, 24.8, 2.35], "faces": {"right": [30, 13, 5, 5], "left": [40, 13, 5, 5], "front": [8, 18, 4, 5], "back": [24, 18, 4, 5], "top": [20, 18, 4, 5], "bottom": [50, 13, 4, 5]}},
+    {"name": "sleeve_flare", "segment": "sleeve_r", "from": [-8.7, 18.3, -2.6], "to": [-3.9, 20.0, 2.6], "faces": {"right": [22, 23, 5, 2], "left": [17, 23, 5, 2], "front": [22, 23, 5, 2], "back": [12, 23, 5, 2], "top": [15, 13, 5, 5], "bottom": [0, 13, 5, 5]}},
+    {"name": "shoulder", "segment": "sleeve_r", "from": [-8.0, 24.0, -2.6], "to": [-4.0, 25.0, 2.6], "origin": [-4.5, 25, 0], "rotation": [0, 0, -3], "faces": {"right": [57, 25, 5, 1], "left": [0, 26, 5, 1], "front": [14, 26, 4, 1], "back": [26, 26, 4, 1], "top": [40, 18, 4, 5], "bottom": [12, 18, 4, 5]}},
+    {"name": "shoulder_strap", "segment": "sleeve_r", "from": [-6.5, 22.2, -2.75], "to": [-5.3, 24.4, 2.75], "faces": {"right": [57, 18, 6, 2], "left": [57, 18, 6, 2], "front": [41, 23, 1, 2], "back": [41, 23, 1, 2], "top": [50, 0, 1, 6], "bottom": [48, 0, 1, 6]}}
+  ]
+}

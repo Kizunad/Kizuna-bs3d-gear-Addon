@@ -10,7 +10,7 @@ Minecraft 26.2 / Fabric / Java 25 的穿搭附属。物品、穿脱、层冲突�
 - 客户端还需 BS3D client、Inventory UI client/server、owo 及各自依赖；专用服务端需 BS3D server 和 Inventory UI server。Fabric API 两端必需。
 - Players Animation 必装（`fabric.mod.json` 的 `depends`）。穿搭按当前实体的 `EntityFrame` 跟随骨骼；该实体这一帧没有 PA 帧时使用原版 `ModelPart`。生产 JAR 不内嵌 PA。
 - 不与旧 `kpa_bs3d_swing` 同装，清单明确拒绝重复挂接。合并边界见 [迁移说明](docs/migration.md)。
-- 生存里在工作台用原版材料合成 16 件正式装备，背包里第一次进了主材料时配方书解锁，见下文「合成配方」；也可在独立的 **Gear 装备** 创造栏取得。将手中或容器内装备拖到 BS3D 人物模型即可穿戴；右键模型打开“脱掉 XXX”列表，选择后取回合法原版主背包槽位。独立背包页、工作台和安装新版 Vanilla Addon 后的原版菜单共用交互，满背包等拒绝保留原物品。
+- 生存里在工作台用原版材料合成 16 件正式装备（六套成套护具暂时只在创造栏和 `/give` 里有），背包里第一次进了主材料时配方书解锁，见下文「合成配方」；也可在独立的 **Gear 装备** 创造栏取得。将手中或容器内装备拖到 BS3D 人物模型即可穿戴；右键模型打开“脱掉 XXX”列表，选择后取回合法原版主背包槽位。独立背包页、工作台和安装新版 Vanilla Addon 后的原版菜单共用交互，满背包等拒绝保留原物品。
 
 | 物品 ID（`bs3d_gear:`） | 外观 / 层 |
 |---|---|
@@ -30,6 +30,19 @@ Minecraft 26.2 / Fabric / Java 25 的穿搭附属。物品、穿脱、层冲突�
 | `war_suit` | 战装组合模型 / 四个甲层 + cape，原子占用 |
 | `feng_tie_ma_bu_chen` | 缝铁麻布衬 / armor_body，胸与双上臂拆段；护甲数据样品，模型由 `scripts/make_armor_models.py` 生成 |
 | `tie_bi_jia` | 铁臂甲 / armor_arms，左右上臂、左右前臂四段（前臂段带手背护板）；模型由 `scripts/make_armor_models.py` 生成 |
+
+六套成套护具共 22 件，盔、身、臂、腿各占一层，可以混搭，都不占脚位：
+
+| 套 | 物品 ID（`bs3d_gear:`） |
+|---|---|
+| 镖师号衣 | `biao_mao` 毡帽、`biao_hao_kan` 号坎、`biao_hu_wan` 护腕、`biao_bang_tui` 绑腿 |
+| 山贼拼凑甲 | `shan_zei_kui` 破皮盔、`tie_pian_hu_xin` 铁片护心、`shan_zei_chan_shou` 缠手、`shou_pi_pi_jian` 兽皮披肩（cape 层，和斗篷、披风互斥，可以和身甲同穿） |
+| 皮甲 | `pi_jia_kui`、`pi_jia_shen`、`pi_jia_bi`、`pi_jia_tui` |
+| 棉甲 | `mian_jia_kui`、`mian_jia_shen`、`mian_jia_bi`、`mian_jia_tui` |
+| 锁子甲 | `suo_zi_dou_mou` 兜鍪、`suo_zi_shan` 甲衫 |
+| 官兵札甲 | `zha_jia_kui`、`zha_jia_shen`、`zha_jia_bi`、`zha_jia_qun` |
+
+同部位的护甲和耐久按料分档：山贼拼凑 < 皮 < 棉甲 < 锁子甲 < 札甲。每件都不低于同部位的原版皮甲、不高于下界合金（原版没有臂甲，臂按胸甲的三分之二折）；札甲在铁和钻石之间，带 1 点韧性。长处是护得全：臂甲护上臂、前臂和手，原版四件护不到前臂和手。越护身越沉，山贼的比皮甲轻。数值、重量、修补材料都在 `scripts/make_armor_sets.py` 的 `ITEMS`、`MATERIALS` 里。
 
 普通外观实际为 9 件。原挑选文档的“gear 11 件”包含已移交 BS3D 的枯藤腰带和未选骨灯挂杆；加 War 五个选定源模型后为 14 件；再加自制的缝铁麻布衬、铁臂甲，本仓共 16 件。WarChest 属于 War 套；WarSuit 保留所选组合模型，与其单件因相同占层互斥。
 
@@ -54,14 +67,16 @@ Minecraft 26.2 / Fabric / Java 25 的穿搭附属。物品、穿脱、层冲突�
 - 前臂和手：臂甲加腕零件；都没有时不受保护（身甲不护前臂和手）。
 - 臂的零件上限按段各自套：上臂的肩零件、前臂的腕零件各自不过 `piece_armor.arms`。界面读的整条臂 `parts().get(ARMS)` 是肩、腕零件合起来封顶，所以单段读数不会超过整条臂。
 
-相加：甲全额计入；零件按部位合计后封顶，零件韧性全身合计封顶；全身护甲、韧性最后再封顶。上限在服务端 `config/bs3d_gear/armor.json`，不存在时按默认值写出，改后重启生效：
+相加：甲全额计入；零件按部位合计后封顶，零件韧性全身合计封顶；甲加零件再按部位封一道（默认是下界合金同部位的护甲、钻石的韧性），原版甲和零件叠穿也算在内；全身护甲、韧性最后再封顶。衣裳（`cloth_body`、`cloth_legs` 层）是零件，能穿在甲里面。上限在服务端 `config/bs3d_gear/armor.json`，不存在时按默认值写出，改后重启生效：
 
 | 键 | 默认 | 含义 |
 |---|---|---|
-| `piece_armor.head` / `body` / `arms` / `legs` / `feet` | 1 / 2 / 2 / 1 / 1 | 该部位零件护甲合计上限 |
+| `piece_armor.head` / `body` / `arms` / `legs` / `feet` | 1 / 3 / 2 / 2 / 1 | 该部位零件护甲合计上限 |
+| `part_armor.head` / `body` / `arms` / `legs` / `feet` | 3 / 8 / 5.33 / 6 / 3 | 该部位甲加零件的总上限 |
+| `part_toughness` | 2 | 每个部位的韧性上限 |
 | `piece_toughness` | 1 | 零件韧性全身合计上限 |
 | `total_armor` | 24 | 全身护甲上限 |
-| `total_toughness` | 14 | 全身韧性上限 |
+| `total_toughness` | 8 | 全身韧性上限 |
 
 带护甲的零件，物品提示里统一加一句「同部位叠多了白穿」的提醒（`tooltip.bs3d_gear.piece_cap`）。
 
@@ -107,6 +122,8 @@ python3 -m unittest discover -s "scripts/tests"
 脚本生成 14 个 `.bbmodel`、穿戴清单、物品入口/展示模型、中英翻译、来源记录及 [骨枢轴叠加三视图](docs/generated/rig-overlays.svg)。不随 Bong 导入的文字（自制护甲的名字、说明、零件提示）写在 `scripts/armor_lang.json`，由导入脚本并进语言文件。不要手改生成文件。
 
 自制护甲（缝铁麻布衬、铁臂甲）不走 Bong 导入：`scripts/make_armor_models.py` 按脚本里写的方块和配色生成 `.bbmodel`（贴图内嵌）和物品模型 JSON，`--check` 核对是否漂移；物品登记在手写的 `bs3d/gear/armor.txtpb`。
+
+成套护具由 `scripts/make_armor_sets.py` 生成：源文件在 `model-source/sets/<id>/`（`design.json` 写模型空间绝对像素和每面贴图矩形，`texture.png` 一格对一像素），输出 `.bbmodel`、`bs3d/gear/sets.txtpb`、物品模型 JSON，并把条目补进附魔标签；名字和说明写在 `scripts/armor_lang.json`。`--check` 随 `check` 一起跑。
 
 别的附属在 BS3D 清单里登记的穿戴物（比如医疗附属的夹板、绷带）也由本仓的刚性绑定画，资产照同样的原坐标分段约定、随那个附属的 JAR 分发；没有护甲组件的不算甲也不算零件读数。
 

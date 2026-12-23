@@ -1,0 +1,37 @@
+{
+  "texture": [64, 32],
+  "segments": [
+    {"segment": "upper_l", "layer": "armor_arms", "bone": "l_upper_arm"},
+    {"segment": "lower_l", "layer": "armor_arms", "bone": "l_forearm"},
+    {"segment": "upper_r", "layer": "armor_arms", "bone": "r_upper_arm"},
+    {"segment": "lower_r", "layer": "armor_arms", "bone": "r_forearm"}
+  ],
+  "cubes": [
+    {"name": "sleeve", "segment": "upper_l", "from": [3.95, 18.6, -2.3], "to": [8.3, 24.6, 2.3], "faces": {"right": [30, 0, 5, 6], "left": [45, 0, 5, 6], "front": [27, 6, 4, 6], "back": [23, 6, 4, 6], "top": [24, 12, 4, 5], "bottom": [45, 6, 4, 5]}},
+    {"name": "plate0", "segment": "upper_l", "from": [4.6, 22.9, -2.65], "to": [8.75, 24.95, 2.65], "origin": [4.5, 25, 0], "rotation": [0, 0, 5], "faces": {"right": [16, 17, 5, 2], "left": [16, 17, 5, 2], "front": [25, 17, 4, 2], "back": [21, 17, 4, 2], "top": [28, 12, 4, 5], "bottom": [53, 6, 4, 5]}},
+    {"name": "plate1", "segment": "upper_l", "from": [4.55, 20.85, -3.0], "to": [9.1, 23.25, 3.0], "origin": [4.5, 25, 0], "rotation": [0, 0, 5], "faces": {"right": [56, 12, 6, 2], "left": [0, 17, 6, 2], "front": [11, 17, 5, 2], "back": [11, 17, 5, 2], "top": [0, 6, 5, 6], "bottom": [15, 0, 5, 6]}},
+    {"name": "plate2", "segment": "upper_l", "from": [4.6, 18.9, -3.25], "to": [9.35, 21.2, 3.25], "origin": [4.5, 25, 0], "rotation": [0, 0, 5], "faces": {"right": [50, 12, 6, 2], "left": [50, 12, 6, 2], "front": [6, 17, 5, 2], "back": [6, 17, 5, 2], "top": [40, 0, 5, 6], "bottom": [10, 0, 5, 6]}},
+    {"name": "shoulder_cord", "segment": "upper_l", "from": [5.6, 24.7, -0.5], "to": [6.8, 25.3, 0.5], "faces": {"right": [46, 19, 1, 1], "left": [44, 19, 1, 1], "front": [46, 19, 1, 1], "back": [45, 19, 1, 1], "top": [45, 19, 1, 1], "bottom": [41, 19, 1, 1]}},
+    {"name": "bracer", "segment": "lower_l", "from": [3.95, 13.0, -2.45], "to": [8.45, 17.9, 2.45], "faces": {"right": [31, 6, 5, 5], "left": [36, 6, 5, 5], "front": [12, 12, 4, 5], "back": [16, 12, 4, 5], "top": [8, 12, 4, 5], "bottom": [41, 6, 4, 5]}},
+    {"name": "slat0", "segment": "lower_l", "from": [8.35, 13.5, -2.0], "to": [8.8, 17.4, -0.8], "faces": {"right": [45, 12, 1, 4], "left": [46, 12, 1, 4], "front": [46, 12, 1, 4], "back": [42, 12, 1, 4], "top": [43, 19, 1, 1], "bottom": [39, 19, 1, 1]}},
+    {"name": "slat1", "segment": "lower_l", "from": [8.35, 13.5, -0.65], "to": [8.8, 17.4, 0.55], "faces": {"right": [44, 12, 1, 4], "left": [44, 12, 1, 4], "front": [43, 12, 1, 4], "back": [44, 12, 1, 4], "top": [42, 19, 1, 1], "bottom": [39, 19, 1, 1]}},
+    {"name": "slat2", "segment": "lower_l", "from": [8.35, 13.5, 0.7], "to": [8.8, 17.4, 1.9], "faces": {"right": [47, 12, 1, 4], "left": [46, 12, 1, 4], "front": [46, 12, 1, 4], "back": [44, 12, 1, 4], "top": [42, 19, 1, 1], "bottom": [39, 19, 1, 1]}},
+    {"name": "slat_front", "segment": "lower_l", "from": [5.0, 13.5, -2.8], "to": [7.6, 17.4, -2.4], "faces": {"right": [39, 12, 1, 4], "left": [40, 12, 1, 4], "front": [36, 12, 3, 4], "back": [36, 12, 3, 4], "top": [36, 19, 3, 1], "bottom": [30, 19, 3, 1]}},
+    {"name": "bind_a", "segment": "lower_l", "from": [3.9, 14.1, -2.95], "to": [8.95, 14.7, 2.75], "faces": {"right": [39, 17, 6, 1], "left": [33, 17, 6, 1], "front": [57, 17, 5, 1], "back": [25, 19, 5, 1], "top": [50, 0, 5, 6], "bottom": [25, 0, 5, 6]}},
+    {"name": "bind_b", "segment": "lower_l", "from": [3.9, 16.2, -2.95], "to": [8.95, 16.8, 2.75], "faces": {"right": [51, 17, 6, 1], "left": [45, 17, 6, 1], "front": [25, 19, 5, 1], "back": [0, 19, 5, 1], "top": [55, 0, 5, 6], "bottom": [0, 0, 5, 6]}},
+    {"name": "hand_plate", "segment": "lower_l", "from": [7.9, 11.3, -1.5], "to": [8.6, 13.2, 1.5], "origin": [8.25, 12.25, 0.0], "rotation": [0, 0, 6], "faces": {"right": [29, 17, 3, 2], "left": [29, 17, 3, 2], "front": [32, 17, 1, 2], "back": [32, 17, 1, 2], "top": [49, 12, 1, 3], "bottom": [48, 12, 1, 3]}},
+    {"name": "sleeve", "segment": "upper_r", "from": [-8.3, 18.6, -2.3], "to": [-3.95, 24.6, 2.3], "faces": {"right": [30, 0, 5, 6], "left": [45, 0, 5, 6], "front": [19, 6, 4, 6], "back": [15, 6, 4, 6], "top": [32, 12, 4, 5], "bottom": [57, 6, 4, 5]}},
+    {"name": "plate0", "segment": "upper_r", "from": [-8.75, 22.9, -2.65], "to": [-4.6, 24.95, 2.65], "origin": [-4.5, 25, 0], "rotation": [0, 0, -5], "faces": {"right": [16, 17, 5, 2], "left": [16, 17, 5, 2], "front": [25, 17, 4, 2], "back": [21, 17, 4, 2], "top": [28, 12, 4, 5], "bottom": [53, 6, 4, 5]}},
+    {"name": "plate1", "segment": "upper_r", "from": [-9.1, 20.85, -3.0], "to": [-4.55, 23.25, 3.0], "origin": [-4.5, 25, 0], "rotation": [0, 0, -5], "faces": {"right": [56, 12, 6, 2], "left": [0, 17, 6, 2], "front": [11, 17, 5, 2], "back": [11, 17, 5, 2], "top": [0, 6, 5, 6], "bottom": [15, 0, 5, 6]}},
+    {"name": "plate2", "segment": "upper_r", "from": [-9.35, 18.9, -3.25], "to": [-4.6, 21.2, 3.25], "origin": [-4.5, 25, 0], "rotation": [0, 0, -5], "faces": {"right": [50, 12, 6, 2], "left": [50, 12, 6, 2], "front": [6, 17, 5, 2], "back": [6, 17, 5, 2], "top": [35, 0, 5, 6], "bottom": [10, 0, 5, 6]}},
+    {"name": "shoulder_cord", "segment": "upper_r", "from": [-6.8, 24.7, -0.5], "to": [-5.6, 25.3, 0.5], "faces": {"right": [46, 19, 1, 1], "left": [44, 19, 1, 1], "front": [45, 19, 1, 1], "back": [45, 19, 1, 1], "top": [45, 19, 1, 1], "bottom": [40, 19, 1, 1]}},
+    {"name": "bracer", "segment": "lower_r", "from": [-8.45, 13.0, -2.45], "to": [-3.95, 17.9, 2.45], "faces": {"right": [31, 6, 5, 5], "left": [36, 6, 5, 5], "front": [0, 12, 4, 5], "back": [4, 12, 4, 5], "top": [20, 12, 4, 5], "bottom": [49, 6, 4, 5]}},
+    {"name": "slat0", "segment": "lower_r", "from": [-8.8, 13.5, -2.0], "to": [-8.35, 17.4, -0.8], "faces": {"right": [45, 12, 1, 4], "left": [46, 12, 1, 4], "front": [46, 12, 1, 4], "back": [41, 12, 1, 4], "top": [43, 19, 1, 1], "bottom": [39, 19, 1, 1]}},
+    {"name": "slat1", "segment": "lower_r", "from": [-8.8, 13.5, -0.65], "to": [-8.35, 17.4, 0.55], "faces": {"right": [44, 12, 1, 4], "left": [44, 12, 1, 4], "front": [46, 12, 1, 4], "back": [44, 12, 1, 4], "top": [42, 19, 1, 1], "bottom": [39, 19, 1, 1]}},
+    {"name": "slat2", "segment": "lower_r", "from": [-8.8, 13.5, 0.7], "to": [-8.35, 17.4, 1.9], "faces": {"right": [47, 12, 1, 4], "left": [46, 12, 1, 4], "front": [46, 12, 1, 4], "back": [44, 12, 1, 4], "top": [42, 19, 1, 1], "bottom": [39, 19, 1, 1]}},
+    {"name": "slat_front", "segment": "lower_r", "from": [-7.6, 13.5, -2.8], "to": [-5.0, 17.4, -2.4], "faces": {"right": [39, 12, 1, 4], "left": [40, 12, 1, 4], "front": [36, 12, 3, 4], "back": [36, 12, 3, 4], "top": [36, 19, 3, 1], "bottom": [33, 19, 3, 1]}},
+    {"name": "bind_a", "segment": "lower_r", "from": [-8.95, 14.1, -2.95], "to": [-3.9, 14.7, 2.75], "faces": {"right": [39, 17, 6, 1], "left": [33, 17, 6, 1], "front": [5, 19, 5, 1], "back": [15, 19, 5, 1], "top": [5, 6, 5, 6], "bottom": [20, 0, 5, 6]}},
+    {"name": "bind_b", "segment": "lower_r", "from": [-8.95, 16.2, -2.95], "to": [-3.9, 16.8, 2.75], "faces": {"right": [51, 17, 6, 1], "left": [45, 17, 6, 1], "front": [20, 19, 5, 1], "back": [10, 19, 5, 1], "top": [10, 6, 5, 6], "bottom": [5, 0, 5, 6]}},
+    {"name": "hand_plate", "segment": "lower_r", "from": [-8.6, 11.3, -1.5], "to": [-7.9, 13.2, 1.5], "origin": [-8.25, 12.25, 0.0], "rotation": [0, 0, -6], "faces": {"right": [29, 17, 3, 2], "left": [29, 17, 3, 2], "front": [32, 17, 1, 2], "back": [32, 17, 1, 2], "top": [49, 12, 1, 3], "bottom": [48, 12, 1, 3]}}
+  ]
+}

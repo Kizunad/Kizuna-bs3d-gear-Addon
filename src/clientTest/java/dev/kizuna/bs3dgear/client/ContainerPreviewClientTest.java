@@ -26,6 +26,7 @@ import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.SubmitNodeStorage;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
@@ -105,7 +106,7 @@ final class ContainerPreviewClientTest {
         Class<?> type = Class.forName("dev.kizuna.backpack3d.client.WorldEquipmentRenderer");
         var constructor = type.getDeclaredConstructor(EquipmentAppearances.class);
         constructor.setAccessible(true /* flag */);
-        var method = type.getDeclaredMethod("render", AvatarRenderState.class, PoseStack.class,
+        var method = type.getDeclaredMethod("render", HumanoidRenderState.class, PoseStack.class,
                 SubmitNodeCollector.class, int.class);
         method.setAccessible(true /* flag */);
         var collector = new GeometryProbe();

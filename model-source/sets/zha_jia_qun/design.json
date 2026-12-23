@@ -1,0 +1,33 @@
+{
+  "texture": [64, 32],
+  "segments": [
+    {"segment": "band", "layer": "armor_legs", "bone": "pelvis"},
+    {"segment": "thigh_l", "layer": "armor_legs", "bone": "l_thigh"},
+    {"segment": "shin_l", "layer": "armor_legs", "bone": "l_shin"},
+    {"segment": "thigh_r", "layer": "armor_legs", "bone": "r_thigh"},
+    {"segment": "shin_r", "layer": "armor_legs", "bone": "r_shin"}
+  ],
+  "cubes": [
+    {"name": "waistband", "segment": "band", "from": [-4.5, 11.3, -2.52], "to": [4.5, 12.7, 2.52], "faces": {"right": [34, 19, 5, 1], "left": [29, 19, 5, 1], "front": [11, 19, 9, 1], "back": [20, 19, 9, 1], "top": [17, 8, 9, 5], "bottom": [8, 8, 9, 5]}},
+    {"name": "cloth", "segment": "thigh_l", "from": [-0.08, 5.4, -2.25], "to": [4.2, 11.8, 2.25], "faces": {"right": [45, 0, 4, 6], "left": [57, 0, 4, 6], "front": [0, 8, 4, 6], "back": [4, 8, 4, 6], "top": [44, 14, 4, 4], "bottom": [20, 14, 4, 4]}},
+    {"name": "skirt_front", "segment": "thigh_l", "from": [0.15, 4.6, -3.1], "to": [4.5, 12.2, -2.45], "origin": [0.0, 12.2, -2.6], "rotation": [8, 0, 0], "faces": {"right": [30, 0, 1, 8], "left": [29, 0, 1, 8], "front": [24, 0, 4, 8], "back": [20, 0, 4, 8], "top": [12, 23, 4, 1], "bottom": [4, 23, 4, 1]}},
+    {"name": "skirt_side", "segment": "thigh_l", "from": [4.05, 4.6, -2.6], "to": [4.7, 12.2, 2.6], "origin": [4.2, 12.2, 0], "rotation": [0, 0, 8], "faces": {"right": [10, 0, 5, 8], "left": [0, 0, 5, 8], "front": [29, 0, 1, 8], "back": [28, 0, 1, 8], "top": [5, 14, 1, 5], "bottom": [4, 14, 1, 5]}},
+    {"name": "skirt_back", "segment": "thigh_l", "from": [0.15, 5.0, 2.45], "to": [4.5, 12.2, 3.05], "origin": [0.0, 12.2, 2.6], "rotation": [-6, 0, 0], "faces": {"right": [43, 0, 1, 7], "left": [44, 0, 1, 7], "front": [39, 0, 4, 7], "back": [31, 0, 4, 7], "top": [8, 23, 4, 1], "bottom": [0, 23, 4, 1]}},
+    {"name": "trouser", "segment": "shin_l", "from": [-0.04, 1.4, -2.3], "to": [4.3, 5.9, 2.3], "faces": {"right": [6, 14, 5, 4], "left": [11, 14, 5, 4], "front": [28, 14, 4, 4], "back": [24, 14, 4, 4], "top": [59, 8, 4, 5], "bottom": [55, 8, 4, 5]}},
+    {"name": "greave", "segment": "shin_l", "from": [0.3, 1.65, -2.9], "to": [4.05, 5.95, -2.15], "faces": {"right": [0, 19, 1, 4], "left": [0, 19, 1, 4], "front": [40, 14, 4, 4], "back": [56, 14, 4, 4], "top": [12, 23, 4, 1], "bottom": [0, 23, 4, 1]}},
+    {"name": "greave_ridge", "segment": "shin_l", "from": [1.75, 1.9, -3.2], "to": [2.6, 5.6, -2.8], "faces": {"right": [2, 19, 1, 4], "left": [2, 19, 1, 4], "front": [2, 19, 1, 4], "back": [1, 19, 1, 4], "top": [24, 23, 1, 1], "bottom": [23, 23, 1, 1]}},
+    {"name": "knee", "segment": "shin_l", "from": [0.65, 5.35, -3.25], "to": [3.75, 7.05, -2.35], "faces": {"right": [10, 19, 1, 2], "left": [10, 19, 1, 2], "front": [4, 19, 3, 2], "back": [7, 19, 3, 2], "top": [19, 23, 3, 1], "bottom": [16, 23, 3, 1]}},
+    {"name": "strap_a", "segment": "shin_l", "from": [-0.14, 2.2, -2.55], "to": [4.55, 2.9, 2.55], "faces": {"right": [44, 19, 5, 1], "left": [59, 19, 5, 1], "front": [44, 19, 5, 1], "back": [39, 19, 5, 1], "top": [46, 8, 5, 5], "bottom": [41, 8, 5, 5]}},
+    {"name": "strap_b", "segment": "shin_l", "from": [-0.14, 4.4, -2.55], "to": [4.55, 5.1, 2.55], "faces": {"right": [44, 19, 5, 1], "left": [54, 19, 5, 1], "front": [49, 19, 5, 1], "back": [49, 19, 5, 1], "top": [46, 8, 5, 5], "bottom": [36, 8, 5, 5]}},
+    {"name": "cloth", "segment": "thigh_r", "from": [-4.2, 5.4, -2.25], "to": [0.08, 11.8, 2.25], "faces": {"right": [45, 0, 4, 6], "left": [57, 0, 4, 6], "front": [49, 0, 4, 6], "back": [53, 0, 4, 6], "top": [48, 14, 4, 4], "bottom": [16, 14, 4, 4]}},
+    {"name": "skirt_front", "segment": "thigh_r", "from": [-4.5, 4.6, -3.1], "to": [-0.15, 12.2, -2.45], "origin": [0.0, 12.2, -2.6], "rotation": [8, 0, 0], "faces": {"right": [30, 0, 1, 8], "left": [29, 0, 1, 8], "front": [20, 0, 4, 8], "back": [20, 0, 4, 8], "top": [12, 23, 4, 1], "bottom": [0, 23, 4, 1]}},
+    {"name": "skirt_side", "segment": "thigh_r", "from": [-4.7, 4.6, -2.6], "to": [-4.05, 12.2, 2.6], "origin": [-4.2, 12.2, 0], "rotation": [0, 0, -8], "faces": {"right": [15, 0, 5, 8], "left": [5, 0, 5, 8], "front": [29, 0, 1, 8], "back": [28, 0, 1, 8], "top": [5, 14, 1, 5], "bottom": [4, 14, 1, 5]}},
+    {"name": "skirt_back", "segment": "thigh_r", "from": [-4.5, 5.0, 2.45], "to": [-0.15, 12.2, 3.05], "origin": [0.0, 12.2, 2.6], "rotation": [-6, 0, 0], "faces": {"right": [43, 0, 1, 7], "left": [44, 0, 1, 7], "front": [35, 0, 4, 7], "back": [31, 0, 4, 7], "top": [8, 23, 4, 1], "bottom": [0, 23, 4, 1]}},
+    {"name": "trouser", "segment": "shin_r", "from": [-4.3, 1.4, -2.3], "to": [0.04, 5.9, 2.3], "faces": {"right": [6, 14, 5, 4], "left": [11, 14, 5, 4], "front": [32, 14, 4, 4], "back": [36, 14, 4, 4], "top": [0, 14, 4, 5], "bottom": [51, 8, 4, 5]}},
+    {"name": "greave", "segment": "shin_r", "from": [-4.05, 1.65, -2.9], "to": [-0.3, 5.95, -2.15], "faces": {"right": [0, 19, 1, 4], "left": [0, 19, 1, 4], "front": [60, 14, 4, 4], "back": [52, 14, 4, 4], "top": [12, 23, 4, 1], "bottom": [0, 23, 4, 1]}},
+    {"name": "greave_ridge", "segment": "shin_r", "from": [-2.6, 1.9, -3.2], "to": [-1.75, 5.6, -2.8], "faces": {"right": [2, 19, 1, 4], "left": [2, 19, 1, 4], "front": [2, 19, 1, 4], "back": [3, 19, 1, 4], "top": [25, 23, 1, 1], "bottom": [22, 23, 1, 1]}},
+    {"name": "knee", "segment": "shin_r", "from": [-3.75, 5.35, -3.25], "to": [-0.65, 7.05, -2.35], "faces": {"right": [10, 19, 1, 2], "left": [10, 19, 1, 2], "front": [7, 19, 3, 2], "back": [7, 19, 3, 2], "top": [19, 23, 3, 1], "bottom": [16, 23, 3, 1]}},
+    {"name": "strap_a", "segment": "shin_r", "from": [-4.55, 2.2, -2.55], "to": [0.14, 2.9, 2.55], "faces": {"right": [44, 19, 5, 1], "left": [59, 19, 5, 1], "front": [49, 19, 5, 1], "back": [39, 19, 5, 1], "top": [46, 8, 5, 5], "bottom": [31, 8, 5, 5]}},
+    {"name": "strap_b", "segment": "shin_r", "from": [-4.55, 4.4, -2.55], "to": [0.14, 5.1, 2.55], "faces": {"right": [44, 19, 5, 1], "left": [54, 19, 5, 1], "front": [49, 19, 5, 1], "back": [44, 19, 5, 1], "top": [46, 8, 5, 5], "bottom": [26, 8, 5, 5]}}
+  ]
+}

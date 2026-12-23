@@ -7,10 +7,11 @@ import dev.kizuna.backpack3d.protocol.pb.VolumeProtocol.WornModel;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.client.model.player.PlayerModel;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 
 /** 世界、UI 和验证预览共用刚性分段绘制；权威穿戴状态仍来自 BS3D。 */
 public final class GearRenderer {
@@ -40,8 +41,8 @@ public final class GearRenderer {
 
     public void submit(PoseStack base, List<WornModel> worn, Context context) {
         // 身份和维度在调用方核对；不从本地手持栈推断其他玩家装备。
-        AvatarRenderState state = context.state();
-        if (state.isInvisible || state.isSpectator) {
+        HumanoidRenderState state = context.state();
+        if (state.isInvisible || state instanceof AvatarRenderState avatar && avatar.isSpectator) {
             return;
         }
         for (WornModel entry : worn) {
@@ -74,5 +75,6 @@ public final class GearRenderer {
         segment.render(matrices, context.collector(), 0, null, context.light(), overlay);
     }
 
-    public record Context(AvatarRenderState state, PlayerModel model, SubmitNodeCollector collector, int light) {}
+    public record Context(HumanoidRenderState state, HumanoidModel<?> model, SubmitNodeCollector collector,
+            int light) {}
 }

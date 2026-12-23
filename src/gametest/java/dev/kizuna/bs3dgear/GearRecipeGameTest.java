@@ -30,14 +30,14 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 
 /**
- * 十五件穿搭的生存来源：每件都有一份原版工作台配方，拿到主材料时进配方书。
+ * 穿搭的生存来源：除鬼市货和还没定来源的成套护具，每件都有一份原版工作台配方，拿到主材料时进配方书。
  *
  * <p>配方和解锁进度都从真服务器加载的数据包里取，主材料读自进度本身，改料只改 JSON。</p>
  */
 public final class GearRecipeGameTest {
     private static final String NAMESPACE = "bs3d_gear";
     private static final String ADVANCEMENT_FOLDER = "recipes/combat/";
-    private static final int GEAR_COUNT = 20;
+    private static final int GEAR_COUNT = 42;
     private static final int GRID_SIDE = 3;
     // 鬼市来路不明的货只在鬼市卖，没有配方，也不出现在配方书里。
     private static final Set<String> GHOST_MARKET = Set.of("po_mian_tie_kui", "xue_wu_zha_jia", "xing_tu_tie_jing",
@@ -56,6 +56,11 @@ public final class GearRecipeGameTest {
             ResourceKey<Recipe<?>> recipe = ResourceKey.create(Registries.RECIPE, item);
             if (GHOST_MARKET.contains(item.getPath())) {
                 context.assertTrue(manager.byKey(recipe).isEmpty(), item + " 是鬼市货，不应有配方");
+                continue;
+            }
+            if (GearSets.contains(item.getPath())) {
+                // 成套护具眼下只在创造栏和 give 里有；配方和铺子定下来以后从这里拿掉。
+                context.assertTrue(manager.byKey(recipe).isEmpty(), item + " 有了配方，应改走配方检查");
                 continue;
             }
             assertCrafts(context, recipe, item);

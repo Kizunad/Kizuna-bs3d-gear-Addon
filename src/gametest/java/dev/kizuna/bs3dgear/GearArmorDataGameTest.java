@@ -41,7 +41,8 @@ public final class GearArmorDataGameTest {
     private static final double PIECE_CAP_HEAD = 1;
     private static final double PIECE_TOUGHNESS_CAP = 1;
     private static final double TOTAL_ARMOR_CAP = 24;
-    private static final double TOTAL_TOUGHNESS_CAP = 14;
+    private static final double CAPPED_HEAVY_SUIT = 3 + 8 + 6 + 3;
+    private static final double TOTAL_TOUGHNESS_CAP = 8;
     private static final double HEAVY_KNOCKBACK = 0.4;
     private static final double HEAVY_BODY_ARMOR = 10;
     private static final int MAX_PROTECTION = 4;
@@ -110,26 +111,52 @@ public final class GearArmorDataGameTest {
             reading(context, parts.get(ArmorPart.ARMS).layerArmor(), ARM_GUARD_ARMOR, "臂甲层");
             double armPieceCap = ArmorLimits.DEFAULTS.pieceArmor(ArmorPart.ARMS);
             reading(context, parts.get(ArmorPart.ARMS).pieceArmorCapped(), armPieceCap, "臂零件");
-            value(context, player, Attributes.ARMOR, WAR_CHEST_ARMOR + ARM_GUARD_ARMOR + armPieceCap);
+            // 臂甲 4 加零件 2 超过臂的总上限，读数停在上限。
+            double armCap = ArmorLimits.DEFAULTS.partArmor(ArmorPart.ARMS);
+            reading(context, parts.get(ArmorPart.ARMS).armor(), armCap, "臂合计");
+            value(context, player, Attributes.ARMOR, WAR_CHEST_ARMOR + armCap);
             // 挨打按段：上臂只算肩零件，前臂和手只算腕零件，两段都带臂甲。
             var upper = GearArmor.span(player, GearArmor.Span.UPPER_ARM).orElseThrow();
             var lower = GearArmor.span(player, GearArmor.Span.LOWER_ARM).orElseThrow();
-            reading(context, upper.armor(), ARM_GUARD_ARMOR + SHOULDER_ARMOR, "上臂");
-            reading(context, lower.armor(), ARM_GUARD_ARMOR + WRIST_ARMOR, "前臂和手");
+            reading(context, upper.armor(), Math.min(armCap, ARM_GUARD_ARMOR + SHOULDER_ARMOR), "上臂");
+            reading(context, lower.armor(), Math.min(armCap, ARM_GUARD_ARMOR + WRIST_ARMOR), "前臂和手");
             context.assertTrue(GearArmor.span(player, GearArmor.Span.NECK).isEmpty(), "没戴颈零件时颈段应为空");
         }
         context.succeed();
     }
 
     @GameTest
-    public void fullArmorIsBestRegisteredLayerPlusPieceCap(GameTestHelper context) {
-        // 界面按这个画满格：臂至少是铁臂甲加臂的零件上限；身至少是测试重甲的身甲层加身的零件上限。
-        context.assertTrue(GearArmor.fullArmor(ArmorPart.ARMS)
-                        >= ARM_GUARD_ARMOR + ArmorLimits.DEFAULTS.pieceArmor(ArmorPart.ARMS),
-                "臂满格应不低于铁臂甲加零件上限");
-        context.assertTrue(GearArmor.fullArmor(ArmorPart.BODY)
-                        >= HEAVY_BODY_ARMOR + ArmorLimits.DEFAULTS.pieceArmor(ArmorPart.BODY),
-                "身满格应不低于已注册最重身甲加零件上限");
+    public void fullArmorStopsAtThePartLimit(GameTestHelper context) {
+        // 界面按这个画满格：测试重甲的身甲层 10 加零件超过总上限，满格就是总上限；臂至少够铁臂甲。
+        reading(context, GearArmor.fullArmor(ArmorPart.BODY), ArmorLimits.DEFAULTS.partArmor(ArmorPart.BODY), "身满格");
+        double arms = GearArmor.fullArmor(ArmorPart.ARMS);
+        context.assertTrue(arms >= ARM_GUARD_ARMOR && arms <= ArmorLimits.DEFAULTS.partArmor(ArmorPart.ARMS),
+                "臂满格应在铁臂甲和总上限之间：" + arms);
+        context.succeed();
+    }
+
+    @GameTest
+    public void clothesGoUnderArmorAndStopAtThePartLimit(GameTestHelper context) {
+        try (var fixture = new GearTestPlayer(context)) {
+            var player = fixture.player;
+            var limits = ArmorLimits.DEFAULTS;
+            // 单穿衣裳：上衣 4、裤子 3，各自停在零件上限（皮甲那一档）。
+            GearArmorGameTest.wear(player, testId("cloth_shirt"));
+            GearArmorGameTest.wear(player, testId("cloth_trousers"));
+            value(context, player, Attributes.ARMOR,
+                    limits.pieceArmor(ArmorPart.BODY) + limits.pieceArmor(ArmorPart.LEGS));
+            // 外面还能套札甲和裙甲：甲层照读，合计停在下界合金那一档。
+            GearArmorGameTest.wear(player, GearArmorGameTest.id("zha_jia_shen"));
+            GearArmorGameTest.wear(player, GearArmorGameTest.id("zha_jia_qun"));
+            var parts = GearArmor.parts(player);
+            var body = parts.get(ArmorPart.BODY);
+            reading(context, body.layerArmor(), GearSets.piece("zha_jia_shen").armor(), "身甲层");
+            reading(context, body.pieceArmorCapped(), limits.pieceArmor(ArmorPart.BODY), "身零件");
+            reading(context, body.armor(), limits.partArmor(ArmorPart.BODY), "身合计");
+            reading(context, parts.get(ArmorPart.LEGS).armor(), limits.partArmor(ArmorPart.LEGS), "腿合计");
+            value(context, player, Attributes.ARMOR,
+                    limits.partArmor(ArmorPart.BODY) + limits.partArmor(ArmorPart.LEGS));
+        }
         context.succeed();
     }
 
@@ -138,6 +165,11 @@ public final class GearArmorDataGameTest {
         try (var fixture = new GearTestPlayer(context)) {
             var player = fixture.player;
             GearArmorGameTest.wear(player, testId("heavy_suit"));
+            // 四处各自先停在部位上限（3 + 8 + 6 + 3），韧性每处停在 2。
+            value(context, player, Attributes.ARMOR, CAPPED_HEAVY_SUIT);
+            GearArmor.parts(player).forEach((part, reading) ->
+                    reading(context, reading.toughness(), ArmorLimits.DEFAULTS.partToughness(), part + " 韧性"));
+            GearArmorGameTest.wear(player, ARM_GUARD);
             GearArmorGameTest.wear(player, testId("wrist_guard"));
             value(context, player, Attributes.ARMOR, TOTAL_ARMOR_CAP);
             value(context, player, Attributes.ARMOR_TOUGHNESS, TOTAL_TOUGHNESS_CAP);

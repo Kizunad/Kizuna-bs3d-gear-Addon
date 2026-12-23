@@ -7,6 +7,7 @@ import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.junit.jupiter.api.Test;
@@ -81,7 +82,7 @@ class RigidBindingsTest {
 
     private record FixedFrame(Matrix4f matrix) implements PoseFrames {
         @Override
-        public Matrix4f boneDelta(AvatarRenderState state, String bone) {
+        public Matrix4f boneDelta(HumanoidRenderState state, String bone) {
             if (matrix == null) {
                 return null;
             }
@@ -89,7 +90,7 @@ class RigidBindingsTest {
         }
 
         @Override
-        public boolean firstPerson(AvatarRenderState state) {
+        public boolean firstPerson(HumanoidRenderState state) {
             return false;
         }
     }

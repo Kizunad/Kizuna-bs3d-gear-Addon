@@ -30,8 +30,9 @@ import org.joml.Matrix4f;
 
 /** 用 PA 的真实骨架给客户端测试挂测试帧。 */
 final class PaClientProbe {
-    private static final float ELBOW_DEGREES = -60;
-    private static final float KNEE_DEGREES = 55;
+    // 骨架里 −z 朝前，绕 X 正转往前弯：肘正、膝负。剪辑文件里的号相反，PA 读取时换过。
+    private static final float ELBOW_DEGREES = 60;
+    private static final float KNEE_DEGREES = -55;
     private static final float HEAD_DEGREES = 30;
     // 骨盆前倾同下蹲：腰挂若错跟 waist 骨，枢轴下方的挂点会与骨盆分开。
     private static final float PELVIS_DEGREES = 12;

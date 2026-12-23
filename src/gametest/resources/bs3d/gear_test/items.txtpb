@@ -75,3 +75,23 @@ items {
     slots { layer: "armor_feet" bone: "l_foot" segment: "heavy_suit_3" }
   }
 }
+items {
+  id: "gear_test:cloth_shirt"
+  description_translation_key: ""
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":4,"id":"gear_test:0","operation":"add_value","slot":"armor"}],"minecraft:max_damage":100}' }
+  wearable {
+    title: "上衣测试零件"
+    model: "gear_test:cloth_shirt"
+    slots { layer: "cloth_body" bone: "chest" segment: "cloth_shirt_0" }
+  }
+}
+items {
+  id: "gear_test:cloth_trousers"
+  description_translation_key: ""
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":3,"id":"gear_test:0","operation":"add_value","slot":"armor"}],"minecraft:max_damage":100}' }
+  wearable {
+    title: "裤子测试零件"
+    model: "gear_test:cloth_trousers"
+    slots { layer: "cloth_legs" bone: "l_thigh" segment: "cloth_trousers_0" }
+  }
+}

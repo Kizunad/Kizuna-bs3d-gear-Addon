@@ -69,8 +69,11 @@ public final class GearArmorGameTest {
                 commit(player, request);
                 GearArmor.refresh(player);
                 GearArmor.refresh(player);
-                int expected = EXPECTED.getOrDefault(type.id().getPath(), 0);
-                armor(context, player, expected + OTHER_ARMOR);
+                String path = type.id().getPath();
+                double expected = GearSets.contains(path) ? GearSets.piece(path).armor() : EXPECTED.getOrDefault(path, 0);
+                double actual = player.getAttributeValue(Attributes.ARMOR);
+                context.assertTrue(actual == expected + OTHER_ARMOR, path + " 防御不符：" + actual);
+                toughness(context, player, GearSets.contains(path) ? GearSets.piece(path).toughness() : 0);
                 takeOff(player);
                 armor(context, player, OTHER_ARMOR);
                 player.getInventory().setItem(Inventory.SLOT_OFFHAND, ItemStack.EMPTY);
@@ -318,7 +321,12 @@ public final class GearArmorGameTest {
     static void armor(GameTestHelper context, ServerPlayer player, int expected) {
         double actual = player.getAttributeValue(Attributes.ARMOR);
         context.assertTrue(actual == expected, "防御不符：" + actual + "，预期 " + expected);
-        context.assertTrue(player.getAttributeValue(Attributes.ARMOR_TOUGHNESS) == 0, "铁甲韧性应为零");
+        toughness(context, player, 0);
+    }
+
+    private static void toughness(GameTestHelper context, ServerPlayer player, double expected) {
+        double actual = player.getAttributeValue(Attributes.ARMOR_TOUGHNESS);
+        context.assertTrue(actual == expected, "韧性不符：" + actual + "，预期 " + expected);
     }
 
     private static void rejected(GameTestHelper context, Runnable operation) {

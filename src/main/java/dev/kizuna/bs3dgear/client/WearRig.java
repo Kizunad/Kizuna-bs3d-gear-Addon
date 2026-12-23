@@ -8,8 +8,8 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.player.PlayerModel;
 
 /** 导入与回退共用的绑定姿态，位置单位为像素；不保存逐帧动画状态。 */
 public final class WearRig {
@@ -59,7 +59,7 @@ public final class WearRig {
     public record Point(float x, float y, float z) {}
 
     public record Bone(String name, Point pivot, String part, Point partPivot) {
-        public ModelPart vanillaPart(PlayerModel model) {
+        public ModelPart vanillaPart(HumanoidModel<?> model) {
             // 小腿与脚在原版模型里共用整条腿，手臂分段同样退回对应整臂。
             return switch (part) {
                 case "head" -> model.head;

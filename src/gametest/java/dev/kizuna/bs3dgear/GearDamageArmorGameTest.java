@@ -22,6 +22,7 @@ public final class GearDamageArmorGameTest {
     private static final Identifier WRIST = Identifier.fromNamespaceAndPath("gear_test", "wrist_guard");
     private static final Identifier SHOULDER = Identifier.fromNamespaceAndPath("gear_test", "shoulder_guard");
     private static final Identifier NECK = Identifier.fromNamespaceAndPath("gear_test", "neck_guard");
+    private static final Identifier SHIRT = Identifier.fromNamespaceAndPath("gear_test", "cloth_shirt");
     private static final Identifier WAR_CHEST = GearArmorGameTest.id("war_chest");
     private static final Identifier LINER = GearArmorGameTest.id("feng_tie_ma_bu_chen");
     private static final Identifier ARM_GUARD = GearArmorGameTest.id("tie_bi_jia");
@@ -100,6 +101,32 @@ public final class GearDamageArmorGameTest {
             GearArmorGameTest.wear(player, ARM_GUARD);
         });
         context.assertTrue(chestAndGuardForearm < chestForearm, "战甲加臂甲，前臂应由臂甲护住");
+        context.succeed();
+    }
+
+    @GameTest
+    public void clothesNeverPushVanillaArmorPastNetherite(GameTestHelper context) {
+        double bare = loss(context, "chest", player -> { });
+        double clothed = loss(context, "chest", player -> GearArmorGameTest.wear(player, SHIRT));
+        context.assertTrue(clothed < bare, "衣裳单穿也挡一点：bare=" + bare + " 衣裳=" + clothed);
+        // 下界合金胸甲已经到顶，里面再穿衣裳不加也不减；铁胸甲加衣裳更硬，但不过钻石胸甲。
+        double netherite = loss(context, "chest",
+                player -> player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.NETHERITE_CHESTPLATE)));
+        double netheriteClothed = loss(context, "chest", player -> {
+            player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.NETHERITE_CHESTPLATE));
+            GearArmorGameTest.wear(player, SHIRT);
+        });
+        close(context, netheriteClothed, netherite, "下界合金里穿衣裳");
+        double iron = loss(context, "chest",
+                player -> player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE)));
+        double ironClothed = loss(context, "chest", player -> {
+            player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
+            GearArmorGameTest.wear(player, SHIRT);
+        });
+        double diamond = loss(context, "chest",
+                player -> player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.DIAMOND_CHESTPLATE)));
+        context.assertTrue(ironClothed < iron, "铁胸甲里穿衣裳应更硬：" + ironClothed + " / " + iron);
+        context.assertTrue(ironClothed >= diamond, "铁胸甲加衣裳不应硬过钻石胸甲：" + ironClothed + " / " + diamond);
         context.succeed();
     }
 

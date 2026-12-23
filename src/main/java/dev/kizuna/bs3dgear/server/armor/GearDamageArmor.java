@@ -64,10 +64,9 @@ public final class GearDamageArmor implements DamageEquipmentOverrides.Provider 
         var body = Optional.ofNullable(parts.get(ArmorPart.BODY))
                 .map(reading -> withVanilla(reading, player, EquipmentSlot.CHEST))
                 .orElseGet(() -> vanilla(player, EquipmentSlot.CHEST));
-        // 身甲那一边只加肩零件（臂的读数减去臂甲那一件）。
-        var underBody = local(body.armor() + arm.pieceArmorCapped(),
-                body.toughness() + arm.toughness() - arm.layerToughness(),
-                body.remainingDurability().isPresent() ? body.remainingDurability() : arm.durability());
+        // 身甲那一边只加肩零件，按身的总上限封顶。
+        var underBody = stack(body, arm.pieceArmorCapped(), arm.pieceToughnessCapped(), arm.durability(),
+                ArmorPart.BODY);
         if (arm.layerArmor() <= 0 && arm.layerToughness() <= 0) {
             return Optional.of(underBody);
         }
@@ -97,15 +96,23 @@ public final class GearDamageArmor implements DamageEquipmentOverrides.Provider 
             return local(reading.armor(), reading.toughness(), reading.durability());
         }
         var vanilla = vanilla(player, slot);
-        return local(vanilla.armor() + reading.armor(), vanilla.toughness() + reading.toughness(),
-                vanilla.remainingDurability().isPresent() ? vanilla.remainingDurability() : reading.durability());
+        return stack(vanilla, reading.armor(), reading.toughness(), reading.durability(),
+                ofSlot(slot).orElseThrow());
     }
 
     /** 在一处读数上加一段零件；耐久照旧取原来那件，原来那处没有可损耗的才取零件的。 */
     private static VanillaDamageFabric.LocalArmor plus(VanillaDamageFabric.LocalArmor base,
                                                       GearArmor.PartArmor pieces) {
-        return local(base.armor() + pieces.armor(), base.toughness() + pieces.toughness(),
-                base.remainingDurability().isPresent() ? base.remainingDurability() : pieces.durability());
+        return stack(base, pieces.armor(), pieces.toughness(), pieces.durability(), ArmorPart.HEAD);
+    }
+
+    /** 零件叠在一处读数上，合计不过这一部位的总上限；原来那处本身就更高的（下界合金的韧性）照留，不会被零件压低。 */
+    private static VanillaDamageFabric.LocalArmor stack(VanillaDamageFabric.LocalArmor base, double armor,
+                                                       double toughness, OptionalDouble durability, ArmorPart part) {
+        var limits = GearArmor.limits();
+        return local(Math.max(base.armor(), Math.min(base.armor() + armor, limits.partArmor(part))),
+                Math.max(base.toughness(), Math.min(base.toughness() + toughness, limits.partToughness())),
+                base.remainingDurability().isPresent() ? base.remainingDurability() : durability);
     }
 
     private static VanillaDamageFabric.LocalArmor vanilla(ServerPlayer player, EquipmentSlot slot) {

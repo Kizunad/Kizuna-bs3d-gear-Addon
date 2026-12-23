@@ -23,7 +23,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 
 /**
- * 身上穿戴物的防御按部位（头、身、臂、腿、脚）算：甲全额计入，零件按部位合计后封顶。
+ * 身上穿戴物的防御按部位（头、身、臂、腿、脚）算：甲全额计入，零件按部位合计后封顶，
+ * 两样相加再按部位封一道，叠多少件都不超过下界合金同部位的甲。
  * 伤害按命中部位读 {@link #parts}；人身上的原版护甲、韧性属性只放合计（零件韧性全身合计封顶，
  * 全身护甲、韧性再封顶），给原版护甲条和没有身体的结算用。
  */
@@ -42,7 +43,8 @@ public final class GearArmor {
     }
 
     /**
-     * 一个部位的「满格」护甲：已注册穿戴物里这一部位甲层护甲最高的那件，加这一部位的零件上限。
+     * 一个部位的「满格」护甲：已注册穿戴物里这一部位甲层护甲最高的那件，加这一部位的零件上限，
+     * 不超过部位总上限。
      * 界面按 {@code parts(...).get(part).armor() / fullArmor(part)} 画填充比例，和伤害用同一份上限配置。
      * 物品注册冻结后才可调用；结果缓存到下次 {@link #configure}。
      */
@@ -52,7 +54,7 @@ public final class GearArmor {
             table = bestLayerArmor();
             bestLayerCache = table;
         }
-        return table.getOrDefault(part, 0.0) + limits.pieceArmor(part);
+        return Math.min(table.getOrDefault(part, 0.0) + limits.pieceArmor(part), limits.partArmor(part));
     }
 
     private static Map<ArmorPart, Double> bestLayerArmor() {
@@ -71,6 +73,11 @@ public final class GearArmor {
                     .forEach((part, reading) -> best.merge(part, reading.layerArmor(), Math::max));
         }
         return Map.copyOf(best);
+    }
+
+    /** 部位总封顶，给要把别处的甲和零件合起来算的结算用。 */
+    static ArmorLimits limits() {
+        return limits;
     }
 
     public static void refresh(ServerPlayer player) {
@@ -131,7 +138,7 @@ public final class GearArmor {
             }
         }
         var result = new EnumMap<ArmorPart, PartArmor>(ArmorPart.class);
-        sums.forEach((part, sum) -> result.put(part, sum.reading(limits.pieceArmor(part), limits.pieceToughness())));
+        sums.forEach((part, sum) -> result.put(part, sum.reading(part, limits)));
         return result;
     }
 
@@ -142,8 +149,9 @@ public final class GearArmor {
         double pieceToughness = 0;
         for (var reading : parts(worn, limits).values()) {
             armor += reading.armor();
-            toughness += reading.layerToughness();
-            pieceToughness += reading.pieceToughness();
+            double layer = Math.min(reading.layerToughness(), limits.partToughness());
+            toughness += layer;
+            pieceToughness += reading.toughness() - layer;
         }
         double knockback = 0;
         for (var item : worn) {
@@ -201,17 +209,13 @@ public final class GearArmor {
 
     /**
      * 一个部位的读数。layerArmor 是甲层那一件（或几件整甲在这一部位）的护甲；pieceArmor 是零件合计，
-     * pieceArmorCapped 是按部位封顶以后的值；armor = layerArmor + pieceArmorCapped。
-     * 韧性同理，零件韧性在部位内按全身零件韧性上限封顶。durability 是这一部位耐久比例（0 到 1），
+     * pieceArmorCapped 是按零件上限封顶以后的值；armor 是 layerArmor + pieceArmorCapped 再按部位总上限封顶，
+     * 伤害和界面都用它。韧性同理，零件韧性在部位内按全身零件韧性上限封顶（pieceToughnessCapped）。durability 是这一部位耐久比例（0 到 1），
      * 取护甲最多的那一件；整甲占几个部位，这几个部位给的是同一条耐久。没有可损耗的物品时为空。
      */
     public record PartArmor(double layerArmor, double pieceArmor, double pieceArmorCapped,
-                            double layerToughness, double pieceToughness, double toughness,
-                            OptionalDouble durability) {
-        public double armor() {
-            return layerArmor + pieceArmorCapped;
-        }
-    }
+                            double armor, double layerToughness, double pieceToughness,
+                            double pieceToughnessCapped, double toughness, OptionalDouble durability) {}
 
     private static final class PartSums {
         private double layerArmor;
@@ -239,9 +243,9 @@ public final class GearArmor {
             }
         }
 
-        PartArmor reading(double pieceArmorLimit, double pieceToughnessLimit) {
-            double cappedArmor = Math.min(pieceArmor, pieceArmorLimit);
-            double cappedToughness = Math.min(pieceToughness, pieceToughnessLimit);
+        PartArmor reading(ArmorPart part, ArmorLimits limits) {
+            double cappedArmor = Math.min(pieceArmor, limits.pieceArmor(part));
+            double cappedToughness = Math.min(pieceToughness, limits.pieceToughness());
             OptionalDouble durability = armorById.entrySet().stream()
                     .max(Map.Entry.comparingByValue())
                     .map(top -> stackById.get(top.getKey()))
@@ -249,8 +253,10 @@ public final class GearArmor {
                     .map(stack -> OptionalDouble.of(Math.clamp(
                             1 - stack.getDamageValue() / (double) stack.getMaxDamage(), 0.0, 1.0)))
                     .orElse(OptionalDouble.empty());
-            return new PartArmor(layerArmor, pieceArmor, cappedArmor, layerToughness, pieceToughness,
-                    layerToughness + cappedToughness, durability);
+            return new PartArmor(layerArmor, pieceArmor, cappedArmor,
+                    Math.min(layerArmor + cappedArmor, limits.partArmor(part)),
+                    layerToughness, pieceToughness, cappedToughness,
+                    Math.min(layerToughness + cappedToughness, limits.partToughness()), durability);
         }
     }
 }

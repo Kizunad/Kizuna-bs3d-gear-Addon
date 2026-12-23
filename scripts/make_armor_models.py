@@ -67,6 +67,7 @@ LINER = {
 # 上臂是一只阶梯成圆顶的护肩（顶上收窄一级，外侧一道竖脊，下沿卷边画在贴图上）压着一片略窄的上臂甲；
 # 肘甲跟前臂走，后侧一只凸起的护肘碗（中心鼓包）向外接一片护翼成 L 形，弯臂时盖住关节；
 # 前臂一整片弧形臂鞲（外侧收一级成弧，上口、腕口包边画在贴图上），两道皮带各一枚铁扣。
+# 臂骨和别的骨一样 −z 朝前：护肘碗在 +z（肘尖），铁扣在 −z。
 # 手臂内侧贴着躯干，所有块在内侧都止于臂内 0.05，不往躯干里伸。
 # 每面贴图一格对一像素（16px 密度），各面按材料和朝向单独画明暗、铆钉和包边。
 ARM_GUARD_LEFT = [
@@ -90,25 +91,12 @@ ARM_GUARD_LEFT = [
 ]
 
 
-def mirrored(cubes, side):
-    """左臂的块按 x 镜像成右臂：x 取反后交换上下界，块名加左右前缀。
-    上面的坐标按「−z 朝前」写；臂骨在游戏里是 +z 朝前（客户端实拍 1209-054643-vs 定的），输出时 z 取反。"""
-    result = []
-    for name, low, high, material in cubes:
-        low, high = [low[0], low[1], -high[2]], [high[0], high[1], -low[2]]
-        if side == "left":
-            result.append((f"left_{name}", low, high, material))
-        else:
-            result.append((f"right_{name}", [-high[0], low[1], low[2]], [-low[0], high[1], high[2]], material))
-    return result
-
-
 ARM_GUARD = {
     "id": "tie_bi_jia",
     "file": "TieBiJia",
     "painter": "arm_guard",
     "segments": [
-        (f"guard_{side}_{span}", bone if side == "left" else "r" + bone[1:], mirrored(cubes, side))
+        (f"guard_{side}_{span}", bone if side == "left" else "r" + bone[1:], sided(cubes, side))
         for side in ("left", "right") for span, bone, cubes in ARM_GUARD_LEFT
     ],
 }
@@ -219,7 +207,7 @@ def paint_texel(material, face, x, y, width, height, seed):
         # 窄皮带：熟皮，每隔三格一个针脚。
         return shade(THREAD if x % 3 == 1 else LEATHER_BASE, jitter * 6)
     if material == "buckle":
-        return shade(IRON_HI if face == "south" else IRON_DARK, jitter * 3)  # 臂骨 +z 朝前
+        return shade(IRON_HI if face == "north" else IRON_DARK, jitter * 3)  # −z 朝前
     if material == "boss":
         edge = x in (0, width - 1) or y in (0, height - 1)
         return shade(IRON_SHADE if edge else IRON_HI, jitter * 4)

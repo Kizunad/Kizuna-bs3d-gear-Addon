@@ -1,0 +1,28 @@
+{
+  "texture": [64, 32],
+  "segments": [
+    {"segment": "mantle", "layer": "cape", "bone": "chest"},
+    {"segment": "arm_l", "layer": "cape", "bone": "l_upper_arm"},
+    {"segment": "arm_r", "layer": "cape", "bone": "r_upper_arm"}
+  ],
+  "cubes": [
+    {"name": "back", "segment": "mantle", "from": [-5.0, 15.4, 3.3], "to": [5.0, 24.2, 4.2], "origin": [0, 24.2, 3.6], "rotation": [-4, 0, 0], "faces": {"right": [21, 0, 1, 9], "left": [20, 0, 1, 9], "front": [10, 0, 10, 9], "back": [0, 0, 10, 9], "top": [14, 19, 10, 1], "bottom": [4, 19, 10, 1]}},
+    {"name": "back_low", "segment": "mantle", "from": [-4.0, 13.6, 3.65], "to": [3.2, 16.4, 4.5], "origin": [0, 24.2, 3.6], "rotation": [-4, 0, 3], "faces": {"right": [47, 14, 1, 3], "left": [46, 14, 1, 3], "front": [52, 9, 7, 3], "back": [38, 9, 7, 3], "top": [31, 19, 7, 1], "bottom": [24, 19, 7, 1]}},
+    {"name": "ridge", "segment": "mantle", "from": [-1.3, 16.0, 3.9], "to": [1.3, 24.0, 4.75], "origin": [0, 24.2, 3.6], "rotation": [-4, 0, 0], "faces": {"right": [28, 0, 1, 8], "left": [29, 0, 1, 8], "front": [25, 0, 3, 8], "back": [22, 0, 3, 8], "top": [11, 21, 3, 1], "bottom": [8, 21, 3, 1]}},
+    {"name": "collar_b", "segment": "mantle", "from": [-4.6, 23.54, 2.4], "to": [4.6, 25.9, 4.6], "faces": {"right": [2, 19, 2, 2], "left": [0, 19, 2, 2], "front": [0, 17, 9, 2], "back": [18, 17, 9, 2], "top": [9, 17, 9, 2], "bottom": [51, 14, 9, 2]}},
+    {"name": "collar_l", "segment": "mantle", "from": [2.6, 24.0, -3.6], "to": [5.0, 25.7, 3.2], "origin": [3.8, 24.85, -0.2], "rotation": [0, 0, -8], "faces": {"right": [27, 17, 7, 2], "left": [34, 17, 7, 2], "front": [57, 17, 2, 2], "back": [59, 17, 2, 2], "top": [56, 0, 2, 7], "bottom": [52, 0, 2, 7]}},
+    {"name": "collar_r", "segment": "mantle", "from": [-5.0, 24.0, -3.6], "to": [-2.6, 25.7, 3.2], "origin": [-3.8, 24.85, -0.2], "rotation": [0, 0, 8], "faces": {"right": [48, 17, 7, 2], "left": [41, 17, 7, 2], "front": [55, 17, 2, 2], "back": [61, 17, 2, 2], "top": [54, 0, 2, 7], "bottom": [50, 0, 2, 7]}},
+    {"name": "front_l", "segment": "mantle", "from": [1.2, 20.2, -4.3], "to": [4.9, 24.6, -3.5], "origin": [3.05, 22.4, -3.9], "rotation": [0, 0, 10], "faces": {"right": [36, 9, 1, 4], "left": [37, 9, 1, 4], "front": [28, 9, 4, 4], "back": [32, 9, 4, 4], "top": [50, 19, 4, 1], "bottom": [42, 19, 4, 1]}},
+    {"name": "front_r", "segment": "mantle", "from": [-4.9, 21.4, -4.25], "to": [-1.4, 24.6, -3.45], "origin": [-3.15, 23.0, -3.85], "rotation": [0, 0, -10], "faces": {"right": [48, 14, 1, 3], "left": [50, 14, 1, 3], "front": [33, 14, 4, 3], "back": [29, 14, 4, 3], "top": [58, 19, 4, 1], "bottom": [38, 19, 4, 1]}},
+    {"name": "paw_l", "segment": "mantle", "from": [1.1, 17.6, -4.4], "to": [2.7, 21.0, -3.65], "origin": [1.9, 19.3, -4.025], "rotation": [0, 0, 6], "faces": {"right": [49, 14, 1, 3], "left": [45, 14, 1, 3], "front": [37, 14, 2, 3], "back": [39, 14, 2, 3], "top": [20, 21, 2, 1], "bottom": [14, 21, 2, 1]}},
+    {"name": "claw0", "segment": "mantle", "from": [1.15, 17.0, -4.45], "to": [1.5, 17.8, -4.0], "faces": {"right": [33, 21, 1, 1], "left": [34, 21, 1, 1], "front": [33, 21, 1, 1], "back": [33, 21, 1, 1], "top": [35, 21, 1, 1], "bottom": [32, 21, 1, 1]}},
+    {"name": "claw1", "segment": "mantle", "from": [1.75, 17.0, -4.45], "to": [2.1, 17.8, -4.0], "faces": {"right": [35, 21, 1, 1], "left": [34, 21, 1, 1], "front": [34, 21, 1, 1], "back": [34, 21, 1, 1], "top": [35, 21, 1, 1], "bottom": [32, 21, 1, 1]}},
+    {"name": "claw2", "segment": "mantle", "from": [2.35, 17.0, -4.45], "to": [2.7, 17.8, -4.0], "faces": {"right": [34, 21, 1, 1], "left": [34, 21, 1, 1], "front": [34, 21, 1, 1], "back": [34, 21, 1, 1], "top": [36, 21, 1, 1], "bottom": [32, 21, 1, 1]}},
+    {"name": "clasp_rope", "segment": "mantle", "from": [-1.9, 22.3, -4.55], "to": [1.9, 22.95, -4.1], "origin": [0.0, 22.625, -4.325], "rotation": [0, 0, -5], "faces": {"right": [31, 21, 1, 1], "left": [30, 21, 1, 1], "front": [54, 19, 4, 1], "back": [0, 21, 4, 1], "top": [4, 21, 4, 1], "bottom": [46, 19, 4, 1]}},
+    {"name": "clasp_bone", "segment": "mantle", "from": [-0.9, 21.9, -4.95], "to": [0.9, 22.7, -4.4], "origin": [0.0, 22.3, -4.675], "rotation": [0, 0, 14], "faces": {"right": [35, 21, 1, 1], "left": [34, 21, 1, 1], "front": [26, 21, 2, 1], "back": [24, 21, 2, 1], "top": [28, 21, 2, 1], "bottom": [22, 21, 2, 1]}},
+    {"name": "tail", "segment": "mantle", "from": [-2.6, 9.6, 4.3], "to": [-1.0, 14.6, 5.2], "origin": [-1.8, 12.1, 4.75], "rotation": [-6, 0, 7], "faces": {"right": [2, 9, 1, 5], "left": [3, 9, 1, 5], "front": [0, 9, 2, 5], "back": [62, 0, 2, 5], "top": [18, 21, 2, 1], "bottom": [16, 21, 2, 1]}},
+    {"name": "drape", "segment": "arm_l", "from": [4.3, 21.2, -3.5], "to": [9.4, 25.5, 3.6], "origin": [4.5, 25, 0], "rotation": [0, 0, 6], "faces": {"right": [11, 9, 7, 4], "left": [4, 9, 7, 4], "front": [23, 9, 5, 4], "back": [18, 9, 5, 4], "top": [45, 0, 5, 7], "bottom": [35, 0, 5, 7]}},
+    {"name": "drape_low", "segment": "arm_l", "from": [7.6, 18.7, -2.8], "to": [9.6, 21.9, 2.9], "origin": [4.5, 25, 0], "rotation": [0, 0, 6], "faces": {"right": [13, 14, 6, 3], "left": [7, 14, 6, 3], "front": [43, 14, 2, 3], "back": [41, 14, 2, 3], "top": [60, 0, 2, 6], "bottom": [58, 0, 2, 6]}},
+    {"name": "drape", "segment": "arm_r", "from": [-9.2, 22.2, -3.4], "to": [-4.3, 25.4, 3.5], "origin": [-4.5, 25, 0], "rotation": [0, 0, -6], "faces": {"right": [0, 14, 7, 3], "left": [45, 9, 7, 3], "front": [19, 14, 5, 3], "back": [24, 14, 5, 3], "top": [40, 0, 5, 7], "bottom": [30, 0, 5, 7]}}
+  ]
+}
