@@ -84,5 +84,12 @@
   "item.bs3d_gear.zha_jia_bi.description": "甲片从肩头层层垂下，小臂绑着竖铁条；占臂位，可和身甲同穿",
   "item.bs3d_gear.zha_jia_qun": "札甲裙甲",
   "item.bs3d_gear.zha_jia_qun.description": "两扇编甲挂在腰带上，走起来哗哗响，小腿罩着铁护胫；占腿位，靴子另穿",
+  "guide.bs3d_gear.armor.title": "护具图鉴",
+  "guide.bs3d_gear.armor.escort": "镖师号衣，四件",
+  "guide.bs3d_gear.armor.bandit": "山贼拼凑甲，四件",
+  "guide.bs3d_gear.armor.leather": "皮甲，四件",
+  "guide.bs3d_gear.armor.brigandine": "棉甲，四件",
+  "guide.bs3d_gear.armor.mail": "锁子甲，两件",
+  "guide.bs3d_gear.armor.lamellar": "官兵札甲，四件",
   "itemGroup.bs3d_gear.equipment": "Gear 装备"
 }

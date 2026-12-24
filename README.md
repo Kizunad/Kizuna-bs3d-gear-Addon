@@ -44,6 +44,8 @@ Minecraft 26.2 / Fabric / Java 25 的穿搭附属。物品、穿脱、层冲突�
 
 同部位的护甲和耐久按料分档：山贼拼凑 < 皮 < 棉甲 < 锁子甲 < 札甲。每件都不低于同部位的原版皮甲、不高于下界合金（原版没有臂甲，臂按胸甲的三分之二折）；札甲在铁和钻石之间，带 1 点韧性。长处是护得全：臂甲护上臂、前臂和手，原版四件护不到前臂和手。越护身越沉，山贼的比皮甲轻。数值、重量、修补材料都在 `scripts/make_armor_sets.py` 的 `ITEMS`、`MATERIALS` 里。
 
+暂停菜单里有一页「护具图鉴」（对话框 `data/bs3d_gear/dialog/armor_guide.json`，入口在 `minecraft:pause_screen_additions` 标签）：按套列出这 22 件，图标和说明直接用物品自己的。加新护具时，在 `body` 里添一条 `minecraft:item`；分套的标题写在 `scripts/armor_lang.json` 的 `guide.bs3d_gear.armor.*`。
+
 普通外观实际为 9 件。原挑选文档的“gear 11 件”包含已移交 BS3D 的枯藤腰带和未选骨灯挂杆；加 War 五个选定源模型后为 14 件；再加自制的缝铁麻布衬、铁臂甲，本仓共 16 件。WarChest 属于 War 套；WarSuit 保留所选组合模型，与其单件因相同占层互斥。
 
 ## 护甲数据

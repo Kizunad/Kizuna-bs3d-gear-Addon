@@ -48,7 +48,14 @@
     "item.bs3d_gear.zha_jia_bi": "札甲披膊",
     "item.bs3d_gear.zha_jia_bi.description": "甲片从肩头层层垂下，小臂绑着竖铁条；占臂位，可和身甲同穿",
     "item.bs3d_gear.zha_jia_qun": "札甲裙甲",
-    "item.bs3d_gear.zha_jia_qun.description": "两扇编甲挂在腰带上，走起来哗哗响，小腿罩着铁护胫；占腿位，靴子另穿"
+    "item.bs3d_gear.zha_jia_qun.description": "两扇编甲挂在腰带上，走起来哗哗响，小腿罩着铁护胫；占腿位，靴子另穿",
+    "guide.bs3d_gear.armor.title": "护具图鉴",
+    "guide.bs3d_gear.armor.escort": "镖师号衣，四件",
+    "guide.bs3d_gear.armor.bandit": "山贼拼凑甲，四件",
+    "guide.bs3d_gear.armor.leather": "皮甲，四件",
+    "guide.bs3d_gear.armor.brigandine": "棉甲，四件",
+    "guide.bs3d_gear.armor.mail": "锁子甲，两件",
+    "guide.bs3d_gear.armor.lamellar": "官兵札甲，四件"
   },
   "en_us": {
     "item.bs3d_gear.feng_tie_ma_bu_chen": "Iron-Sewn Linen Liner",
@@ -99,6 +106,13 @@
     "item.bs3d_gear.zha_jia_bi": "Lamellar Arm Guards",
     "item.bs3d_gear.zha_jia_bi.description": "Plates fall in tiers from the shoulder, upright iron slats tied along the forearm; arm layer, worn beside body armor",
     "item.bs3d_gear.zha_jia_qun": "Lamellar Skirts",
-    "item.bs3d_gear.zha_jia_qun.description": "Two laced panels hung from the belt that rattle at every step, iron over the shins; leg layer, boots worn separately"
+    "item.bs3d_gear.zha_jia_qun.description": "Two laced panels hung from the belt that rattle at every step, iron over the shins; leg layer, boots worn separately",
+    "guide.bs3d_gear.armor.title": "Armor Guide",
+    "guide.bs3d_gear.armor.escort": "Escort's garb, four pieces",
+    "guide.bs3d_gear.armor.bandit": "Bandit's patchwork, four pieces",
+    "guide.bs3d_gear.armor.leather": "Leather armor, four pieces",
+    "guide.bs3d_gear.armor.brigandine": "Brigandine, four pieces",
+    "guide.bs3d_gear.armor.mail": "Mail, two pieces",
+    "guide.bs3d_gear.armor.lamellar": "Government lamellar, four pieces"
   }
 }

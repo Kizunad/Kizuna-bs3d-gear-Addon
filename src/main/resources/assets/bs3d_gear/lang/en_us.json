@@ -84,5 +84,12 @@
   "item.bs3d_gear.zha_jia_bi.description": "Plates fall in tiers from the shoulder, upright iron slats tied along the forearm; arm layer, worn beside body armor",
   "item.bs3d_gear.zha_jia_qun": "Lamellar Skirts",
   "item.bs3d_gear.zha_jia_qun.description": "Two laced panels hung from the belt that rattle at every step, iron over the shins; leg layer, boots worn separately",
+  "guide.bs3d_gear.armor.title": "Armor Guide",
+  "guide.bs3d_gear.armor.escort": "Escort's garb, four pieces",
+  "guide.bs3d_gear.armor.bandit": "Bandit's patchwork, four pieces",
+  "guide.bs3d_gear.armor.leather": "Leather armor, four pieces",
+  "guide.bs3d_gear.armor.brigandine": "Brigandine, four pieces",
+  "guide.bs3d_gear.armor.mail": "Mail, two pieces",
+  "guide.bs3d_gear.armor.lamellar": "Government lamellar, four pieces",
   "itemGroup.bs3d_gear.equipment": "Gear Equipment"
 }
