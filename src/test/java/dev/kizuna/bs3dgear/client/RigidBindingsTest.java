@@ -25,7 +25,9 @@ class RigidBindingsTest {
         var state = new AvatarRenderState();
         var pa = new RigidBindings(new FixedFrame(new Matrix4f()));
         for (String name : new String[] {"head", "chest", "waist", "pelvis", "r_upper_arm", "l_upper_arm",
-                "r_forearm", "l_forearm", "r_thigh", "l_thigh", "r_shin", "l_shin", "r_foot", "l_foot"}) {
+                "r_forearm", "l_forearm", "r_hand", "l_hand", "r_thumb", "l_thumb", "r_fingers_a", "l_fingers_a",
+                "r_fingers_b", "l_fingers_b", "r_thigh", "l_thigh", "r_shin", "l_shin", "r_foot", "l_foot",
+                "r_toe", "l_toe"}) {
             var bone = WearRig.bone(name);
             Matrix4f expected = pa.transform(state, model, bone);
             Matrix4f fallback = RigidBindings.vanilla(model, bone);

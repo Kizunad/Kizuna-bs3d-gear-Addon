@@ -129,7 +129,7 @@ python3 -m unittest discover -s "scripts/tests"
 
 成套护具由 `scripts/make_armor_sets.py` 生成：源文件在 `model-source/sets/<id>/`（`design.json` 写模型空间绝对像素和每面贴图矩形，`texture.png` 一格对一像素），输出 `.bbmodel`、`bs3d/gear/sets.txtpb`、物品模型 JSON，并把条目补进附魔标签；名字和说明写在 `scripts/armor_lang.json`。`--check` 随 `check` 一起跑。
 
-别的附属在 BS3D 清单里登记的穿戴物（比如医疗附属的夹板、绷带）也由本仓的刚性绑定画，资产照同样的原坐标分段约定、随那个附属的 JAR 分发；没有护甲组件的不算甲也不算零件读数。
+别的附属在 BS3D 清单里登记的穿戴物（比如医疗附属的夹板、绷带）也由本仓的刚性绑定画，资产照同样的原坐标分段约定、随那个附属的 JAR 分发；没有护甲组件的不算甲也不算零件读数。可绑的骨见 `rig.json`，手掌、拇指、两组手指和脚趾都有，手套、指套能跟着手指屈伸。要按使用磨耐久（比如出招磨拳套），服务端调 `GearCombat.wearDown(player, id, amount)`，`id` 从 `WornGear.read` 取。
 
 gear 沿 X 镜像，包含旋转和逐面 UV；War 不镜像。每个顶层段减去 `rig.json` 中的骨枢轴。渲染使用 PA 全局姿态增量 × 骨枢轴 × 像素转换；PA 帧已含原版姿态，不再重复乘原版部件。回退只用对应部件矩阵加枢轴差值。世界渲染和物品预览共用分段校验；错误覆盖只停用该件，重载后按新资源实例恢复。
 

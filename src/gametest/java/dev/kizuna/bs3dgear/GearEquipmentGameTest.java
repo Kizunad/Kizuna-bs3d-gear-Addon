@@ -9,6 +9,8 @@ import dev.kizuna.backpack3d.protocol.pb.VolumeProtocol.MoveRequest;
 import dev.kizuna.backpack3d.protocol.pb.VolumeProtocol.Placement;
 import dev.kizuna.backpack3d.server.PlayerAccount;
 import dev.kizuna.backpack3d.service.TransferService;
+import dev.kizuna.bs3dgear.server.armor.GearCombat;
+import dev.kizuna.bs3dgear.server.armor.WornGear;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +22,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
 
 /** 模型菜单使用的自动卸装事务：整件、归属、容量与重放。 */
 public final class GearEquipmentGameTest {
@@ -30,6 +33,8 @@ public final class GearEquipmentGameTest {
             Identifier.fromNamespaceAndPath("bs3d", "ore_sack"),
             Identifier.fromNamespaceAndPath("bs3d", "water_skin"));
     private static final int BELT_AND_TWO_POUCHES = 3;
+    private static final Identifier LINER = Identifier.fromNamespaceAndPath("bs3d_gear", "feng_tie_ma_bu_chen");
+    private static final int WEAR = 3;
 
     @GameTest
     public void everyRegisteredEquipmentCanReturnToInventoryExactlyOnce(GameTestHelper context) throws IOException {
@@ -106,6 +111,34 @@ public final class GearEquipmentGameTest {
             rejectedUnchanged(context, player, wearRequest(player, ContainerItems.create(BELT)));
         }
         context.succeed();
+    }
+
+    /** 别的附属磨身上一件（出招磨拳套）：只磨点到的那件，创造模式不磨，磨到头整件碎掉。 */
+    @GameTest
+    public void wearDownTouchesOnlyTheNamedPieceUntilItBreaks(GameTestHelper context) throws IOException {
+        try (var fixture = new GearTestPlayer(context)) {
+            fixture.login();
+            var player = fixture.player;
+            String id = wear(player, WearableItems.create(LINER));
+            player.setGameMode(GameType.CREATIVE);
+            GearCombat.wearDown(player, id, WEAR);
+            context.assertTrue(worn(player).getDamageValue() == 0, "创造模式磨了耐久");
+            player.setGameMode(GameType.SURVIVAL);
+            GearCombat.wearDown(player, UUID.randomUUID().toString(), WEAR);
+            context.assertTrue(worn(player).getDamageValue() == 0, "编号对不上却磨了身上这件");
+            GearCombat.wearDown(player, id, WEAR);
+            var stack = worn(player);
+            context.assertTrue(stack.getDamageValue() == WEAR, "磨损没写回：" + stack.getDamageValue());
+            GearCombat.wearDown(player, id, stack.getMaxDamage() - WEAR);
+            context.assertTrue(WornGear.read(player).isEmpty(), "磨到头没有碎掉");
+            context.assertTrue(!player.getInventory().hasAnyMatching(item -> item.is(stack.getItem())),
+                    "碎了的穿戴物回到了背包");
+        }
+        context.succeed();
+    }
+
+    private static ItemStack worn(ServerPlayer player) {
+        return WornGear.read(player).getFirst().stack();
     }
 
     /** 每种已登记的穿戴物各一件：ownerManaged 为真时只要由主人附属接管取下的，为假时只要玩家自己能穿脱的。 */

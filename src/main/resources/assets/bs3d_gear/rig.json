@@ -10,11 +10,21 @@
     "l_upper_arm": {"pivot": [5, 22, 0], "part": "left_arm", "part_pivot": [5, 22, 0]},
     "r_forearm": {"pivot": [-6, 19, 0], "part": "right_arm", "part_pivot": [-5, 22, 0]},
     "l_forearm": {"pivot": [6, 19, 0], "part": "left_arm", "part_pivot": [5, 22, 0]},
+    "r_hand": {"pivot": [-6, 15, 0], "part": "right_arm", "part_pivot": [-5, 22, 0]},
+    "l_hand": {"pivot": [6, 15, 0], "part": "left_arm", "part_pivot": [5, 22, 0]},
+    "r_thumb": {"pivot": [-6, 14, -1.5], "part": "right_arm", "part_pivot": [-5, 22, 0]},
+    "l_thumb": {"pivot": [6, 14, -1.5], "part": "left_arm", "part_pivot": [5, 22, 0]},
+    "r_fingers_a": {"pivot": [-6, 14, 0], "part": "right_arm", "part_pivot": [-5, 22, 0]},
+    "l_fingers_a": {"pivot": [6, 14, 0], "part": "left_arm", "part_pivot": [5, 22, 0]},
+    "r_fingers_b": {"pivot": [-6, 14, 1.5], "part": "right_arm", "part_pivot": [-5, 22, 0]},
+    "l_fingers_b": {"pivot": [6, 14, 1.5], "part": "left_arm", "part_pivot": [5, 22, 0]},
     "r_thigh": {"pivot": [-1.9, 12, 0], "part": "right_leg", "part_pivot": [-1.9, 12, 0]},
     "l_thigh": {"pivot": [1.9, 12, 0], "part": "left_leg", "part_pivot": [1.9, 12, 0]},
     "r_shin": {"pivot": [-1.9, 6, 0], "part": "right_leg", "part_pivot": [-1.9, 12, 0]},
     "l_shin": {"pivot": [1.9, 6, 0], "part": "left_leg", "part_pivot": [1.9, 12, 0]},
     "r_foot": {"pivot": [-1.9, 1, 0], "part": "right_leg", "part_pivot": [-1.9, 12, 0]},
-    "l_foot": {"pivot": [1.9, 1, 0], "part": "left_leg", "part_pivot": [1.9, 12, 0]}
+    "l_foot": {"pivot": [1.9, 1, 0], "part": "left_leg", "part_pivot": [1.9, 12, 0]},
+    "r_toe": {"pivot": [-1.9, 0, 0], "part": "right_leg", "part_pivot": [-1.9, 12, 0]},
+    "l_toe": {"pivot": [1.9, 0, 0], "part": "left_leg", "part_pivot": [1.9, 12, 0]}
   }
 }

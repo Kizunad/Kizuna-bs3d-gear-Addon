@@ -55,6 +55,26 @@ public final class GearCombat {
         WornGear.write(wearer, changed);
     }
 
+    /**
+     * 把身上一件穿戴物磨掉 amount 点耐久，别的附属用它磨出招的拳套、护腿这类；id 是 {@link WornGear.Worn#id()}。
+     * 创造模式、不掉耐久的物品不磨，碎了的从层上卸下销毁；这件已经不在身上时什么也不做。
+     */
+    public static void wearDown(ServerPlayer player, String id, int amount) {
+        for (var worn : WornGear.read(player)) {
+            if (!worn.id().equals(id)) {
+                continue;
+            }
+            var stack = worn.stack();
+            var before = stack.copy();
+            var breakSound = stack.get(DataComponents.BREAK_SOUND);
+            stack.hurtAndBreak(amount, player.level(), player, item -> broken(player.level(), player, item, breakSound));
+            if (!ItemStack.matches(before, stack)) {
+                WornGear.write(player, Map.of(id, stack));
+            }
+            return;
+        }
+    }
+
     public static float damageProtection(ServerLevel level, LivingEntity wearer, DamageSource source) {
         var protection = new MutableFloat();
         for (var worn : WornGear.read(wearer)) {
