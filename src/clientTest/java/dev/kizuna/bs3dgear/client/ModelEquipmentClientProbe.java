@@ -39,7 +39,6 @@ import net.minecraft.world.item.CreativeModeTabs;
 /** 实际鼠标路由、网络事务和 GPU 截图共同验证模型穿脱。 */
 final class ModelEquipmentClientProbe {
     private static final int READY_TICKS = 4;
-    private static final int GEAR_COUNT = 42;
     private static final int SCROLL_TO_END_ROWS = 100;
     private static final long TIMEOUT_MILLIS = 600_000;
     private static final int HEAD_SLOT = PlayerSlots.armorSlot(EquipmentSlot.HEAD);
@@ -363,7 +362,10 @@ final class ModelEquipmentClientProbe {
                 client.player.registryAccess());
         var id = Identifier.parse("bs3d_gear:equipment");
         var tab = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(id);
-        assertTrue(tab != null && tab.getDisplayItems().size() == GEAR_COUNT, "创造栏条目数不符");
+        // 图标还没画的只能用指令拿，不在创造栏里。
+        long drawn = GearClientTest.types().stream().filter(type -> client.getResourceManager()
+                .getResource(type.id().withPath(path -> "items/" + path + ".json")).isPresent()).count();
+        assertTrue(tab != null && tab.getDisplayItems().size() == drawn, "创造栏条目数不符，有图标的 " + drawn);
         assertTrue(tab.getDisplayItems().stream().allMatch(stack -> WearableItems.definition(stack) != null),
                 "Gear 创造栏混入非装备");
         var bs3d = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(ContainerItems.TAB);

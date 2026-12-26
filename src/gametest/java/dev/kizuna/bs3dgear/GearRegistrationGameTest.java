@@ -23,7 +23,8 @@ import net.minecraft.locale.Language;
 
 /** 同时验证专用服务端登记和世界数据加载后的真实物品组件。 */
 public final class GearRegistrationGameTest {
-    private static final int GEAR_COUNT = 42;
+    private static final int GEAR_COUNT = 20 + GearSets.PIECES.size() + GearOutfits.PIECES.size()
+            + GearAttire.PIECES.size();
 
     @GameTest
     public void everyWearableIsARealNonContainerItem(GameTestHelper context) {
@@ -61,11 +62,18 @@ public final class GearRegistrationGameTest {
         // 照原版盔甲：只有穿在身上是 3D 模型，背包、手持、掉地上、展示框都画 2D 图标；每件一张自己的图，不许借图。
         var mod = FabricLoader.getInstance().getModContainer("bs3d_gear").orElseThrow();
         Map<String, String> owners = new HashMap<>();
+        int pending = 0;
         for (var type : WearableItems.types().values()) {
             if (!type.id().getNamespace().equals("bs3d_gear")) {
                 continue;
             }
             String id = type.id().getPath();
+            if (GearAttire.contains(id) && mod.findPath("assets/bs3d_gear/items/" + id + ".json").isEmpty()) {
+                // 图标还没画的行头只能用指令拿，不许进创造标签页。
+                context.assertTrue(!GearAttire.piece(id).inTab(), id + " 没有图标却进了创造标签页");
+                pending++;
+                continue;
+            }
             String icon = "bs3d_gear:item/" + id + "_icon";
             var item = json(mod.findPath("assets/bs3d_gear/items/" + id + ".json"), id + " 缺物品定义");
             var model = item.getAsJsonObject("model");
@@ -85,7 +93,7 @@ public final class GearRegistrationGameTest {
             String previous = owners.put(sha256(bytes), id);
             context.assertTrue(previous == null, id + " 和 " + previous + " 的图标是同一张");
         }
-        context.assertTrue(owners.size() == GEAR_COUNT, "图标数量不符：" + owners.size());
+        context.assertTrue(owners.size() + pending == GEAR_COUNT, "图标数量不符：" + owners.size());
         context.succeed();
     }
 

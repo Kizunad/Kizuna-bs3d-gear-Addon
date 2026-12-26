@@ -6,6 +6,8 @@
     "bs3d_gear:biao_bang_tui",
     "bs3d_gear:pi_jia_tui",
     "bs3d_gear:mian_jia_tui",
-    "bs3d_gear:zha_jia_qun"
+    "bs3d_gear:zha_jia_qun",
+    "bs3d_gear:shan_wen_qun",
+    "bs3d_gear:teng_tui"
   ]
 }

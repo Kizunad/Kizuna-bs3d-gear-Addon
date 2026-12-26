@@ -37,7 +37,8 @@ import net.minecraft.world.item.crafting.ShapedRecipe;
 public final class GearRecipeGameTest {
     private static final String NAMESPACE = "bs3d_gear";
     private static final String ADVANCEMENT_FOLDER = "recipes/combat/";
-    private static final int GEAR_COUNT = 42;
+    private static final int GEAR_COUNT = 20 + GearSets.PIECES.size() + GearOutfits.PIECES.size()
+            + GearAttire.PIECES.size();
     private static final int GRID_SIDE = 3;
     // 鬼市来路不明的货只在鬼市卖，没有配方，也不出现在配方书里。
     private static final Set<String> GHOST_MARKET = Set.of("po_mian_tie_kui", "xue_wu_zha_jia", "xing_tu_tie_jing",
@@ -58,8 +59,9 @@ public final class GearRecipeGameTest {
                 context.assertTrue(manager.byKey(recipe).isEmpty(), item + " 是鬼市货，不应有配方");
                 continue;
             }
-            if (GearSets.contains(item.getPath())) {
-                // 成套护具眼下只在创造栏和 give 里有；配方和铺子定下来以后从这里拿掉。
+            if (GearSets.contains(item.getPath()) || GearOutfits.contains(item.getPath())
+                    || GearAttire.contains(item.getPath())) {
+                // 成套护具、江湖行头、人物行头眼下只在创造栏和 give 里有；配方和铺子定下来以后从这里拿掉。
                 context.assertTrue(manager.byKey(recipe).isEmpty(), item + " 有了配方，应改走配方检查");
                 continue;
             }
@@ -79,6 +81,33 @@ public final class GearRecipeGameTest {
             var stack = new ItemStack(item);
             context.assertTrue(!stack.isEmpty() && stack.is(wares), id + " 没进庙会鬼市的货单标签");
         }
+        context.succeed();
+    }
+
+    @GameTest
+    public void postSmithyArmourTagsHoldOnePieceEach(GameTestHelper context) {
+        // 驿站铁匠铺的货单按标签定价，一个标签一件；标签名和价钱在 Merchants 的 weaponsmith.json。
+        Map<String, String> shelf = Map.ofEntries(
+                Map.entry("escort/head", "biao_mao"),
+                Map.entry("escort/body", "biao_hao_kan"),
+                Map.entry("escort/arms", "biao_hu_wan"),
+                Map.entry("escort/legs", "biao_bang_tui"),
+                Map.entry("hide/head", "pi_jia_kui"),
+                Map.entry("hide/body", "pi_jia_shen"),
+                Map.entry("hide/arms", "pi_jia_bi"),
+                Map.entry("hide/legs", "pi_jia_tui"),
+                Map.entry("iron/arms", "tie_bi_jia"),
+                Map.entry("iron/legs", "feng_tie_ma_bu_chen"));
+        shelf.forEach((path, id) -> {
+            TagKey<Item> tag = TagKey.create(Registries.ITEM,
+                    Identifier.fromNamespaceAndPath("meridian_merchants", "wares/armour/" + path));
+            Set<Identifier> goods = BuiltInRegistries.ITEM.stream()
+                    .filter(item -> item.builtInRegistryHolder().is(tag))
+                    .map(BuiltInRegistries.ITEM::getKey)
+                    .collect(Collectors.toSet());
+            context.assertTrue(goods.equals(Set.of(Identifier.fromNamespaceAndPath(NAMESPACE, id))),
+                    path + " 应只有 " + id + "，实际 " + goods);
+        });
         context.succeed();
     }
 

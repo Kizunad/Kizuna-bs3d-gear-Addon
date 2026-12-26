@@ -8,6 +8,7 @@ import dev.kizuna.bs3dgear.server.armor.ArmorPart;
 import dev.kizuna.bs3dgear.server.armor.GearArmor;
 import dev.kizuna.bs3dgear.server.armor.GearComponents;
 import dev.kizuna.bs3dgear.server.armor.WornGear;
+import java.util.Map;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -244,6 +245,40 @@ public final class GearArmorDataGameTest {
             context.assertTrue(thornsDamage == expected, "荆棘磨损没写回：" + thornsDamage);
             zombie.discard();
         }
+        context.succeed();
+    }
+
+    @GameTest
+    public void hitsWearTheGownButNotTheTrinkets(GameTestHelper context) {
+        // 念珠、玉佩是装饰，挨打不磨也不碎；同时穿着的长衫照磨。
+        try (var fixture = new GearTestPlayer(context)) {
+            fixture.login();
+            var player = fixture.player;
+            player.setGameMode(GameType.SURVIVAL);
+            for (String id : new String[] {"chang_shan", "nian_zhu", "yu_pei"}) {
+                GearArmorGameTest.wear(player, GearArmorGameTest.id(id));
+            }
+            var zombie = context.spawn(EntityTypes.ZOMBIE, 1, 1, 1);
+            zombie.setNoAi(true /* noAi */);
+            player.hurtServer(context.getLevel(), player.damageSources().mobAttack(zombie), HIT);
+            zombie.discard();
+            var worn = WornGear.read(player);
+            context.assertTrue(worn.size() == 3, "挨一下后身上的件数不符：" + worn.size());
+            for (var piece : worn) {
+                boolean gown = WearableItems.definition(piece.stack()).id().getPath().equals("chang_shan");
+                context.assertTrue(piece.stack().getDamageValue() == (gown ? HIT_DURABILITY : 0),
+                        piece.stack() + " 的磨损不符：" + piece.stack().getDamageValue());
+            }
+        }
+        context.succeed();
+    }
+
+    @GameTest
+    public void ghostIronIsAsStrongAsWarIronButWearsOutSooner(GameTestHelper context) {
+        // 鬼市三件铁货是带血旧货：护甲同战甲（别处已核），耐久约七成。
+        Map.of("po_mian_tie_kui", 115, "xue_wu_zha_jia", 170, "xing_tu_tie_jing", 250).forEach((id, durability) ->
+                context.assertTrue(WearableItems.create(GearArmorGameTest.id(id)).getMaxDamage() == durability,
+                        id + " 的耐久不符"));
         context.succeed();
     }
 

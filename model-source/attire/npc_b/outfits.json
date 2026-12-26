@@ -1,0 +1,2207 @@
+{
+  "market_warden_hat": {
+    "set": "鬼市主事",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 60,
+    "grams": 400,
+    "repair": "minecraft:string",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "market_warden_mask": {
+    "set": "鬼市主事",
+    "armor": {},
+    "grams": 100,
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "face"
+      }
+    ],
+    "excludes": []
+  },
+  "market_warden_robe": {
+    "set": "鬼市主事",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 90,
+    "grams": 1800,
+    "repair": "minecraft:white_wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_arms",
+      "armor_body",
+      "armor_legs"
+    ]
+  },
+  "market_warden_scale": {
+    "set": "鬼市主事",
+    "armor": {},
+    "grams": 3000,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "market_warden_belt": {
+    "set": "鬼市主事",
+    "armor": {},
+    "grams": 700,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      }
+    ],
+    "excludes": []
+  },
+  "market_warden_lantern": {
+    "set": "鬼市主事",
+    "armor": {},
+    "grams": 1500,
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "cave_healer_head": {
+    "set": "药王洞隐医",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 60,
+    "grams": 400,
+    "repair": "minecraft:string",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "cave_healer_beard": {
+    "set": "药王洞隐医",
+    "armor": {},
+    "grams": 100,
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "face"
+      }
+    ],
+    "excludes": []
+  },
+  "cave_healer_robe": {
+    "set": "药王洞隐医",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 90,
+    "grams": 1800,
+    "repair": "minecraft:white_wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_arms",
+      "armor_body",
+      "armor_legs"
+    ]
+  },
+  "cave_healer_basket": {
+    "set": "药王洞隐医",
+    "armor": {},
+    "grams": 3000,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "cave_healer_belt": {
+    "set": "药王洞隐医",
+    "armor": {},
+    "grams": 700,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      }
+    ],
+    "excludes": []
+  },
+  "cave_healer_hoe": {
+    "set": "药王洞隐医",
+    "armor": {},
+    "grams": 1500,
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "opera_general_helmet": {
+    "set": "戏台大花脸",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 60,
+    "grams": 400,
+    "repair": "minecraft:string",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "opera_general_beard": {
+    "set": "戏台大花脸",
+    "armor": {},
+    "grams": 100,
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "face"
+      }
+    ],
+    "excludes": []
+  },
+  "opera_general_armor": {
+    "set": "戏台大花脸",
+    "armor": {},
+    "grams": 4200,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_arms",
+      "armor_body",
+      "armor_legs"
+    ]
+  },
+  "opera_general_flags": {
+    "set": "戏台大花脸",
+    "armor": {},
+    "grams": 3000,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "opera_general_boots": {
+    "set": "戏台大花脸",
+    "armor": {
+      "feet": 1
+    },
+    "max_damage": 70,
+    "grams": 600,
+    "repair": "minecraft:leather",
+    "slots": [
+      {
+        "segment": "r_shin",
+        "bone": "r_shin",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "r_foot",
+        "bone": "r_foot",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "l_shin",
+        "bone": "l_shin",
+        "layer": "left_foot"
+      },
+      {
+        "segment": "l_foot",
+        "bone": "l_foot",
+        "layer": "left_foot"
+      }
+    ],
+    "excludes": [
+      "armor_feet"
+    ]
+  },
+  "opera_general_whip": {
+    "set": "戏台大花脸",
+    "armor": {},
+    "grams": 1500,
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "cliff_monk_hood": {
+    "set": "悬空寺老僧",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 60,
+    "grams": 400,
+    "repair": "minecraft:string",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "cliff_monk_robe": {
+    "set": "悬空寺老僧",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 90,
+    "grams": 1800,
+    "repair": "minecraft:white_wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_arms",
+      "armor_body",
+      "armor_legs"
+    ]
+  },
+  "cliff_monk_beads": {
+    "set": "悬空寺老僧",
+    "armor": {},
+    "grams": 300,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "neck"
+      }
+    ],
+    "excludes": []
+  },
+  "cliff_monk_pack": {
+    "set": "悬空寺老僧",
+    "armor": {},
+    "grams": 3000,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "cliff_monk_sandals": {
+    "set": "悬空寺老僧",
+    "armor": {
+      "feet": 1
+    },
+    "max_damage": 70,
+    "grams": 600,
+    "repair": "minecraft:wheat",
+    "slots": [
+      {
+        "segment": "r_shin",
+        "bone": "r_shin",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "r_foot",
+        "bone": "r_foot",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "l_shin",
+        "bone": "l_shin",
+        "layer": "left_foot"
+      },
+      {
+        "segment": "l_foot",
+        "bone": "l_foot",
+        "layer": "left_foot"
+      }
+    ],
+    "excludes": [
+      "armor_feet"
+    ]
+  },
+  "cliff_monk_staff": {
+    "set": "悬空寺老僧",
+    "armor": {},
+    "grams": 1500,
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "tomb_keeper_hat": {
+    "set": "守墓人",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 60,
+    "grams": 400,
+    "repair": "minecraft:string",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "tomb_keeper_scarf": {
+    "set": "守墓人",
+    "armor": {},
+    "grams": 100,
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "face"
+      }
+    ],
+    "excludes": []
+  },
+  "tomb_keeper_coat": {
+    "set": "守墓人",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 90,
+    "grams": 1800,
+    "repair": "minecraft:white_wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_arms",
+      "armor_body",
+      "armor_legs"
+    ]
+  },
+  "tomb_keeper_pack": {
+    "set": "守墓人",
+    "armor": {},
+    "grams": 3000,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "tomb_keeper_belt": {
+    "set": "守墓人",
+    "armor": {},
+    "grams": 700,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      }
+    ],
+    "excludes": []
+  },
+  "tomb_keeper_boots": {
+    "set": "守墓人",
+    "armor": {
+      "feet": 1
+    },
+    "max_damage": 70,
+    "grams": 600,
+    "repair": "minecraft:leather",
+    "slots": [
+      {
+        "segment": "r_shin",
+        "bone": "r_shin",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "r_foot",
+        "bone": "r_foot",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "l_shin",
+        "bone": "l_shin",
+        "layer": "left_foot"
+      },
+      {
+        "segment": "l_foot",
+        "bone": "l_foot",
+        "layer": "left_foot"
+      }
+    ],
+    "excludes": [
+      "armor_feet"
+    ]
+  },
+  "tomb_keeper_spade": {
+    "set": "守墓人",
+    "armor": {},
+    "grams": 1900,
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "bandit_chief_wolf": {
+    "set": "山贼头目",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 60,
+    "grams": 400,
+    "repair": "minecraft:string",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "bandit_chief_harness": {
+    "set": "山贼头目",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 90,
+    "grams": 1800,
+    "repair": "minecraft:leather",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_arms",
+      "armor_body",
+      "armor_legs"
+    ]
+  },
+  "bandit_chief_axes": {
+    "set": "山贼头目",
+    "armor": {},
+    "grams": 4000,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "bandit_chief_belt": {
+    "set": "山贼头目",
+    "armor": {},
+    "grams": 700,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      }
+    ],
+    "excludes": []
+  },
+  "bandit_chief_boots": {
+    "set": "山贼头目",
+    "armor": {
+      "feet": 1
+    },
+    "max_damage": 70,
+    "grams": 600,
+    "repair": "minecraft:leather",
+    "slots": [
+      {
+        "segment": "r_shin",
+        "bone": "r_shin",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "r_foot",
+        "bone": "r_foot",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "l_shin",
+        "bone": "l_shin",
+        "layer": "left_foot"
+      },
+      {
+        "segment": "l_foot",
+        "bone": "l_foot",
+        "layer": "left_foot"
+      }
+    ],
+    "excludes": [
+      "armor_feet"
+    ]
+  },
+  "bandit_chief_blade": {
+    "set": "山贼头目",
+    "armor": {},
+    "grams": 2600,
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "ghost_oddsman_hat": {
+    "set": "鬼市旧货摊主",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 60,
+    "grams": 400,
+    "repair": "minecraft:string",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "ghost_oddsman_coat": {
+    "set": "鬼市旧货摊主",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 90,
+    "grams": 1800,
+    "repair": "minecraft:white_wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_arms",
+      "armor_body",
+      "armor_legs"
+    ]
+  },
+  "ghost_oddsman_rack": {
+    "set": "鬼市旧货摊主",
+    "armor": {},
+    "grams": 6000,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "ghost_oddsman_belt": {
+    "set": "鬼市旧货摊主",
+    "armor": {},
+    "grams": 700,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      }
+    ],
+    "excludes": []
+  },
+  "ghost_oddsman_kettle": {
+    "set": "鬼市旧货摊主",
+    "armor": {},
+    "grams": 1500,
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "ghost_bookseller_hood": {
+    "set": "鬼市旧书摊主",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 60,
+    "grams": 400,
+    "repair": "minecraft:string",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "ghost_bookseller_robe": {
+    "set": "鬼市旧书摊主",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 90,
+    "grams": 1800,
+    "repair": "minecraft:white_wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_arms",
+      "armor_body",
+      "armor_legs"
+    ]
+  },
+  "ghost_bookseller_case": {
+    "set": "鬼市旧书摊主",
+    "armor": {},
+    "grams": 6500,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "ghost_bookseller_belt": {
+    "set": "鬼市旧书摊主",
+    "armor": {},
+    "grams": 700,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      }
+    ],
+    "excludes": []
+  },
+  "ghost_bookseller_book": {
+    "set": "鬼市旧书摊主",
+    "armor": {},
+    "grams": 1500,
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "ghost_herbwife_scarf": {
+    "set": "鬼市药婆",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 60,
+    "grams": 400,
+    "repair": "minecraft:string",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "ghost_herbwife_dress": {
+    "set": "鬼市药婆",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 90,
+    "grams": 1800,
+    "repair": "minecraft:white_wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_arms",
+      "armor_body",
+      "armor_legs"
+    ]
+  },
+  "ghost_herbwife_cabinet": {
+    "set": "鬼市药婆",
+    "armor": {},
+    "grams": 6000,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "ghost_herbwife_belt": {
+    "set": "鬼市药婆",
+    "armor": {},
+    "grams": 700,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      }
+    ],
+    "excludes": []
+  },
+  "ghost_herbwife_jar": {
+    "set": "鬼市药婆",
+    "armor": {},
+    "grams": 1500,
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "ghost_pawner_cap": {
+    "set": "鬼市当摊掌柜",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 60,
+    "grams": 400,
+    "repair": "minecraft:string",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "ghost_pawner_robe": {
+    "set": "鬼市当摊掌柜",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 90,
+    "grams": 1800,
+    "repair": "minecraft:white_wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_arms",
+      "armor_body",
+      "armor_legs"
+    ]
+  },
+  "ghost_pawner_safe": {
+    "set": "鬼市当摊掌柜",
+    "armor": {},
+    "grams": 6500,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "ghost_pawner_belt": {
+    "set": "鬼市当摊掌柜",
+    "armor": {},
+    "grams": 700,
+    "slots": [
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      }
+    ],
+    "excludes": []
+  },
+  "ghost_pawner_abacus": {
+    "set": "鬼市当摊掌柜",
+    "armor": {},
+    "grams": 1500,
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "escort_chief_hat": {
+    "set": "总镖头",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 60,
+    "grams": 400,
+    "repair": "minecraft:string",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "escort_chief_beard": {
+    "set": "总镖头",
+    "armor": {},
+    "grams": 100,
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "face"
+      }
+    ],
+    "excludes": []
+  },
+  "escort_chief_coat": {
+    "set": "总镖头",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 90,
+    "grams": 3600,
+    "repair": "minecraft:white_wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_arms",
+      "armor_body",
+      "armor_legs"
+    ]
+  },
+  "escort_chief_cloak": {
+    "set": "总镖头",
+    "armor": {},
+    "grams": 3000,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cape"
+      }
+    ],
+    "excludes": []
+  },
+  "escort_chief_belt": {
+    "set": "总镖头",
+    "armor": {},
+    "grams": 700,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      }
+    ],
+    "excludes": []
+  },
+  "escort_chief_boots": {
+    "set": "总镖头",
+    "armor": {
+      "feet": 1
+    },
+    "max_damage": 70,
+    "grams": 600,
+    "repair": "minecraft:leather",
+    "slots": [
+      {
+        "segment": "r_shin",
+        "bone": "r_shin",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "r_foot",
+        "bone": "r_foot",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "l_shin",
+        "bone": "l_shin",
+        "layer": "left_foot"
+      },
+      {
+        "segment": "l_foot",
+        "bone": "l_foot",
+        "layer": "left_foot"
+      }
+    ],
+    "excludes": [
+      "armor_feet"
+    ]
+  },
+  "escort_chief_spear": {
+    "set": "总镖头",
+    "armor": {},
+    "grams": 3200,
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "bank_keeper_hat": {
+    "set": "钱庄掌柜",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 60,
+    "grams": 400,
+    "repair": "minecraft:string",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "bank_keeper_robe": {
+    "set": "钱庄掌柜",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 90,
+    "grams": 1800,
+    "repair": "minecraft:white_wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_arms",
+      "armor_body",
+      "armor_legs"
+    ]
+  },
+  "bank_keeper_satchel": {
+    "set": "钱庄掌柜",
+    "armor": {},
+    "grams": 3000,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "bank_keeper_belt": {
+    "set": "钱庄掌柜",
+    "armor": {},
+    "grams": 700,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      }
+    ],
+    "excludes": []
+  },
+  "bank_keeper_shoes": {
+    "set": "钱庄掌柜",
+    "armor": {
+      "feet": 1
+    },
+    "max_damage": 70,
+    "grams": 600,
+    "repair": "minecraft:leather",
+    "slots": [
+      {
+        "segment": "r_foot",
+        "bone": "r_foot",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "l_foot",
+        "bone": "l_foot",
+        "layer": "left_foot"
+      }
+    ],
+    "excludes": [
+      "armor_feet"
+    ]
+  },
+  "bank_keeper_tray": {
+    "set": "钱庄掌柜",
+    "armor": {},
+    "grams": 3000,
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "gambling_dealer_scarf": {
+    "set": "赌坊庄家",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 60,
+    "grams": 400,
+    "repair": "minecraft:string",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "gambling_dealer_jacket": {
+    "set": "赌坊庄家",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 90,
+    "grams": 1800,
+    "repair": "minecraft:white_wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_arms",
+      "armor_body",
+      "armor_legs"
+    ]
+  },
+  "gambling_dealer_rake": {
+    "set": "赌坊庄家",
+    "armor": {},
+    "grams": 3000,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "gambling_dealer_belt": {
+    "set": "赌坊庄家",
+    "armor": {},
+    "grams": 700,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      }
+    ],
+    "excludes": []
+  },
+  "gambling_dealer_shoes": {
+    "set": "赌坊庄家",
+    "armor": {
+      "feet": 1
+    },
+    "max_damage": 70,
+    "grams": 600,
+    "repair": "minecraft:leather",
+    "slots": [
+      {
+        "segment": "r_shin",
+        "bone": "r_shin",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "r_foot",
+        "bone": "r_foot",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "l_shin",
+        "bone": "l_shin",
+        "layer": "left_foot"
+      },
+      {
+        "segment": "l_foot",
+        "bone": "l_foot",
+        "layer": "left_foot"
+      }
+    ],
+    "excludes": [
+      "armor_feet"
+    ]
+  },
+  "gambling_dealer_cup": {
+    "set": "赌坊庄家",
+    "armor": {},
+    "grams": 1500,
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "storyteller_hat": {
+    "set": "说书先生",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 60,
+    "grams": 400,
+    "repair": "minecraft:string",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "storyteller_beard": {
+    "set": "说书先生",
+    "armor": {},
+    "grams": 100,
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "face"
+      }
+    ],
+    "excludes": []
+  },
+  "storyteller_gown": {
+    "set": "说书先生",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 90,
+    "grams": 1800,
+    "repair": "minecraft:white_wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_arms",
+      "armor_body",
+      "armor_legs"
+    ]
+  },
+  "storyteller_sanxian": {
+    "set": "说书先生",
+    "armor": {},
+    "grams": 3000,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "storyteller_belt": {
+    "set": "说书先生",
+    "armor": {},
+    "grams": 700,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      }
+    ],
+    "excludes": []
+  },
+  "storyteller_shoes": {
+    "set": "说书先生",
+    "armor": {
+      "feet": 1
+    },
+    "max_damage": 70,
+    "grams": 600,
+    "repair": "minecraft:leather",
+    "slots": [
+      {
+        "segment": "r_foot",
+        "bone": "r_foot",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "l_foot",
+        "bone": "l_foot",
+        "layer": "left_foot"
+      }
+    ],
+    "excludes": [
+      "armor_feet"
+    ]
+  },
+  "storyteller_fan": {
+    "set": "说书先生",
+    "armor": {},
+    "grams": 1500,
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "blacksmith_band": {
+    "set": "老铁匠",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 60,
+    "grams": 400,
+    "repair": "minecraft:string",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "blacksmith_beard": {
+    "set": "老铁匠",
+    "armor": {},
+    "grams": 100,
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "face"
+      }
+    ],
+    "excludes": []
+  },
+  "blacksmith_apron": {
+    "set": "老铁匠",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 90,
+    "grams": 1800,
+    "repair": "minecraft:leather",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_arms",
+      "armor_body",
+      "armor_legs"
+    ]
+  },
+  "blacksmith_hod": {
+    "set": "老铁匠",
+    "armor": {},
+    "grams": 6500,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ],
+    "excludes": []
+  },
+  "blacksmith_belt": {
+    "set": "老铁匠",
+    "armor": {},
+    "grams": 700,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      }
+    ],
+    "excludes": []
+  },
+  "blacksmith_clogs": {
+    "set": "老铁匠",
+    "armor": {
+      "feet": 1
+    },
+    "max_damage": 70,
+    "grams": 600,
+    "repair": "minecraft:leather",
+    "slots": [
+      {
+        "segment": "r_foot",
+        "bone": "r_foot",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "r_shin",
+        "bone": "r_shin",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "l_foot",
+        "bone": "l_foot",
+        "layer": "left_foot"
+      },
+      {
+        "segment": "l_shin",
+        "bone": "l_shin",
+        "layer": "left_foot"
+      }
+    ],
+    "excludes": [
+      "armor_feet"
+    ]
+  },
+  "blacksmith_hammer": {
+    "set": "老铁匠",
+    "armor": {},
+    "grams": 4500,
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ],
+    "excludes": []
+  }
+}

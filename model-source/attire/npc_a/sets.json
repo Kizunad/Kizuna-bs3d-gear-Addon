@@ -1,0 +1,63 @@
+{
+  "wei_wusheng_court": {
+    "title": "魏无声·当值朝服",
+    "skin": "skins/wei_wusheng_court.png",
+    "items": [
+      "bs3d_gear:wei_san_shan_mao",
+      "bs3d_gear:wei_mang_pao",
+      "bs3d_gear:wei_yu_dai",
+      "bs3d_gear:wei_zao_xue"
+    ]
+  },
+  "wei_wusheng_night": {
+    "title": "魏无声·夜里出手",
+    "skin": "skins/wei_wusheng_night.png",
+    "items": [
+      "bs3d_gear:wei_yin_ji",
+      "bs3d_gear:wei_ye_yi",
+      "bs3d_gear:wei_ye_xue"
+    ]
+  },
+  "wu_bailian_old": {
+    "title": "邬百炼·湖边年老",
+    "skin": "skins/wu_bailian_old.png",
+    "items": [
+      "bs3d_gear:bai_bai_fa",
+      "bs3d_gear:bai_xie_jian_pao",
+      "bs3d_gear:bai_jian_pi_qun",
+      "bs3d_gear:bai_ma_ti"
+    ]
+  },
+  "wu_bailian_young": {
+    "title": "邬百炼·年轻成名",
+    "skin": "skins/wu_bailian_young.png",
+    "items": [
+      "bs3d_gear:bai_tong_guan",
+      "bs3d_gear:bai_dian_qing_pao",
+      "bs3d_gear:bai_hu_xin_pi",
+      "bs3d_gear:bai_ding_dan_dai",
+      "bs3d_gear:bai_tie_tou_xue"
+    ]
+  },
+  "pei_zhaochuan_young": {
+    "title": "裴照川·行走江湖",
+    "skin": "skins/pei_zhaochuan_young.png",
+    "items": [
+      "bs3d_gear:pei_su_fa",
+      "bs3d_gear:pei_qing_pao",
+      "bs3d_gear:pei_shuang_kou",
+      "bs3d_gear:pei_hu_wan",
+      "bs3d_gear:pei_kuai_xue"
+    ]
+  },
+  "gu_qingwu_young": {
+    "title": "顾青梧·行走江湖",
+    "skin": "skins/gu_qingwu_young.png",
+    "items": [
+      "bs3d_gear:gu_gao_wei",
+      "bs3d_gear:gu_zhu_yi",
+      "bs3d_gear:gu_ye_kou",
+      "bs3d_gear:gu_qing_xue"
+    ]
+  }
+}

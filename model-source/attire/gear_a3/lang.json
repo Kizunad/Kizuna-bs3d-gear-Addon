@@ -1,0 +1,38 @@
+{
+  "zh_cn": {
+    "item.bs3d_gear.bu_kuai_mao": "皂隶帽",
+    "item.bs3d_gear.bu_kuai_mao.description": "衙门里当差戴的黑布高帽，后头比前头高，边上插一根红翎",
+    "item.bs3d_gear.bu_kuai_fu": "捕快公服",
+    "item.bs3d_gear.bu_kuai_fu.description": "黑袍外罩一件红褂，袖口收着红边，街上的人远远见了就让路；外面还能套甲",
+    "item.bs3d_gear.bu_kuai_yao_pai": "捕快腰牌",
+    "item.bs3d_gear.bu_kuai_yao_pai.description": "木牌拿红绳系在腰上，旁边挂一副铁铐，办差时亮出来给人看",
+    "item.bs3d_gear.bu_kuai_xue": "捕快快靴",
+    "item.bs3d_gear.bu_kuai_xue.description": "厚布底的黑靴，靴筒口镶红边，追人跑远路都穿它",
+    "item.bs3d_gear.ye_xing_jin": "夜行蒙面巾",
+    "item.bs3d_gear.ye_xing_jin.description": "一幅深色长巾裹住头脸，只露两只眼，余下的布在脑后打结",
+    "item.bs3d_gear.ye_xing_yi": "夜行衣",
+    "item.bs3d_gear.ye_xing_yi.description": "上下一身深色紧衣，袖口裤脚都收紧，走动不带声响；里面不能再穿裤子，外面还能套甲",
+    "item.bs3d_gear.ye_xing_chan_wan": "夜行缠腕",
+    "item.bs3d_gear.ye_xing_chan_wan.description": "布条从手腕缠到肘下，外侧藏一根涂黑的铁条；外面还能套臂甲",
+    "item.bs3d_gear.ye_xing_xie": "夜行软底鞋",
+    "item.bs3d_gear.ye_xing_xie.description": "脚趾处分开的软底布鞋，上房踩瓦不容易滑"
+  },
+  "en_us": {
+    "item.bs3d_gear.bu_kuai_mao": "Constable's Cap",
+    "item.bs3d_gear.bu_kuai_mao.description": "The tall black cloth cap of a yamen runner, with one red feather.",
+    "item.bs3d_gear.bu_kuai_fu": "Constable's Uniform",
+    "item.bs3d_gear.bu_kuai_fu.description": "A black robe under a red tabard with red cuffs. People make way when they see it. Armor can go over it.",
+    "item.bs3d_gear.bu_kuai_yao_pai": "Constable's Waist Tag",
+    "item.bs3d_gear.bu_kuai_yao_pai.description": "A wooden tag on a red cord with iron shackles beside it, shown when on duty.",
+    "item.bs3d_gear.bu_kuai_xue": "Constable's Boots",
+    "item.bs3d_gear.bu_kuai_xue.description": "Black boots with thick cloth soles and a red top band, made for long chases.",
+    "item.bs3d_gear.ye_xing_jin": "Night Mask",
+    "item.bs3d_gear.ye_xing_jin.description": "A long dark cloth wound over head and face, leaving only the eyes.",
+    "item.bs3d_gear.ye_xing_yi": "Night Suit",
+    "item.bs3d_gear.ye_xing_yi.description": "A close-fitting dark suit with nothing loose to rustle. Replaces trousers; armor can go over it.",
+    "item.bs3d_gear.ye_xing_chan_wan": "Night Wrist Wraps",
+    "item.bs3d_gear.ye_xing_chan_wan.description": "Cloth strips wound from wrist to elbow, hiding one blackened iron strip. Arm guards can go over them.",
+    "item.bs3d_gear.ye_xing_xie": "Night Soft Shoes",
+    "item.bs3d_gear.ye_xing_xie.description": "Split-toe cloth shoes with soft soles that grip roof tiles."
+  }
+}

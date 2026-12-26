@@ -1,0 +1,3541 @@
+{
+  "type": "minecraft:notice",
+  "title": {
+    "translate": "guide.bs3d_gear.attire.title"
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.constable"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bu_kuai_mao"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bu_kuai_mao",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bu_kuai_mao.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bu_kuai_fu"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bu_kuai_fu",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bu_kuai_fu.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bu_kuai_yao_pai"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bu_kuai_yao_pai",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bu_kuai_yao_pai.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bu_kuai_xue"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bu_kuai_xue",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bu_kuai_xue.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.night"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ye_xing_jin"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ye_xing_jin",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ye_xing_jin.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ye_xing_yi"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ye_xing_yi",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ye_xing_yi.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ye_xing_chan_wan"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ye_xing_chan_wan",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ye_xing_chan_wan.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ye_xing_xie"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ye_xing_xie",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ye_xing_xie.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.court"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:wei_san_shan_mao"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.wei_san_shan_mao",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.wei_san_shan_mao.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:wei_mang_pao"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.wei_mang_pao",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.wei_mang_pao.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:wei_yu_dai"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.wei_yu_dai",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.wei_yu_dai.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:wei_zao_xue"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.wei_zao_xue",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.wei_zao_xue.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:wei_yin_ji"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.wei_yin_ji",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.wei_yin_ji.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:wei_ye_yi"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.wei_ye_yi",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.wei_ye_yi.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:wei_ye_xue"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.wei_ye_xue",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.wei_ye_xue.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.forge_old"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bai_bai_fa"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bai_bai_fa",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bai_bai_fa.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bai_xie_jian_pao"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bai_xie_jian_pao",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bai_xie_jian_pao.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bai_jian_pi_qun"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bai_jian_pi_qun",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bai_jian_pi_qun.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bai_ma_ti"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bai_ma_ti",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bai_ma_ti.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.forge_young"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bai_tong_guan"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bai_tong_guan",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bai_tong_guan.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bai_dian_qing_pao"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bai_dian_qing_pao",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bai_dian_qing_pao.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bai_hu_xin_pi"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bai_hu_xin_pi",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bai_hu_xin_pi.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bai_ding_dan_dai"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bai_ding_dan_dai",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bai_ding_dan_dai.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bai_tie_tou_xue"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bai_tie_tou_xue",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bai_tie_tou_xue.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.wanderer"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:pei_su_fa"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.pei_su_fa",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.pei_su_fa.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:pei_qing_pao"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.pei_qing_pao",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.pei_qing_pao.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:pei_shuang_kou"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.pei_shuang_kou",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.pei_shuang_kou.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:pei_hu_wan"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.pei_hu_wan",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.pei_hu_wan.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:pei_kuai_xue"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.pei_kuai_xue",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.pei_kuai_xue.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.madder"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:gu_gao_wei"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.gu_gao_wei",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.gu_gao_wei.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:gu_zhu_yi"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.gu_zhu_yi",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.gu_zhu_yi.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:gu_ye_kou"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.gu_ye_kou",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.gu_ye_kou.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:gu_qing_xue"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.gu_qing_xue",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.gu_qing_xue.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.warden"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:market_warden_hat"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.market_warden_hat",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.market_warden_hat.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:market_warden_mask"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.market_warden_mask",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.market_warden_mask.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:market_warden_robe"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.market_warden_robe",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.market_warden_robe.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:market_warden_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.market_warden_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.market_warden_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.healer"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:cave_healer_head"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.cave_healer_head",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.cave_healer_head.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:cave_healer_beard"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.cave_healer_beard",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.cave_healer_beard.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:cave_healer_robe"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.cave_healer_robe",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.cave_healer_robe.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:cave_healer_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.cave_healer_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.cave_healer_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.opera"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:opera_general_helmet"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.opera_general_helmet",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.opera_general_helmet.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:opera_general_beard"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.opera_general_beard",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.opera_general_beard.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:opera_general_armor"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.opera_general_armor",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.opera_general_armor.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:opera_general_boots"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.opera_general_boots",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.opera_general_boots.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.cliff_monk"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:cliff_monk_hood"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.cliff_monk_hood",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.cliff_monk_hood.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:cliff_monk_robe"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.cliff_monk_robe",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.cliff_monk_robe.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:cliff_monk_beads"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.cliff_monk_beads",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.cliff_monk_beads.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:cliff_monk_sandals"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.cliff_monk_sandals",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.cliff_monk_sandals.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.tomb_keeper"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:tomb_keeper_hat"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.tomb_keeper_hat",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.tomb_keeper_hat.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:tomb_keeper_scarf"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.tomb_keeper_scarf",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.tomb_keeper_scarf.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:tomb_keeper_coat"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.tomb_keeper_coat",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.tomb_keeper_coat.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:tomb_keeper_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.tomb_keeper_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.tomb_keeper_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:tomb_keeper_boots"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.tomb_keeper_boots",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.tomb_keeper_boots.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.bandit_chief"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bandit_chief_wolf"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bandit_chief_wolf",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bandit_chief_wolf.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bandit_chief_harness"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bandit_chief_harness",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bandit_chief_harness.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bandit_chief_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bandit_chief_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bandit_chief_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bandit_chief_boots"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bandit_chief_boots",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bandit_chief_boots.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.oddsman"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ghost_oddsman_hat"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ghost_oddsman_hat",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ghost_oddsman_hat.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ghost_oddsman_coat"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ghost_oddsman_coat",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ghost_oddsman_coat.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ghost_oddsman_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ghost_oddsman_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ghost_oddsman_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.bookseller"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ghost_bookseller_hood"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ghost_bookseller_hood",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ghost_bookseller_hood.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ghost_bookseller_robe"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ghost_bookseller_robe",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ghost_bookseller_robe.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ghost_bookseller_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ghost_bookseller_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ghost_bookseller_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.herbwife"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ghost_herbwife_scarf"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ghost_herbwife_scarf",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ghost_herbwife_scarf.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ghost_herbwife_dress"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ghost_herbwife_dress",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ghost_herbwife_dress.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ghost_herbwife_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ghost_herbwife_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ghost_herbwife_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.pawner"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ghost_pawner_cap"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ghost_pawner_cap",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ghost_pawner_cap.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ghost_pawner_robe"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ghost_pawner_robe",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ghost_pawner_robe.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ghost_pawner_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ghost_pawner_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ghost_pawner_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.escort_chief"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:escort_chief_hat"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.escort_chief_hat",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.escort_chief_hat.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:escort_chief_beard"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.escort_chief_beard",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.escort_chief_beard.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:escort_chief_coat"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.escort_chief_coat",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.escort_chief_coat.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:escort_chief_cloak"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.escort_chief_cloak",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.escort_chief_cloak.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:escort_chief_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.escort_chief_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.escort_chief_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:escort_chief_boots"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.escort_chief_boots",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.escort_chief_boots.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.banker"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bank_keeper_hat"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bank_keeper_hat",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bank_keeper_hat.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bank_keeper_robe"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bank_keeper_robe",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bank_keeper_robe.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bank_keeper_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bank_keeper_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bank_keeper_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bank_keeper_shoes"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bank_keeper_shoes",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bank_keeper_shoes.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.dealer"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:gambling_dealer_scarf"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.gambling_dealer_scarf",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.gambling_dealer_scarf.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:gambling_dealer_jacket"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.gambling_dealer_jacket",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.gambling_dealer_jacket.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:gambling_dealer_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.gambling_dealer_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.gambling_dealer_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:gambling_dealer_shoes"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.gambling_dealer_shoes",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.gambling_dealer_shoes.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.storyteller"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:storyteller_hat"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.storyteller_hat",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.storyteller_hat.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:storyteller_beard"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.storyteller_beard",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.storyteller_beard.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:storyteller_gown"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.storyteller_gown",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.storyteller_gown.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:storyteller_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.storyteller_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.storyteller_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:storyteller_shoes"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.storyteller_shoes",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.storyteller_shoes.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.blacksmith"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:blacksmith_band"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.blacksmith_band",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.blacksmith_band.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:blacksmith_beard"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.blacksmith_beard",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.blacksmith_beard.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:blacksmith_apron"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.blacksmith_apron",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.blacksmith_apron.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:blacksmith_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.blacksmith_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.blacksmith_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:blacksmith_clogs"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.blacksmith_clogs",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.blacksmith_clogs.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.escort"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:escort_kerchief"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.escort_kerchief",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.escort_kerchief.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:escort_jacket"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.escort_jacket",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.escort_jacket.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:escort_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.escort_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.escort_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:escort_leggings"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.escort_leggings",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.escort_leggings.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.peddler"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:pedlar_hat"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.pedlar_hat",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.pedlar_hat.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:pedlar_coat"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.pedlar_coat",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.pedlar_coat.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:pedlar_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.pedlar_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.pedlar_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.woodcutter"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:woodcutter_headcloth"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.woodcutter_headcloth",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.woodcutter_headcloth.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:woodcutter_vest"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.woodcutter_vest",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.woodcutter_vest.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:woodcutter_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.woodcutter_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.woodcutter_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:woodcutter_leggings"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.woodcutter_leggings",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.woodcutter_leggings.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.waiter"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:waiter_cap"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.waiter_cap",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.waiter_cap.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:waiter_jacket"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.waiter_jacket",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.waiter_jacket.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:waiter_apron"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.waiter_apron",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.waiter_apron.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.innkeeper"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:keeper_cap"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.keeper_cap",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.keeper_cap.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:keeper_glasses"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.keeper_glasses",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.keeper_glasses.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:keeper_robe"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.keeper_robe",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.keeper_robe.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:keeper_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.keeper_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.keeper_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.young_escort"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:crier_scarf"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.crier_scarf",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.crier_scarf.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:crier_vest"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.crier_vest",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.crier_vest.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:crier_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.crier_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.crier_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:crier_leggings"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.crier_leggings",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.crier_leggings.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.apothecary"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:doctor_cap"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.doctor_cap",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.doctor_cap.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:doctor_beard"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.doctor_beard",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.doctor_beard.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:doctor_robe"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.doctor_robe",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.doctor_robe.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:doctor_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.doctor_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.doctor_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.sedan_bearer"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bearer_hat"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bearer_hat",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bearer_hat.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bearer_vest"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bearer_vest",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bearer_vest.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bearer_harness"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bearer_harness",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bearer_harness.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bearer_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bearer_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bearer_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bearer_leggings"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bearer_leggings",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bearer_leggings.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.farmer"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:farmer_towel"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.farmer_towel",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.farmer_towel.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:farmer_vest"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.farmer_vest",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.farmer_vest.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:farmer_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.farmer_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.farmer_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:farmer_cuffs"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.farmer_cuffs",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.farmer_cuffs.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.fisherman"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:fisher_hood"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.fisher_hood",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.fisher_hood.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:fisher_coat"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.fisher_coat",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.fisher_coat.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:fisher_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.fisher_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.fisher_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:fisher_boots"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.fisher_boots",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.fisher_boots.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.hunter"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:hunter_cap"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.hunter_cap",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.hunter_cap.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:hunter_vest"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.hunter_vest",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.hunter_vest.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:hunter_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.hunter_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.hunter_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:hunter_boots"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.hunter_boots",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.hunter_boots.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.boatman"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:boatman_band"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.boatman_band",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.boatman_band.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:boatman_coat"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.boatman_coat",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.boatman_coat.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:boatman_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.boatman_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.boatman_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.beggar"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:beggar_hat"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.beggar_hat",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.beggar_hat.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:beggar_rags"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.beggar_rags",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.beggar_rags.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:beggar_shoes"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.beggar_shoes",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.beggar_shoes.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.watchman"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:watchman_hood"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.watchman_hood",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.watchman_hood.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:watchman_coat"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.watchman_coat",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.watchman_coat.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:watchman_belt"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.watchman_belt",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.watchman_belt.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:watchman_boots"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.watchman_boots",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.watchman_boots.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.masks"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:hu_mian"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.hu_mian",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.hu_mian.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:gui_mian"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.gui_mian",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.gui_mian.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:yin_ban_mian"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.yin_ban_mian",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.yin_ban_mian.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:nuo_mian"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.nuo_mian",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.nuo_mian.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:tie_mian"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.tie_mian",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.tie_mian.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:mian_sha"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.mian_sha",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.mian_sha.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:xue_jing"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.xue_jing",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.xue_jing.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.capes"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:he_chang"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.he_chang",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.he_chang.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.headwear"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:jian_li"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.jian_li",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.jian_li.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ruo_li"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ruo_li",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ruo_li.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:yin_guan"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.yin_guan",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.yin_guan.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:yu_guan"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.yu_guan",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.yu_guan.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:mu_zan"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.mu_zan",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.mu_zan.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bu_yao"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bu_yao",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bu_yao.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ye_hua_guan"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ye_hua_guan",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ye_hua_guan.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.pendants"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:jiu_hu_lu"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.jiu_hu_lu",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.jiu_hu_lu.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:yao_pai"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.yao_pai",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.yao_pai.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ying_luo"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ying_luo",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ying_luo.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:chang_ming_suo"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.chang_ming_suo",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.chang_ming_suo.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:jin_bu"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.jin_bu",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.jin_bu.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.pieces"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:wei_bo"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.wei_bo",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.wei_bo.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:hu_wan"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.hu_wan",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.hu_wan.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bang_tui"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bang_tui",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bang_tui.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ying_jia"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ying_jia",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ying_jia.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:yin_ling_zhuo"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.yin_ling_zhuo",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.yin_ling_zhuo.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:huai_ling"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.huai_ling",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.huai_ling.description"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

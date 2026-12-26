@@ -1,0 +1,387 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "free",
+    "box_uv": false
+  },
+  "name": "tomb_keeper_scarf",
+  "resolution": {
+    "width": 32,
+    "height": 32
+  },
+  "elements": [
+    {
+      "name": "mask",
+      "box_uv": false,
+      "rescale": false,
+      "type": "cube",
+      "uuid": "d6df17fe-fc53-524c-a0a4-5f76ce20bffa",
+      "from": [
+        -4.72,
+        -0.1,
+        -4.95
+      ],
+      "to": [
+        4.72,
+        2.6,
+        -3.0
+      ],
+      "origin": [
+        0.0,
+        1.25,
+        -3.975
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            18,
+            10,
+            20,
+            13
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            18,
+            10,
+            20,
+            13
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            9,
+            10,
+            18,
+            13
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            10,
+            9,
+            13
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            9,
+            15,
+            18,
+            17
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            15,
+            9,
+            17
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "wrap",
+      "box_uv": false,
+      "rescale": false,
+      "type": "cube",
+      "uuid": "d43d9fed-ad92-5dd2-9156-dd87a7f8ca9c",
+      "from": [
+        -4.86,
+        -0.8,
+        -4.7
+      ],
+      "to": [
+        4.86,
+        0.9,
+        4.9
+      ],
+      "origin": [
+        0.0,
+        0.05,
+        0.1
+      ],
+      "rotation": [
+        4.0,
+        0.0,
+        0.0
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            20,
+            13,
+            30,
+            15
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            20,
+            10,
+            30,
+            12
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            10,
+            13,
+            20,
+            15
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            13,
+            10,
+            15
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            10,
+            0,
+            20,
+            10
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "knot",
+      "box_uv": false,
+      "rescale": false,
+      "type": "cube",
+      "uuid": "050da8d9-7503-5b1d-8f07-4340efd250bc",
+      "from": [
+        2.4,
+        -1.1,
+        4.5
+      ],
+      "to": [
+        4.2,
+        0.9,
+        5.7
+      ],
+      "origin": [
+        3.3,
+        -0.1,
+        5.1
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        12.0
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            22,
+            15,
+            23,
+            17
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            23,
+            15,
+            24,
+            17
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            20,
+            15,
+            22,
+            17
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            18,
+            15,
+            20,
+            17
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            26,
+            15,
+            28,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            24,
+            15,
+            26,
+            16
+          ],
+          "texture": 0
+        }
+      }
+    },
+    {
+      "name": "end",
+      "box_uv": false,
+      "rescale": false,
+      "type": "cube",
+      "uuid": "29a2d340-eaf4-55c4-bf71-ddbcb2783e31",
+      "from": [
+        2.6,
+        -6.4,
+        5.0
+      ],
+      "to": [
+        4.3,
+        -0.6,
+        5.4
+      ],
+      "origin": [
+        3.4,
+        -0.6,
+        5.1
+      ],
+      "rotation": [
+        -6.0,
+        0.0,
+        6.0
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            25,
+            0,
+            26,
+            6
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            0,
+            25,
+            6
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            20,
+            0,
+            22,
+            6
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            22,
+            0,
+            24,
+            6
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            26,
+            15,
+            28,
+            16
+          ],
+          "texture": 0
+        }
+      }
+    }
+  ],
+  "outliner": [
+    {
+      "name": "head",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "uuid": "5bc192d0-cd08-5987-8aad-026e3ab883e8",
+      "children": [
+        "d6df17fe-fc53-524c-a0a4-5f76ce20bffa",
+        "d43d9fed-ad92-5dd2-9156-dd87a7f8ca9c",
+        "050da8d9-7503-5b1d-8f07-4340efd250bc",
+        {
+          "name": "sway_scarf_a",
+          "origin": [
+            3.4,
+            -0.6,
+            5.1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "uuid": "c41c613c-0cff-5bdc-ad59-da6c4b0bd64d",
+          "children": [
+            "29a2d340-eaf4-55c4-bf71-ddbcb2783e31"
+          ]
+        }
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "tomb_keeper_scarf.png",
+      "id": "0",
+      "width": 32,
+      "height": 32,
+      "uv_width": 32,
+      "uv_height": 32,
+      "uuid": "669c1fa2-7661-527a-a862-69c14afcd163",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABgElEQVR4nO1VO07EMBB9kdzHvgAhewAkRIP2IBRwLWjooeAAK3EJPivqXUUcwJMThCYTZmfH3oSCyq+yZ73z3oyfJ9V6fT14XwMAiHoAgPf1tOZ9GM+cQgjejN8/PFZW3EkySwjvg6+n5DFSljxGQgh+OpcSBQBOEjEsIVZCi4BjUmRKMAA42WotQgqzEuaESMQEB6A6IMVoYau2yRLHSL/Vj1cGAB+fX+bdTwLmeiDX0oPfqEfXfVdE/ZAjngQQ9VliuU9Btv7p+YUrzlY+CbA6wND71J3PcXtSgCayTHnqFXAs5/asAD10lnogFZslYNU2B0m4klXbHDyf4Gvs9t3RsNG4u70ZgOOO6K6xV5yuYLfvEHyNOFYtn5hMGqk3r4JF67efmgVOt46ox9XlBXb77jj5KOLtfYv2/Mxs+2bzOsv9jEq2TBKmjJY7Y43k1Bn+OLklLTt15i//cZgBPYZT714ak9fsKV35IgGaLPUtkDFeL/VEQUFBQUFBwb/jB4x3PzKSWoIdAAAAAElFTkSuQmCC"
+    }
+  ]
+}

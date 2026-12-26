@@ -76,6 +76,10 @@ public final class GearClientTestRunner implements ClientModInitializer {
             new ModelEquipmentClientProbe().register();
             return;
         }
+        if (Boolean.getBoolean("gear.test.attire")) {
+            new AttireFilm().register();
+            return;
+        }
         PictureInPictureRendererRegistry.register(context -> new GearPreview.Renderer());
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             try {

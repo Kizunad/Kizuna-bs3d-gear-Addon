@@ -89,6 +89,8 @@ loom {
             programArgs '--username', 'GearTest', '--width', '1280', '--height', '960'
             programArgs '--quickPlaySingleplayer', 'gear-test'
             vmArg "-Dgear.test.equipment=${providers.gradleProperty('gearModelEquipmentTest').isPresent()}"
+            vmArg "-Dgear.test.attire=${providers.gradleProperty('gearAttireFilm').isPresent()}"
+            vmArg "-Dgear.test.attire.scenes=${providers.gradleProperty('gearAttireScenes').getOrElse('')}"
             vmArg "-Dgear.test.pocket=${providers.gradleProperty('gearWithPocket').isPresent()}"
         }
         gametest {
@@ -97,6 +99,10 @@ loom {
             runDir "build/gametest/${project.findProperty('gearTestRun') ?: 'manual'}"
             vmArg '-Dfabric-api.gametest'
             vmArg '-Dfabric-api.gametest.report-file=results/gametest.xml'
+            // 行头实拍只借 GameTest 造一个世界，跑整身穿戴那几条就够。
+            if (providers.gradleProperty('gearAttireFilm').isPresent()) {
+                vmArg '-Dfabric-api.gametest.filter=*:gear_dress_game_test_*'
+            }
         }
     }
 }
@@ -113,7 +119,19 @@ tasks.register('checkArmorModels', Exec) {
 tasks.register('checkArmorSets', Exec) {
     commandLine 'python3', 'scripts/make_armor_sets.py', '--check'
 }
-tasks.named('check') { dependsOn 'checkImport', 'testImport', 'checkArmorModels', 'checkArmorSets' }
+tasks.register('checkOutfits', Exec) {
+    commandLine 'python3', 'scripts/make_outfits.py', '--check'
+}
+tasks.register('checkAttire', Exec) {
+    commandLine 'python3', 'scripts/make_attire.py', '--check'
+}
+tasks.register('checkGuides', Exec) {
+    commandLine 'python3', 'scripts/make_guides.py', '--check'
+}
+tasks.named('check') {
+    dependsOn 'checkImport', 'testImport', 'checkArmorModels', 'checkArmorSets', 'checkOutfits', 'checkAttire',
+            'checkGuides'
+}
 tasks.named('runGametest') {
     doFirst {
         def acceptedEula = providers.gradleProperty('gearTestEula')

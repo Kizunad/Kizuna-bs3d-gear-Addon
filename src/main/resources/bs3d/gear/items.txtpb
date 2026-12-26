@@ -216,7 +216,7 @@ items {
   id: "bs3d_gear:po_mian_tie_kui"
   description_translation_key: "item.bs3d_gear.po_mian_tie_kui.description"
   creative_tab: "bs3d_gear:equipment"
-  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":2,"id":"bs3d_gear:po_mian_tie_kui.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":165,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":9}}' }
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":2,"id":"bs3d_gear:po_mian_tie_kui.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":115,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":9}}' }
   wearable {
     title: "破面铁盔"
     model: "bs3d_gear:po_mian_tie_kui"
@@ -229,7 +229,7 @@ items {
   id: "bs3d_gear:xue_wu_zha_jia"
   description_translation_key: "item.bs3d_gear.xue_wu_zha_jia.description"
   creative_tab: "bs3d_gear:equipment"
-  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":6,"id":"bs3d_gear:xue_wu_zha_jia.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":240,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":9}}' }
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":6,"id":"bs3d_gear:xue_wu_zha_jia.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":170,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":9}}' }
   wearable {
     title: "血污札甲"
     model: "bs3d_gear:xue_wu_zha_jia"
@@ -246,7 +246,7 @@ items {
   id: "bs3d_gear:xing_tu_tie_jing"
   description_translation_key: "item.bs3d_gear.xing_tu_tie_jing.description"
   creative_tab: "bs3d_gear:equipment"
-  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":5,"id":"bs3d_gear:xing_tu_tie_jing.armor_legs","operation":"add_value","slot":"legs"},{"type":"minecraft:armor","amount":2,"id":"bs3d_gear:xing_tu_tie_jing.armor_feet","operation":"add_value","slot":"feet"}],"minecraft:max_damage":360,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":9}}' }
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":5,"id":"bs3d_gear:xing_tu_tie_jing.armor_legs","operation":"add_value","slot":"legs"},{"type":"minecraft:armor","amount":2,"id":"bs3d_gear:xing_tu_tie_jing.armor_feet","operation":"add_value","slot":"feet"}],"minecraft:max_damage":250,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":9}}' }
   wearable {
     title: "刑徒铁胫"
     model: "bs3d_gear:xing_tu_tie_jing"

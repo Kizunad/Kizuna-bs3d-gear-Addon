@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/** 六套成套护具的预期数值，和 scripts/make_armor_sets.py 分开写，改数值时两边都要过一眼。 */
+/** 八套成套护具的预期数值，和 scripts/make_armor_sets.py 分开写，改数值时两边都要过一眼。 */
 final class GearSets {
     static final List<Piece> PIECES = List.of(
             new Piece("biao_mao", Suit.ESCORT, 1, 55, 300),
@@ -29,7 +29,15 @@ final class GearSets {
             new Piece("zha_jia_kui", Suit.LAMELLAR, 2.5, 264, 2600),
             new Piece("zha_jia_shen", Suit.LAMELLAR, 7, 384, 9500),
             new Piece("zha_jia_bi", Suit.LAMELLAR, 4.5, 312, 3800),
-            new Piece("zha_jia_qun", Suit.LAMELLAR, 5.5, 360, 6000));
+            new Piece("zha_jia_qun", Suit.LAMELLAR, 5.5, 360, 6000),
+            new Piece("shan_wen_kui", Suit.SHANWEN, 2.75, 308, 2900),
+            new Piece("shan_wen_shen", Suit.SHANWEN, 7.5, 448, 11500),
+            new Piece("shan_wen_bi", Suit.SHANWEN, 5, 364, 4500),
+            new Piece("shan_wen_qun", Suit.SHANWEN, 5.75, 420, 7200),
+            new Piece("teng_kui", Suit.RATTAN, 1.25, 77, 600),
+            new Piece("teng_shen", Suit.RATTAN, 3.5, 112, 2400),
+            new Piece("teng_bi", Suit.RATTAN, 2.25, 91, 800),
+            new Piece("teng_tui", Suit.RATTAN, 2.5, 105, 1500));
     private static final Map<String, Piece> BY_ID = PIECES.stream()
             .collect(Collectors.toMap(Piece::id, Function.identity()));
 
@@ -43,13 +51,13 @@ final class GearSets {
         return BY_ID.get(id);
     }
 
-    /** 按护身本事从弱到强排；镖师号衣是制服，不参加比较。 */
-    enum Suit { ESCORT, BANDIT, LEATHER, BRIGANDINE, MAIL, LAMELLAR }
+    /** 按护身本事从弱到强排；镖师号衣是制服、藤甲和皮甲同档，不参加比较。 */
+    enum Suit { ESCORT, BANDIT, LEATHER, BRIGANDINE, MAIL, LAMELLAR, SHANWEN, RATTAN }
 
     record Piece(String id, Suit suit, double armor, int durability, long grams) {
-        /** 只有札甲带韧性，介于铁（0）和钻石（2）之间。 */
+        /** 札甲介于铁（0）和钻石（2）之间，山文甲到钻石，其余没有。 */
         double toughness() {
-            return suit == Suit.LAMELLAR ? 1 : 0;
+            return suit == Suit.SHANWEN ? 2 : suit == Suit.LAMELLAR ? 1 : 0;
         }
     }
 }

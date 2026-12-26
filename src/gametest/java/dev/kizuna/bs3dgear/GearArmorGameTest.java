@@ -70,7 +70,7 @@ public final class GearArmorGameTest {
                 GearArmor.refresh(player);
                 GearArmor.refresh(player);
                 String path = type.id().getPath();
-                double expected = GearSets.contains(path) ? GearSets.piece(path).armor() : EXPECTED.getOrDefault(path, 0);
+                double expected = expectedArmor(path);
                 double actual = player.getAttributeValue(Attributes.ARMOR);
                 context.assertTrue(actual == expected + OTHER_ARMOR, path + " 防御不符：" + actual);
                 toughness(context, player, GearSets.contains(path) ? GearSets.piece(path).toughness() : 0);
@@ -271,6 +271,16 @@ public final class GearArmorGameTest {
             case FEET -> Items.IRON_BOOTS;
             default -> throw new IllegalArgumentException("不是人体甲槽");
         });
+    }
+
+    private static double expectedArmor(String path) {
+        if (GearSets.contains(path)) {
+            return GearSets.piece(path).armor();
+        }
+        if (GearOutfits.contains(path)) {
+            return GearOutfits.piece(path).armor();
+        }
+        return GearAttire.contains(path) ? GearAttire.piece(path).armor() : EXPECTED.getOrDefault(path, 0);
     }
 
     static MoveRequest wear(ServerPlayer player, Identifier typeId) {

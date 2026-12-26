@@ -61,9 +61,13 @@ final class EquipmentProbeInventory {
     }
 
     static void wardrobe() {
+        wear(WARDROBE);
+    }
+
+    static void wear(List<String> names) {
         server(player -> {
             player.getInventory().clearContent();
-            for (String name : WARDROBE) {
+            for (String name : names) {
                 ItemStack stack = stack(Identifier.parse(name));
                 int slot = player.getInventory().getSelectedSlot();
                 player.getInventory().setItem(slot, stack);

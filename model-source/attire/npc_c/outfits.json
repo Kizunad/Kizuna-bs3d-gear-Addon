@@ -1,0 +1,1882 @@
+{
+  "escort_kerchief": {
+    "set": "镖师",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 55,
+    "grams": 150,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "escort_jacket": {
+    "set": "镖师",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 80,
+    "grams": 1500,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_body",
+      "armor_arms",
+      "armor_legs"
+    ]
+  },
+  "escort_strongbox": {
+    "set": "镖师",
+    "armor": {},
+    "grams": 2600,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ]
+  },
+  "escort_belt": {
+    "set": "镖师",
+    "armor": {},
+    "grams": 900,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      }
+    ]
+  },
+  "escort_leggings": {
+    "set": "镖师",
+    "armor": {
+      "feet": 1
+    },
+    "max_damage": 60,
+    "grams": 1100,
+    "repair": "minecraft:leather",
+    "slots": [
+      {
+        "segment": "r_shin",
+        "bone": "r_shin",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "r_foot",
+        "bone": "r_foot",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "l_shin",
+        "bone": "l_shin",
+        "layer": "left_foot"
+      },
+      {
+        "segment": "l_foot",
+        "bone": "l_foot",
+        "layer": "left_foot"
+      }
+    ],
+    "excludes": [
+      "armor_legs",
+      "armor_feet"
+    ]
+  },
+  "pedlar_hat": {
+    "set": "货郎",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 55,
+    "grams": 200,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "pedlar_coat": {
+    "set": "货郎",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 80,
+    "grams": 1000,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_body",
+      "armor_arms",
+      "armor_legs"
+    ]
+  },
+  "pedlar_load": {
+    "set": "货郎",
+    "armor": {},
+    "grams": 9000,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ]
+  },
+  "pedlar_belt": {
+    "set": "货郎",
+    "armor": {},
+    "grams": 500,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      }
+    ]
+  },
+  "pedlar_clapper": {
+    "set": "货郎",
+    "armor": {},
+    "grams": 300,
+    "slots": [
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ]
+  },
+  "woodcutter_headcloth": {
+    "set": "樵夫",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 55,
+    "grams": 120,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "woodcutter_vest": {
+    "set": "樵夫",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 80,
+    "grams": 800,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_body",
+      "armor_arms"
+    ]
+  },
+  "woodcutter_rack": {
+    "set": "樵夫",
+    "armor": {},
+    "grams": 8000,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ]
+  },
+  "woodcutter_belt": {
+    "set": "樵夫",
+    "armor": {},
+    "grams": 900,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      }
+    ]
+  },
+  "woodcutter_leggings": {
+    "set": "樵夫",
+    "armor": {
+      "feet": 1
+    },
+    "max_damage": 60,
+    "grams": 450,
+    "repair": "minecraft:wheat",
+    "slots": [
+      {
+        "segment": "r_shin",
+        "bone": "r_shin",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "r_foot",
+        "bone": "r_foot",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "l_shin",
+        "bone": "l_shin",
+        "layer": "left_foot"
+      },
+      {
+        "segment": "l_foot",
+        "bone": "l_foot",
+        "layer": "left_foot"
+      }
+    ],
+    "excludes": [
+      "armor_legs",
+      "armor_feet"
+    ]
+  },
+  "woodcutter_prop": {
+    "set": "樵夫",
+    "armor": {},
+    "grams": 1300,
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ]
+  },
+  "waiter_cap": {
+    "set": "店小二",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 55,
+    "grams": 150,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "waiter_jacket": {
+    "set": "店小二",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 80,
+    "grams": 700,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_body",
+      "armor_legs",
+      "armor_arms"
+    ]
+  },
+  "waiter_apron": {
+    "set": "店小二",
+    "armor": {},
+    "grams": 350,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      }
+    ],
+    "excludes": [
+      "armor_legs"
+    ]
+  },
+  "waiter_tray": {
+    "set": "店小二",
+    "armor": {},
+    "grams": 1800,
+    "slots": [
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ]
+  },
+  "keeper_cap": {
+    "set": "掌柜",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 55,
+    "grams": 220,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "keeper_glasses": {
+    "set": "掌柜",
+    "armor": {},
+    "grams": 60,
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "face"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "keeper_robe": {
+    "set": "掌柜",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 80,
+    "grams": 1600,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_body",
+      "armor_legs",
+      "armor_arms"
+    ]
+  },
+  "keeper_belt": {
+    "set": "掌柜",
+    "armor": {},
+    "grams": 750,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      }
+    ]
+  },
+  "keeper_ledger": {
+    "set": "掌柜",
+    "armor": {},
+    "grams": 400,
+    "slots": [
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ]
+  },
+  "crier_scarf": {
+    "set": "趟子手",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 55,
+    "grams": 130,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "crier_vest": {
+    "set": "趟子手",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 80,
+    "grams": 900,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_body",
+      "armor_legs",
+      "armor_arms"
+    ]
+  },
+  "crier_gong": {
+    "set": "趟子手",
+    "armor": {},
+    "grams": 2400,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ]
+  },
+  "crier_belt": {
+    "set": "趟子手",
+    "armor": {},
+    "grams": 1200,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      }
+    ]
+  },
+  "crier_leggings": {
+    "set": "趟子手",
+    "armor": {
+      "feet": 1
+    },
+    "max_damage": 60,
+    "grams": 500,
+    "repair": "minecraft:wheat",
+    "slots": [
+      {
+        "segment": "r_shin",
+        "bone": "r_shin",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "r_foot",
+        "bone": "r_foot",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "l_shin",
+        "bone": "l_shin",
+        "layer": "left_foot"
+      },
+      {
+        "segment": "l_foot",
+        "bone": "l_foot",
+        "layer": "left_foot"
+      }
+    ],
+    "excludes": [
+      "armor_legs",
+      "armor_feet"
+    ]
+  },
+  "doctor_cap": {
+    "set": "郎中",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 55,
+    "grams": 180,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "doctor_beard": {
+    "set": "郎中",
+    "armor": {},
+    "grams": 30,
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "face"
+      }
+    ]
+  },
+  "doctor_robe": {
+    "set": "郎中",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 80,
+    "grams": 1300,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_body",
+      "armor_legs",
+      "armor_arms"
+    ]
+  },
+  "doctor_belt": {
+    "set": "郎中",
+    "armor": {},
+    "grams": 450,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      }
+    ]
+  },
+  "doctor_banner": {
+    "set": "郎中",
+    "armor": {},
+    "grams": 1500,
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ]
+  },
+  "bearer_hat": {
+    "set": "轿夫",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 55,
+    "grams": 260,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "bearer_vest": {
+    "set": "轿夫",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 80,
+    "grams": 750,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_body",
+      "armor_legs",
+      "armor_arms"
+    ]
+  },
+  "bearer_harness": {
+    "set": "轿夫",
+    "armor": {},
+    "grams": 1700,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cape"
+      }
+    ]
+  },
+  "bearer_belt": {
+    "set": "轿夫",
+    "armor": {},
+    "grams": 550,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      }
+    ]
+  },
+  "bearer_leggings": {
+    "set": "轿夫",
+    "armor": {
+      "feet": 1
+    },
+    "max_damage": 60,
+    "grams": 420,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "r_shin",
+        "bone": "r_shin",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "r_foot",
+        "bone": "r_foot",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "l_shin",
+        "bone": "l_shin",
+        "layer": "left_foot"
+      },
+      {
+        "segment": "l_foot",
+        "bone": "l_foot",
+        "layer": "left_foot"
+      }
+    ],
+    "excludes": [
+      "armor_legs",
+      "armor_feet"
+    ]
+  },
+  "farmer_towel": {
+    "set": "农夫",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 55,
+    "grams": 110,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "farmer_vest": {
+    "set": "农夫",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 80,
+    "grams": 700,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_body",
+      "armor_legs",
+      "armor_arms"
+    ]
+  },
+  "farmer_belt": {
+    "set": "农夫",
+    "armor": {},
+    "grams": 650,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      }
+    ]
+  },
+  "farmer_winnow": {
+    "set": "农夫",
+    "armor": {},
+    "grams": 1600,
+    "slots": [
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ]
+  },
+  "farmer_cuffs": {
+    "set": "农夫",
+    "armor": {
+      "feet": 1
+    },
+    "max_damage": 60,
+    "grams": 480,
+    "repair": "minecraft:wheat",
+    "slots": [
+      {
+        "segment": "r_shin",
+        "bone": "r_shin",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "r_foot",
+        "bone": "r_foot",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "l_shin",
+        "bone": "l_shin",
+        "layer": "left_foot"
+      },
+      {
+        "segment": "l_foot",
+        "bone": "l_foot",
+        "layer": "left_foot"
+      }
+    ],
+    "excludes": [
+      "armor_legs",
+      "armor_feet"
+    ]
+  },
+  "fisher_hood": {
+    "set": "渔夫",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 55,
+    "grams": 380,
+    "repair": "minecraft:leather",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "fisher_coat": {
+    "set": "渔夫",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 80,
+    "grams": 1700,
+    "repair": "minecraft:leather",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_body",
+      "armor_legs",
+      "armor_arms"
+    ]
+  },
+  "fisher_net": {
+    "set": "渔夫",
+    "armor": {},
+    "grams": 2800,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ]
+  },
+  "fisher_belt": {
+    "set": "渔夫",
+    "armor": {},
+    "grams": 1500,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      }
+    ]
+  },
+  "fisher_boots": {
+    "set": "渔夫",
+    "armor": {
+      "feet": 1
+    },
+    "max_damage": 60,
+    "grams": 1500,
+    "repair": "minecraft:leather",
+    "slots": [
+      {
+        "segment": "r_shin",
+        "bone": "r_shin",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "r_foot",
+        "bone": "r_foot",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "l_shin",
+        "bone": "l_shin",
+        "layer": "left_foot"
+      },
+      {
+        "segment": "l_foot",
+        "bone": "l_foot",
+        "layer": "left_foot"
+      }
+    ],
+    "excludes": [
+      "armor_legs",
+      "armor_feet"
+    ]
+  },
+  "hunter_cap": {
+    "set": "猎户",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 55,
+    "grams": 420,
+    "repair": "minecraft:rabbit_hide",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "hunter_vest": {
+    "set": "猎户",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 80,
+    "grams": 2100,
+    "repair": "minecraft:leather",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_body",
+      "armor_legs",
+      "armor_arms"
+    ]
+  },
+  "hunter_rack": {
+    "set": "猎户",
+    "armor": {},
+    "grams": 4600,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ]
+  },
+  "hunter_belt": {
+    "set": "猎户",
+    "armor": {},
+    "grams": 2300,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "belt"
+      }
+    ]
+  },
+  "hunter_boots": {
+    "set": "猎户",
+    "armor": {
+      "feet": 1
+    },
+    "max_damage": 60,
+    "grams": 1400,
+    "repair": "minecraft:rabbit_hide",
+    "slots": [
+      {
+        "segment": "r_shin",
+        "bone": "r_shin",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "r_foot",
+        "bone": "r_foot",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "l_shin",
+        "bone": "l_shin",
+        "layer": "left_foot"
+      },
+      {
+        "segment": "l_foot",
+        "bone": "l_foot",
+        "layer": "left_foot"
+      }
+    ],
+    "excludes": [
+      "armor_legs",
+      "armor_feet"
+    ]
+  },
+  "boatman_band": {
+    "set": "船夫",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 55,
+    "grams": 160,
+    "repair": "minecraft:wheat",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "boatman_coat": {
+    "set": "船夫",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 80,
+    "grams": 650,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_body",
+      "armor_legs",
+      "armor_arms"
+    ]
+  },
+  "boatman_gourds": {
+    "set": "船夫",
+    "armor": {},
+    "grams": 900,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ]
+  },
+  "boatman_belt": {
+    "set": "船夫",
+    "armor": {},
+    "grams": 1100,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      }
+    ]
+  },
+  "boatman_pole": {
+    "set": "船夫",
+    "armor": {},
+    "grams": 2700,
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ]
+  },
+  "beggar_hat": {
+    "set": "乞丐",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 55,
+    "grams": 230,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "beggar_rags": {
+    "set": "乞丐",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 80,
+    "grams": 1100,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_body",
+      "armor_legs",
+      "armor_arms"
+    ]
+  },
+  "beggar_sacks": {
+    "set": "乞丐",
+    "armor": {},
+    "grams": 1300,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ]
+  },
+  "beggar_bowl": {
+    "set": "乞丐",
+    "armor": {},
+    "grams": 450,
+    "slots": [
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "bs3d_gear:hand_prop_left"
+      }
+    ]
+  },
+  "beggar_stick": {
+    "set": "乞丐",
+    "armor": {},
+    "grams": 700,
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ]
+  },
+  "beggar_shoes": {
+    "set": "乞丐",
+    "armor": {
+      "feet": 1
+    },
+    "max_damage": 60,
+    "grams": 520,
+    "repair": "minecraft:wheat",
+    "slots": [
+      {
+        "segment": "r_foot",
+        "bone": "r_foot",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "l_foot",
+        "bone": "l_foot",
+        "layer": "left_foot"
+      },
+      {
+        "segment": "l_shin",
+        "bone": "l_shin",
+        "layer": "left_foot"
+      }
+    ],
+    "excludes": [
+      "armor_legs",
+      "armor_feet"
+    ]
+  },
+  "watchman_hood": {
+    "set": "更夫",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 55,
+    "grams": 330,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "watchman_coat": {
+    "set": "更夫",
+    "armor": {
+      "body": 3
+    },
+    "max_damage": 80,
+    "grams": 2200,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cloth_body"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "cloth_body"
+      }
+    ],
+    "excludes": [
+      "armor_body",
+      "armor_legs",
+      "armor_arms"
+    ]
+  },
+  "watchman_board": {
+    "set": "更夫",
+    "armor": {},
+    "grams": 1400,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "bs3d_gear:back_prop"
+      }
+    ]
+  },
+  "watchman_belt": {
+    "set": "更夫",
+    "armor": {},
+    "grams": 700,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "belt"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "belt"
+      }
+    ]
+  },
+  "watchman_clock": {
+    "set": "更夫",
+    "armor": {},
+    "grams": 1900,
+    "slots": [
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "bs3d_gear:hand_prop"
+      }
+    ]
+  },
+  "watchman_boots": {
+    "set": "更夫",
+    "armor": {
+      "feet": 1
+    },
+    "max_damage": 60,
+    "grams": 900,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "r_shin",
+        "bone": "r_shin",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "r_foot",
+        "bone": "r_foot",
+        "layer": "right_foot"
+      },
+      {
+        "segment": "l_shin",
+        "bone": "l_shin",
+        "layer": "left_foot"
+      },
+      {
+        "segment": "l_foot",
+        "bone": "l_foot",
+        "layer": "left_foot"
+      }
+    ],
+    "excludes": [
+      "armor_legs",
+      "armor_feet"
+    ]
+  }
+}

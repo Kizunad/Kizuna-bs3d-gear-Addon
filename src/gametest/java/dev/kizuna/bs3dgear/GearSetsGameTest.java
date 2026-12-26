@@ -28,7 +28,7 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 
-/** 六套成套护具：整套同穿、混搭、披肩和别的披风互斥、按料分档、修补材料和附魔。 */
+/** 八套成套护具：整套同穿、混搭、披肩和别的披风互斥、按料分档、修补材料和附魔。 */
 public final class GearSetsGameTest {
     private static final double EPSILON = 1.0E-9;
     private static final double ARM_SHARE = 2.0 / 3;
@@ -36,7 +36,7 @@ public final class GearSetsGameTest {
 
     @GameTest
     public void everySuitIsWornWholeWithVanillaBoots(GameTestHelper context) {
-        // 六套都不占脚位：一套全穿上，还能套原版靴子；读数等于各件相加。
+        // 八套都不占脚位：一套全穿上，还能套原版靴子；读数等于各件相加。
         for (var suit : GearSets.Suit.values()) {
             try (var fixture = new GearTestPlayer(context)) {
                 var player = fixture.player;
@@ -102,7 +102,7 @@ public final class GearSetsGameTest {
 
     @GameTest
     public void heavierMaterialsGuardBetterOnEveryPart(GameTestHelper context) {
-        // 山贼 < 皮 < 棉甲 < 锁子 < 札甲，逐部位比护甲和耐久。读数取自真实物品。
+        // 山贼 < 皮 < 棉甲 < 锁子 < 札甲 < 山文甲，逐部位比护甲和耐久。读数取自真实物品。
         try (var fixture = new GearTestPlayer(context)) {
             var player = fixture.player;
             var previousArmor = new EnumMap<ArmorPart, Double>(ArmorPart.class);
@@ -111,7 +111,8 @@ public final class GearSetsGameTest {
                 var stack = WearableItems.create(GearArmorGameTest.id(piece.id()));
                 context.assertTrue(stack.getMaxDamage() == piece.durability() && stack.isDamageableItem(),
                         piece.id() + " 的耐久不符：" + stack.getMaxDamage());
-                if (piece.suit() == GearSets.Suit.ESCORT || piece.id().equals(MANTLE)) {
+                if (piece.suit() == GearSets.Suit.ESCORT || piece.suit() == GearSets.Suit.RATTAN
+                        || piece.id().equals(MANTLE)) {
                     continue;
                 }
                 GearArmorGameTest.wear(player, stack);
@@ -125,7 +126,8 @@ public final class GearSetsGameTest {
             }
         }
         for (String[] pair : new String[][] {{"shan_zei_kui", "pi_jia_kui"}, {"tie_pian_hu_xin", "pi_jia_shen"},
-                {"shan_zei_chan_shou", "pi_jia_bi"}}) {
+                {"shan_zei_chan_shou", "pi_jia_bi"},
+                {"teng_kui", "pi_jia_kui"}, {"teng_shen", "pi_jia_shen"}, {"teng_bi", "pi_jia_bi"}, {"teng_tui", "pi_jia_tui"}}) {
             context.assertTrue(GearSets.piece(pair[0]).grams() < GearSets.piece(pair[1]).grams(),
                     pair[0] + " 应比 " + pair[1] + " 轻");
         }

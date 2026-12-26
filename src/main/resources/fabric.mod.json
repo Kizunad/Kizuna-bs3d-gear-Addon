@@ -18,7 +18,8 @@
     "client": ["dev.kizuna.bs3dgear.client.GearClient"]
   },
   "mixins": ["bs3d_gear.mixins.json", "bs3d_gear.client.mixins.json"],
-  "custom": {"bs3d:item_registries": ["bs3d/gear/items.txtpb", "bs3d/gear/armor.txtpb", "bs3d/gear/sets.txtpb"]},
+  "custom": {"bs3d:item_registries": ["bs3d/gear/items.txtpb", "bs3d/gear/armor.txtpb", "bs3d/gear/sets.txtpb", "bs3d/gear/outfits.txtpb",
+    "bs3d/gear/attire.txtpb"]},
   "depends": {
     "fabricloader": ">=0.20.1",
     "minecraft": "26.2",

@@ -15,6 +15,11 @@
     "bs3d_gear:mian_jia_bi",
     "bs3d_gear:suo_zi_shan",
     "bs3d_gear:zha_jia_shen",
-    "bs3d_gear:zha_jia_bi"
+    "bs3d_gear:zha_jia_bi",
+    "bs3d_gear:shan_wen_shen",
+    "bs3d_gear:shan_wen_bi",
+    "bs3d_gear:teng_shen",
+    "bs3d_gear:teng_bi",
+    "bs3d_gear:bai_hu_xin_pi"
   ]
 }

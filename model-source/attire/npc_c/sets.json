@@ -1,0 +1,158 @@
+{
+  "escort_guard": {
+    "title": "镖师",
+    "items": [
+      "bs3d_gear:escort_kerchief",
+      "bs3d_gear:escort_jacket",
+      "bs3d_gear:escort_strongbox",
+      "bs3d_gear:escort_belt",
+      "bs3d_gear:escort_leggings"
+    ],
+    "skin": "skins/escort_guard.png"
+  },
+  "traveling_merchant": {
+    "title": "货郎",
+    "items": [
+      "bs3d_gear:pedlar_hat",
+      "bs3d_gear:pedlar_coat",
+      "bs3d_gear:pedlar_load",
+      "bs3d_gear:pedlar_belt",
+      "bs3d_gear:pedlar_clapper"
+    ],
+    "skin": "skins/traveling_merchant.png"
+  },
+  "woodcutter": {
+    "title": "樵夫",
+    "items": [
+      "bs3d_gear:woodcutter_headcloth",
+      "bs3d_gear:woodcutter_vest",
+      "bs3d_gear:woodcutter_rack",
+      "bs3d_gear:woodcutter_belt",
+      "bs3d_gear:woodcutter_leggings",
+      "bs3d_gear:woodcutter_prop"
+    ],
+    "skin": "skins/woodcutter.png"
+  },
+  "inn_waiter": {
+    "title": "店小二",
+    "items": [
+      "bs3d_gear:waiter_cap",
+      "bs3d_gear:waiter_jacket",
+      "bs3d_gear:waiter_apron",
+      "bs3d_gear:waiter_tray"
+    ],
+    "skin": "skins/inn_waiter.png"
+  },
+  "inn_keeper": {
+    "title": "掌柜",
+    "items": [
+      "bs3d_gear:keeper_cap",
+      "bs3d_gear:keeper_glasses",
+      "bs3d_gear:keeper_robe",
+      "bs3d_gear:keeper_belt",
+      "bs3d_gear:keeper_ledger"
+    ],
+    "skin": "skins/inn_keeper.png"
+  },
+  "young_escort": {
+    "title": "趟子手",
+    "items": [
+      "bs3d_gear:crier_scarf",
+      "bs3d_gear:crier_vest",
+      "bs3d_gear:crier_gong",
+      "bs3d_gear:crier_belt",
+      "bs3d_gear:crier_leggings"
+    ],
+    "skin": "skins/young_escort.png"
+  },
+  "town_apothecary": {
+    "title": "郎中",
+    "items": [
+      "bs3d_gear:doctor_cap",
+      "bs3d_gear:doctor_beard",
+      "bs3d_gear:doctor_robe",
+      "bs3d_gear:doctor_belt",
+      "bs3d_gear:doctor_banner"
+    ],
+    "skin": "skins/town_apothecary.png"
+  },
+  "sedan_bearer": {
+    "title": "轿夫",
+    "items": [
+      "bs3d_gear:bearer_hat",
+      "bs3d_gear:bearer_vest",
+      "bs3d_gear:bearer_harness",
+      "bs3d_gear:bearer_belt",
+      "bs3d_gear:bearer_leggings"
+    ],
+    "skin": "skins/sedan_bearer.png"
+  },
+  "old_farmer": {
+    "title": "农夫",
+    "items": [
+      "bs3d_gear:farmer_towel",
+      "bs3d_gear:farmer_vest",
+      "bs3d_gear:farmer_belt",
+      "bs3d_gear:farmer_winnow",
+      "bs3d_gear:farmer_cuffs"
+    ],
+    "skin": "skins/old_farmer.png"
+  },
+  "fisherman": {
+    "title": "渔夫",
+    "items": [
+      "bs3d_gear:fisher_hood",
+      "bs3d_gear:fisher_coat",
+      "bs3d_gear:fisher_net",
+      "bs3d_gear:fisher_belt",
+      "bs3d_gear:fisher_boots"
+    ],
+    "skin": "skins/fisherman.png"
+  },
+  "hunter": {
+    "title": "猎户",
+    "items": [
+      "bs3d_gear:hunter_cap",
+      "bs3d_gear:hunter_vest",
+      "bs3d_gear:hunter_rack",
+      "bs3d_gear:hunter_belt",
+      "bs3d_gear:hunter_boots"
+    ],
+    "skin": "skins/hunter.png"
+  },
+  "ferryman": {
+    "title": "船夫",
+    "items": [
+      "bs3d_gear:boatman_band",
+      "bs3d_gear:boatman_coat",
+      "bs3d_gear:boatman_gourds",
+      "bs3d_gear:boatman_belt",
+      "bs3d_gear:boatman_pole"
+    ],
+    "skin": "skins/ferryman.png"
+  },
+  "street_beggar": {
+    "title": "乞丐",
+    "items": [
+      "bs3d_gear:beggar_hat",
+      "bs3d_gear:beggar_rags",
+      "bs3d_gear:beggar_sacks",
+      "bs3d_gear:beggar_bowl",
+      "bs3d_gear:beggar_stick",
+      "bs3d_gear:beggar_shoes"
+    ],
+    "skin": "skins/street_beggar.png"
+  },
+  "night_watchman": {
+    "title": "更夫",
+    "items": [
+      "bs3d_gear:watchman_hood",
+      "bs3d_gear:watchman_coat",
+      "bs3d_gear:watchman_board",
+      "bs3d_gear:watchman_belt",
+      "bs3d_gear:watchman_clock",
+      "bs3d_gear:watchman_boots"
+    ],
+    "skin": "skins/night_watchman.png"
+  }
+}

@@ -1,0 +1,449 @@
+{
+  "hu_mian": {
+    "set": "面具",
+    "armor": {},
+    "grams": 200,
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "face"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "gui_mian": {
+    "set": "面具",
+    "armor": {},
+    "grams": 400,
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "face"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "yin_ban_mian": {
+    "set": "面具",
+    "armor": {},
+    "grams": 250,
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "face"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "nuo_mian": {
+    "set": "面具",
+    "armor": {},
+    "grams": 500,
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "face"
+      }
+    ],
+    "excludes": [
+      "armor_head",
+      "head"
+    ]
+  },
+  "tie_mian": {
+    "set": "面具",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 120,
+    "grams": 1200,
+    "repair": "minecraft:iron_ingot",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "face"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "mian_sha": {
+    "set": "面具",
+    "armor": {},
+    "grams": 60,
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "face"
+      }
+    ],
+    "excludes": []
+  },
+  "he_chang": {
+    "set": "披风",
+    "armor": {},
+    "grams": 1300,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "cape"
+      },
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "cape"
+      },
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "cape"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "cape"
+      },
+      {
+        "segment": "l_upper_arm",
+        "bone": "l_upper_arm",
+        "layer": "cape"
+      },
+      {
+        "segment": "l_thigh",
+        "bone": "l_thigh",
+        "layer": "cape"
+      }
+    ],
+    "excludes": []
+  },
+  "jian_li": {
+    "set": "头饰",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 55,
+    "grams": 450,
+    "repair": "minecraft:bamboo",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "ruo_li": {
+    "set": "头饰",
+    "armor": {
+      "head": 1
+    },
+    "max_damage": 55,
+    "grams": 700,
+    "repair": "minecraft:bamboo",
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "yin_guan": {
+    "set": "头饰",
+    "armor": {},
+    "grams": 250,
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "yu_guan": {
+    "set": "头饰",
+    "armor": {},
+    "grams": 300,
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "mu_zan": {
+    "set": "头饰",
+    "armor": {},
+    "grams": 80,
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "bu_yao": {
+    "set": "头饰",
+    "armor": {},
+    "grams": 200,
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "jiu_hu_lu": {
+    "set": "挂件",
+    "armor": {},
+    "grams": 600,
+    "slots": [
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "belt"
+      }
+    ],
+    "excludes": []
+  },
+  "wei_bo": {
+    "set": "零件",
+    "armor": {},
+    "grams": 300,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "neck"
+      }
+    ],
+    "excludes": []
+  },
+  "hu_wan": {
+    "set": "零件",
+    "armor": {
+      "arms": 2
+    },
+    "max_damage": 90,
+    "grams": 700,
+    "repair": "minecraft:iron_ingot",
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "right_wrist"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "left_wrist"
+      }
+    ],
+    "excludes": []
+  },
+  "bang_tui": {
+    "set": "零件",
+    "armor": {
+      "legs": 1
+    },
+    "max_damage": 55,
+    "grams": 400,
+    "repair": "#minecraft:wool",
+    "slots": [
+      {
+        "segment": "r_shin",
+        "bone": "r_shin",
+        "layer": "right_leg"
+      },
+      {
+        "segment": "l_shin",
+        "bone": "l_shin",
+        "layer": "left_leg"
+      }
+    ],
+    "excludes": []
+  },
+  "yao_pai": {
+    "set": "挂件",
+    "armor": {},
+    "grams": 450,
+    "slots": [
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "belt"
+      }
+    ],
+    "excludes": []
+  },
+  "xue_jing": {
+    "set": "面具",
+    "armor": {},
+    "grams": 180,
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "eyes"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "ying_jia": {
+    "set": "零件",
+    "armor": {
+      "arms": 1
+    },
+    "max_damage": 90,
+    "grams": 1600,
+    "repair": "minecraft:leather",
+    "slots": [
+      {
+        "segment": "r_upper_arm",
+        "bone": "r_upper_arm",
+        "layer": "right_shoulder"
+      },
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "right_shoulder"
+      }
+    ],
+    "excludes": [
+      "armor_arms",
+      "armor_body"
+    ]
+  },
+  "ying_luo": {
+    "set": "挂件",
+    "armor": {},
+    "grams": 500,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "neck"
+      }
+    ],
+    "excludes": []
+  },
+  "chang_ming_suo": {
+    "set": "挂件",
+    "armor": {},
+    "grams": 200,
+    "slots": [
+      {
+        "segment": "chest",
+        "bone": "chest",
+        "layer": "neck"
+      }
+    ],
+    "excludes": []
+  },
+  "yin_ling_zhuo": {
+    "set": "零件",
+    "armor": {},
+    "grams": 220,
+    "slots": [
+      {
+        "segment": "r_forearm",
+        "bone": "r_forearm",
+        "layer": "right_wrist"
+      },
+      {
+        "segment": "l_forearm",
+        "bone": "l_forearm",
+        "layer": "left_wrist"
+      }
+    ],
+    "excludes": []
+  },
+  "jin_bu": {
+    "set": "挂件",
+    "armor": {},
+    "grams": 450,
+    "slots": [
+      {
+        "segment": "pelvis",
+        "bone": "pelvis",
+        "layer": "belt"
+      },
+      {
+        "segment": "r_thigh",
+        "bone": "r_thigh",
+        "layer": "belt"
+      }
+    ],
+    "excludes": []
+  },
+  "ye_hua_guan": {
+    "set": "头饰",
+    "armor": {},
+    "grams": 90,
+    "slots": [
+      {
+        "segment": "head",
+        "bone": "head",
+        "layer": "head"
+      }
+    ],
+    "excludes": [
+      "armor_head"
+    ]
+  },
+  "huai_ling": {
+    "set": "零件",
+    "armor": {},
+    "grams": 150,
+    "slots": [
+      {
+        "segment": "r_shin",
+        "bone": "r_shin",
+        "layer": "right_leg"
+      },
+      {
+        "segment": "l_shin",
+        "bone": "l_shin",
+        "layer": "left_leg"
+      }
+    ],
+    "excludes": []
+  }
+}

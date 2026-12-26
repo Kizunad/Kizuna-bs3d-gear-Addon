@@ -1,4 +1,4 @@
-# 六套成套护具，由 scripts/make_armor_sets.py 生成，不要手改。防御、耐久、修补、附魔登记在 bs3d_gear:components，
+# 八套成套护具，由 scripts/make_armor_sets.py 生成，不要手改。防御、耐久、修补、附魔登记在 bs3d_gear:components，
 # 重量登记在 bs3d_weights:weight（克）。
 version: 1
 items {
@@ -377,6 +377,146 @@ items {
     slots { layer: "armor_legs" bone: "r_thigh" segment: "thigh_r" }
     slots { layer: "armor_legs" bone: "r_shin" segment: "shin_r" }
     asset { file: "models/ZhaJiaQun.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:shan_wen_kui"
+  description_translation_key: "item.bs3d_gear.shan_wen_kui.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":2.75,"id":"bs3d_gear:shan_wen_kui.armor","operation":"add_value","slot":"armor"},{"type":"minecraft:armor_toughness","amount":2,"id":"bs3d_gear:shan_wen_kui.armor_toughness","operation":"add_value","slot":"armor"}],"minecraft:max_damage":308,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":10}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":2900}' }
+  wearable {
+    title: "山文甲盔"
+    model: "bs3d_gear:shan_wen_kui"
+    slots { layer: "armor_head" bone: "head" segment: "helm" }
+    slots { layer: "armor_head" bone: "head" segment: "side_l" }
+    slots { layer: "armor_head" bone: "head" segment: "side_r" }
+    asset { file: "models/ShanWenKui.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:shan_wen_shen"
+  description_translation_key: "item.bs3d_gear.shan_wen_shen.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":7.5,"id":"bs3d_gear:shan_wen_shen.armor","operation":"add_value","slot":"armor"},{"type":"minecraft:armor_toughness","amount":2,"id":"bs3d_gear:shan_wen_shen.armor_toughness","operation":"add_value","slot":"armor"}],"minecraft:max_damage":448,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":10}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":11500}' }
+  wearable {
+    title: "山文甲"
+    model: "bs3d_gear:shan_wen_shen"
+    slots { layer: "armor_body" bone: "chest" segment: "chest" }
+    slots { layer: "armor_body" bone: "waist" segment: "waist" }
+    slots { layer: "armor_body" bone: "pelvis" segment: "skirt" }
+    slots { layer: "armor_body" bone: "chest" segment: "chest_l" }
+    slots { layer: "armor_body" bone: "chest" segment: "chest_r" }
+    asset { file: "models/ShanWenShen.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:shan_wen_bi"
+  description_translation_key: "item.bs3d_gear.shan_wen_bi.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":5,"id":"bs3d_gear:shan_wen_bi.armor","operation":"add_value","slot":"armor"},{"type":"minecraft:armor_toughness","amount":2,"id":"bs3d_gear:shan_wen_bi.armor_toughness","operation":"add_value","slot":"armor"}],"minecraft:max_damage":364,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":10}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":4500}' }
+  wearable {
+    title: "山文甲披膊"
+    model: "bs3d_gear:shan_wen_bi"
+    slots { layer: "armor_arms" bone: "l_upper_arm" segment: "upper_l" }
+    slots { layer: "armor_arms" bone: "l_forearm" segment: "lower_l" }
+    slots { layer: "armor_arms" bone: "r_upper_arm" segment: "upper_r" }
+    slots { layer: "armor_arms" bone: "r_forearm" segment: "lower_r" }
+    asset { file: "models/ShanWenBi.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:shan_wen_qun"
+  description_translation_key: "item.bs3d_gear.shan_wen_qun.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":5.75,"id":"bs3d_gear:shan_wen_qun.armor","operation":"add_value","slot":"armor"},{"type":"minecraft:armor_toughness","amount":2,"id":"bs3d_gear:shan_wen_qun.armor_toughness","operation":"add_value","slot":"armor"}],"minecraft:max_damage":420,"minecraft:repairable":{"items":"minecraft:iron_ingot"},"minecraft:enchantable":{"value":10}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":7200}' }
+  wearable {
+    title: "山文甲裙甲"
+    model: "bs3d_gear:shan_wen_qun"
+    slots { layer: "armor_legs" bone: "pelvis" segment: "band" }
+    slots { layer: "armor_legs" bone: "l_thigh" segment: "thigh_l" }
+    slots { layer: "armor_legs" bone: "l_shin" segment: "shin_l" }
+    slots { layer: "armor_legs" bone: "r_thigh" segment: "thigh_r" }
+    slots { layer: "armor_legs" bone: "r_shin" segment: "shin_r" }
+    asset { file: "models/ShanWenQun.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:teng_kui"
+  description_translation_key: "item.bs3d_gear.teng_kui.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":1.25,"id":"bs3d_gear:teng_kui.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":77,"minecraft:repairable":{"items":"minecraft:vine"},"minecraft:enchantable":{"value":15}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":600}' }
+  wearable {
+    title: "藤盔"
+    model: "bs3d_gear:teng_kui"
+    slots { layer: "armor_head" bone: "head" segment: "cap" }
+    slots { layer: "armor_head" bone: "head" segment: "side_l" }
+    slots { layer: "armor_head" bone: "head" segment: "side_r" }
+    asset { file: "models/TengKui.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:teng_shen"
+  description_translation_key: "item.bs3d_gear.teng_shen.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":3.5,"id":"bs3d_gear:teng_shen.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":112,"minecraft:repairable":{"items":"minecraft:vine"},"minecraft:enchantable":{"value":15}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":2400}' }
+  wearable {
+    title: "藤甲"
+    model: "bs3d_gear:teng_shen"
+    slots { layer: "armor_body" bone: "chest" segment: "chest" }
+    slots { layer: "armor_body" bone: "waist" segment: "waist" }
+    slots { layer: "armor_body" bone: "pelvis" segment: "skirt" }
+    slots { layer: "armor_body" bone: "chest" segment: "chest_l" }
+    slots { layer: "armor_body" bone: "pelvis" segment: "skirt_l" }
+    slots { layer: "armor_body" bone: "chest" segment: "chest_r" }
+    slots { layer: "armor_body" bone: "pelvis" segment: "skirt_r" }
+    asset { file: "models/TengShen.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:teng_bi"
+  description_translation_key: "item.bs3d_gear.teng_bi.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":2.25,"id":"bs3d_gear:teng_bi.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":91,"minecraft:repairable":{"items":"minecraft:vine"},"minecraft:enchantable":{"value":15}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":800}' }
+  wearable {
+    title: "藤护臂"
+    model: "bs3d_gear:teng_bi"
+    slots { layer: "armor_arms" bone: "l_upper_arm" segment: "upper_l" }
+    slots { layer: "armor_arms" bone: "l_forearm" segment: "lower_l" }
+    slots { layer: "armor_arms" bone: "r_upper_arm" segment: "upper_r" }
+    slots { layer: "armor_arms" bone: "r_forearm" segment: "lower_r" }
+    asset { file: "models/TengBi.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
+      open_animation: "" close_animation: "" }
+  }
+}
+items {
+  id: "bs3d_gear:teng_tui"
+  description_translation_key: "item.bs3d_gear.teng_tui.description"
+  creative_tab: "bs3d_gear:equipment"
+  optional_fields { id: "bs3d_gear:components" json: '{"minecraft:attribute_modifiers":[{"type":"minecraft:armor","amount":2.5,"id":"bs3d_gear:teng_tui.armor","operation":"add_value","slot":"armor"}],"minecraft:max_damage":105,"minecraft:repairable":{"items":"minecraft:vine"},"minecraft:enchantable":{"value":15}}' }
+  optional_fields { id: "bs3d_weights:weight" json: '{"grams":1500}' }
+  wearable {
+    title: "藤护腿"
+    model: "bs3d_gear:teng_tui"
+    slots { layer: "armor_legs" bone: "pelvis" segment: "band" }
+    slots { layer: "armor_legs" bone: "l_thigh" segment: "thigh_l" }
+    slots { layer: "armor_legs" bone: "l_shin" segment: "shin_l" }
+    slots { layer: "armor_legs" bone: "r_thigh" segment: "thigh_r" }
+    slots { layer: "armor_legs" bone: "r_shin" segment: "shin_r" }
+    asset { file: "models/TengTui.bbmodel" mode: MODEL_RENDER_MODE_RAW_SEGMENTS
       open_animation: "" close_animation: "" }
   }
 }

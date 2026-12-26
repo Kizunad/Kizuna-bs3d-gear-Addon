@@ -57,7 +57,7 @@ DESCRIPTIONS = {
     "war_legs": ("按铁护腿加铁靴子算防御；不能和原版护腿、靴子同穿",
                  "Defends like iron leggings and boots; cannot be worn with vanilla leggings or boots"),
     "war_cloak": ("披在背后，只是外观", "Worn on the back; appearance only"),
-    "war_suit": ("一件占满头、身、腿、脚和披风，按整套铁甲算防御；不能和原版盔甲同穿",
+    "war_suit": ("一件占头甲、身甲、腿甲、脚甲和披风位，按整套铁甲算防御；不能和原版盔甲同穿",
                  "One piece fills head, body, legs, feet and cloak; defends like a full iron set; "
                  "cannot be worn with vanilla armor"),
 }
@@ -74,7 +74,8 @@ IRON_ARMOR = {
 }
 IRON_ENCHANTABILITY = 9
 # 不随 Bong 导入、由本仓自写的文字（护甲说明、零件提示），和导入文字一起写进语言文件。
-EXTRA_LANG = ROOT / "scripts/armor_lang.json"
+EXTRA_LANG = (ROOT / "scripts/armor_lang.json", ROOT / "scripts/outfit_lang.json",
+              ROOT / "scripts/attire_lang.json", ROOT / "scripts/guide_lang.json")
 GHOST_SOURCE = ROOT / "model-source/ghost"
 # 鬼市盔甲：id → (模型文件名, 部位, 中文名, 英文名, 中文描述, 英文描述)。名字和描述待 Gemini 4 定稿。
 # 防御照原版同部位铁甲（IRON_ARMOR 同一取值规矩），只占一个部位的写 armor 槽组。
@@ -116,16 +117,19 @@ def war_components(item_id):
 
 # 鬼市盔甲照同部位的战甲取值；斗篷只是外观，没有组件。
 GHOST_IRON = {"head": "war_helm", "chest": "war_chest", "legs": "war_legs"}
+# 带血的旧货，护甲照旧，耐久约为同部位战甲的七成。
+GHOST_DURABILITY = {"head": 115, "chest": 170, "legs": 250}
 
 
 def ghost_components(item_id, slot):
-    """鬼市盔甲按同部位的铁甲取值（护甲、耐久、修补、附魔），修饰 id 换成本件自己的、后缀照旧。"""
+    """鬼市盔甲按同部位的铁甲取值（护甲、修补、附魔），耐久另有一表，修饰 id 换成本件自己的、后缀照旧。"""
     source = GHOST_IRON.get(slot)
     if source is None:
         return None
     components = war_components(source)
     for modifier in components["minecraft:attribute_modifiers"]:
         modifier["id"] = modifier["id"].replace(f"bs3d_gear:{source}.", f"bs3d_gear:{item_id}.")
+    components["minecraft:max_damage"] = GHOST_DURABILITY[slot]
     return components
 
 
@@ -306,9 +310,9 @@ def build_outputs():
     outputs[RESOURCE / "bs3d/gear/items.txtpb"] = "\n".join(catalog) + "\n"
     outputs[RESOURCE / "bs3d/gear/sources.json"] = json_text({"repository": "Kizunad/Bong", "commit": SOURCE_REF,
                                                             "models": sources, "ghost": ghost_sources})
-    extra = json.loads(EXTRA_LANG.read_text(encoding="utf-8"))
+    extra = [json.loads(path.read_text(encoding="utf-8")) for path in EXTRA_LANG]
     for locale, values in languages.items():
-        for key, value in extra[locale].items():
+        for key, value in (entry for part in extra for entry in part[locale].items()):
             if key in values:
                 raise ValueError(f"自写文字与导入文字重键：{key}")
             values[key] = value

@@ -33,6 +33,7 @@ public final class GearServer implements ModInitializer {
         GearArmor.configure(ArmorLimits.load(configDirectory));
         GearComponents.register();
         GearDamageArmor.register();
+        GearDressCommand.register();
         WearableEquipment.CHANGED.register(GearArmor::refresh);
         NpcEquipment.CHANGED.register(GearArmor::refresh);
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> GearArmor.refresh(handler.player));

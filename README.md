@@ -10,7 +10,7 @@ Minecraft 26.2 / Fabric / Java 25 的穿搭附属。物品、穿脱、层冲突�
 - 客户端还需 BS3D client、Inventory UI client/server、owo 及各自依赖；专用服务端需 BS3D server 和 Inventory UI server。Fabric API 两端必需。
 - Players Animation 必装（`fabric.mod.json` 的 `depends`）。穿搭按当前实体的 `EntityFrame` 跟随骨骼；该实体这一帧没有 PA 帧时使用原版 `ModelPart`。生产 JAR 不内嵌 PA。
 - 不与旧 `kpa_bs3d_swing` 同装，清单明确拒绝重复挂接。合并边界见 [迁移说明](docs/migration.md)。
-- 生存里在工作台用原版材料合成 16 件正式装备（六套成套护具暂时只在创造栏和 `/give` 里有），背包里第一次进了主材料时配方书解锁，见下文「合成配方」；也可在独立的 **Gear 装备** 创造栏取得。将手中或容器内装备拖到 BS3D 人物模型即可穿戴；右键模型打开“脱掉 XXX”列表，选择后取回合法原版主背包槽位。独立背包页、工作台和安装新版 Vanilla Addon 后的原版菜单共用交互，满背包等拒绝保留原物品。
+- 生存里在工作台用原版材料合成 16 件正式装备（成套护具不在这里合成：缝法和定打由 Kizuna Meridian Forge 提供，山贼拼凑甲两处都没有，只在创造栏和 `/give` 里有），背包里第一次进了主材料时配方书解锁，见下文「合成配方」；也可在独立的 **Gear 装备** 创造栏取得。将手中或容器内装备拖到 BS3D 人物模型即可穿戴；右键模型打开“脱掉 XXX”列表，选择后取回合法原版主背包槽位。独立背包页、工作台和安装新版 Vanilla Addon 后的原版菜单共用交互，满背包等拒绝保留原物品。
 
 | 物品 ID（`bs3d_gear:`） | 外观 / 层 |
 |---|---|
@@ -31,7 +31,7 @@ Minecraft 26.2 / Fabric / Java 25 的穿搭附属。物品、穿脱、层冲突�
 | `feng_tie_ma_bu_chen` | 缝铁麻布衬 / armor_body，胸与双上臂拆段；护甲数据样品，模型由 `scripts/make_armor_models.py` 生成 |
 | `tie_bi_jia` | 铁臂甲 / armor_arms，左右上臂、左右前臂四段（前臂段带手背护板）；模型由 `scripts/make_armor_models.py` 生成 |
 
-六套成套护具共 22 件，盔、身、臂、腿各占一层，可以混搭，都不占脚位：
+八套成套护具共 30 件，盔、身、臂、腿各占一层，可以混搭，都不占脚位：
 
 | 套 | 物品 ID（`bs3d_gear:`） |
 |---|---|
@@ -41,10 +41,10 @@ Minecraft 26.2 / Fabric / Java 25 的穿搭附属。物品、穿脱、层冲突�
 | 棉甲 | `mian_jia_kui`、`mian_jia_shen`、`mian_jia_bi`、`mian_jia_tui` |
 | 锁子甲 | `suo_zi_dou_mou` 兜鍪、`suo_zi_shan` 甲衫 |
 | 官兵札甲 | `zha_jia_kui`、`zha_jia_shen`、`zha_jia_bi`、`zha_jia_qun` |
+| 山文甲 | `shan_wen_kui`、`shan_wen_shen`、`shan_wen_bi`、`shan_wen_qun` |
+| 藤甲 | `teng_kui`、`teng_shen`、`teng_bi`、`teng_tui` |
 
-同部位的护甲和耐久按料分档：山贼拼凑 < 皮 < 棉甲 < 锁子甲 < 札甲。每件都不低于同部位的原版皮甲、不高于下界合金（原版没有臂甲，臂按胸甲的三分之二折）；札甲在铁和钻石之间，带 1 点韧性。长处是护得全：臂甲护上臂、前臂和手，原版四件护不到前臂和手。越护身越沉，山贼的比皮甲轻。数值、重量、修补材料都在 `scripts/make_armor_sets.py` 的 `ITEMS`、`MATERIALS` 里。
-
-暂停菜单里有一页「护具图鉴」（对话框 `data/bs3d_gear/dialog/armor_guide.json`，入口在 `minecraft:pause_screen_additions` 标签）：按套列出这 22 件，图标和说明直接用物品自己的。加新护具时，在 `body` 里添一条 `minecraft:item`；分套的标题写在 `scripts/armor_lang.json` 的 `guide.bs3d_gear.armor.*`。
+同部位的护甲和耐久按料分档：山贼拼凑 < 皮 < 棉甲 < 锁子甲 < 札甲 < 山文甲，藤甲和皮甲同档、更轻。每件都不低于同部位的原版皮甲、不高于下界合金（原版没有臂甲，臂按胸甲的三分之二折）；札甲在铁和钻石之间，带 1 点韧性，山文甲带 2 点。长处是护得全：臂甲护上臂、前臂和手，原版四件护不到前臂和手。越护身越沉，山贼的比皮甲轻。数值、重量、修补材料都在 `scripts/make_armor_sets.py` 的 `ITEMS`、`MATERIALS` 里。
 
 普通外观实际为 9 件。原挑选文档的“gear 11 件”包含已移交 BS3D 的枯藤腰带和未选骨灯挂杆；加 War 五个选定源模型后为 14 件；再加自制的缝铁麻布衬、铁臂甲，本仓共 16 件。WarChest 属于 War 套；WarSuit 保留所选组合模型，与其单件因相同占层互斥。
 
@@ -80,11 +80,13 @@ Minecraft 26.2 / Fabric / Java 25 的穿搭附属。物品、穿脱、层冲突�
 | `total_armor` | 24 | 全身护甲上限 |
 | `total_toughness` | 8 | 全身韧性上限 |
 
+行头一把尺：衣袍 3、裤 2、鞋 1、帽巾 1，护腕箭袖 2；数值写在 `model-source/outfits/outfits.json` 和 `model-source/attire/<组>/outfits.json`，没有护甲就不写耐久和修补，写了生成脚本会报错。
+
 带护甲的零件，物品提示里统一加一句「同部位叠多了白穿」的提醒（`tooltip.bs3d_gear.piece_cap`）。
 
-挨打时，身上有耐久的穿戴物照原版护甲的算法掉耐久（每 4 点伤害 1 点，至少 1 点，耐久附魔照算），碎了从层上卸下销毁，播碎裂声和碎屑。保护、火焰保护、爆炸保护、弹射物保护、摔落保护和荆棘把身上穿戴物也算进去；一件穿戴物覆盖几个部位也只算一次，附魔看它覆盖的部位里有没有对得上的槽（摔落保护只认脚）。经验修补只修原版装备槽里的东西，身上穿戴物要脱下来拿在手里才修得到。
+挨打时，身上有耐久的穿戴物照原版护甲的算法掉耐久（每 4 点伤害 1 点，至少 1 点，耐久附魔照算），碎了从层上卸下销毁，播碎裂声和碎屑。没有护甲的行头（玉佩、念珠、胡须、挂件、手持物、披风）是装饰，不带耐久，打不碎。保护、火焰保护、爆炸保护、弹射物保护、摔落保护和荆棘把身上穿戴物也算进去；一件穿戴物覆盖几个部位也只算一次，附魔看它覆盖的部位里有没有对得上的槽（摔落保护只认脚）。经验修补只修原版装备槽里的东西，身上穿戴物要脱下来拿在手里才修得到。
 
-战装四件的组件由 `scripts/import_bong_wear.py` 生成进 `items.txtpb`，护甲值与原来按铁甲算的一样（战盔 2、战甲 6、战裙与战靴 7、战装套装 15），耐久单件照同部位铁甲、跨几个甲层的照铁胸甲一倍半，铁锭修补。物品默认组件在启动时生成，旧存档里的战装没有存这几项，读出来就是新的默认值。
+战装四件的组件由 `scripts/import_bong_wear.py` 生成进 `items.txtpb`，护甲值与原来按铁甲算的一样（战盔 2、战甲 6、战裙与战靴 7、战装套装 15），耐久单件照同部位铁甲、跨几个甲层的照铁胸甲一倍半，铁锭修补。鬼市三件铁货护甲相同，是带血旧货，耐久约七成（115、170、250）。物品默认组件在启动时生成，旧存档里的战装没有存这几项，读出来就是新的默认值。
 
 ## 合成配方
 
@@ -170,3 +172,15 @@ Gear 穿搭、其余容器／腰带和原版盔甲缺少认可自重，暂沿用
 ## 模型穿脱交互验证
 
 `runClientTest` 增加 `-PgearModelEquipmentTest` 后验证独立创造栏、全部 Gear 与 BS3D 装备的模型拖入、右键卸装、重复点击、完整列表滚动、满背包拒绝、工作台嵌入输入，以及 Vanilla Addon 的 E 页、箱子页与创造库存页。Vanilla 仅作为客户端测试依赖，不进入 Gear 生产依赖。使用新的 `gearTestRun`，截图、`equipment-checks.txt` 和 `result.txt` 保存在同目录；原有骨骼渲染测试入口不变。所有 Gradle 调用外层须持有 `/tmp/kizuna-gradle.lock` 的阻塞 `flock`，拿锁后检查全机 wrapper 进程，调用使用 `--no-daemon`。
+
+## 图鉴
+
+暂停菜单里有三页：「护具图鉴」（`data/bs3d_gear/dialog/armor_guide.json`，手写，加新护具时在 `body` 里添一条）、「江湖行头图鉴」和「人物行头图鉴」（由 `scripts/make_guides.py` 按套生成）。图标、名字和说明直接用物品自己的；没有图标的件不列。套名写在 `scripts/guide_lang.json` 和 `scripts/armor_lang.json`。
+
+图鉴页是原版对话框。客户端把所有对话框正文按中文规矩折行（`DialogText`：标点不落行首，末行不少于三个字），正文后面垫原版选项列表的暗底；装了本附属，别的附属的图鉴页也一起生效。说明里「占某某位」的叫法照 BS3D 的穿戴层名（`WearableLayers.label`）。标题旁的黄色三角是原版自带的「这是自定义界面」提示。
+
+## 整身行头
+
+`GearDress.get(人物 ID).wear(生物)` 在服务端给用玩家身体模型的生物一次穿齐，有一件穿不上就恢复原样并抛异常。客户端自动把它自己的脸和这一身配套的皮肤合成一张。管理员指令：`/bs3d_gear dress spawn <人>` 放一个穿好的假人，`wear <生物> <人>` 给生物穿，`give <玩家> <人>` 把一身放进背包。
+
+游戏内实拍：客户端验收加 `-PgearAttireFilm`，帧写到运行目录的 `attire/`。

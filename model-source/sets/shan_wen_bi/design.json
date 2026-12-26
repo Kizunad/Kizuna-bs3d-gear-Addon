@@ -1,0 +1,33 @@
+{
+  "texture": [64, 32],
+  "segments": [
+    {"segment": "upper_l", "layer": "armor_arms", "bone": "l_upper_arm"},
+    {"segment": "lower_l", "layer": "armor_arms", "bone": "l_forearm"},
+    {"segment": "upper_r", "layer": "armor_arms", "bone": "r_upper_arm"},
+    {"segment": "lower_r", "layer": "armor_arms", "bone": "r_forearm"}
+  ],
+  "cubes": [
+    {"name": "sleeve", "segment": "upper_l", "from": [3.95, 18.5, -2.3], "to": [8.3, 24.6, 2.3], "faces": {"right": [15, 0, 5, 6], "left": [20, 0, 5, 6], "front": [8, 7, 4, 6], "back": [4, 7, 4, 6], "top": [23, 13, 4, 5], "bottom": [15, 13, 4, 5]}},
+    {"name": "guard", "segment": "upper_l", "from": [4.5, 19.2, -3.1], "to": [9.1, 23.4, 3.1], "origin": [4.5, 25, 0], "rotation": [0, 0, 5], "faces": {"right": [6, 18, 6, 4], "left": [0, 18, 6, 4], "front": [17, 18, 5, 4], "back": [12, 18, 5, 4], "top": [55, 0, 5, 6], "bottom": [35, 0, 5, 6]}},
+    {"name": "beast", "segment": "upper_l", "from": [4.3, 22.9, -3.3], "to": [9.3, 25.3, 3.3], "origin": [4.5, 25, 0], "rotation": [0, 0, 5], "faces": {"right": [35, 18, 7, 2], "left": [42, 18, 7, 2], "front": [49, 18, 5, 2], "back": [49, 18, 5, 2], "top": [10, 0, 5, 7], "bottom": [0, 0, 5, 7]}},
+    {"name": "beast_snout", "segment": "upper_l", "from": [8.9, 22.6, -1.4], "to": [10.0, 24.5, 1.4], "origin": [4.5, 25, 0], "rotation": [0, 0, 5], "faces": {"right": [54, 18, 3, 2], "left": [60, 18, 3, 2], "front": [63, 18, 1, 2], "back": [1, 22, 1, 2], "top": [34, 18, 1, 3], "bottom": [31, 18, 1, 3]}},
+    {"name": "cuff_flare", "segment": "upper_l", "from": [3.9, 17.9, -2.7], "to": [8.8, 19.0, 2.7], "faces": {"right": [23, 22, 5, 1], "left": [13, 22, 5, 1], "front": [33, 22, 5, 1], "back": [8, 22, 5, 1], "top": [27, 7, 5, 5], "bottom": [12, 7, 5, 5]}},
+    {"name": "bracer", "segment": "lower_l", "from": [3.95, 13.0, -2.45], "to": [8.45, 17.9, 2.45], "faces": {"right": [10, 13, 5, 5], "left": [5, 13, 5, 5], "front": [51, 13, 4, 5], "back": [43, 13, 4, 5], "top": [39, 13, 4, 5], "bottom": [31, 13, 4, 5]}},
+    {"name": "bracer_top", "segment": "lower_l", "from": [3.8, 16.85, -2.75], "to": [8.8, 17.95, 2.75], "faces": {"right": [2, 22, 6, 1], "left": [2, 22, 6, 1], "front": [5, 24, 5, 1], "back": [0, 24, 5, 1], "top": [45, 0, 5, 6], "bottom": [25, 0, 5, 6]}},
+    {"name": "bracer_low", "segment": "lower_l", "from": [3.85, 12.7, -2.7], "to": [8.75, 13.6, 2.7], "faces": {"right": [5, 24, 5, 1], "left": [10, 24, 5, 1], "front": [10, 24, 5, 1], "back": [10, 24, 5, 1], "top": [0, 13, 5, 5], "bottom": [42, 7, 5, 5]}},
+    {"name": "ridge", "segment": "lower_l", "from": [8.4, 13.5, -0.6], "to": [8.95, 17.0, 0.6], "faces": {"right": [28, 18, 1, 4], "left": [28, 18, 1, 4], "front": [27, 18, 1, 4], "back": [29, 18, 1, 4], "top": [16, 24, 1, 1], "bottom": [15, 24, 1, 1]}},
+    {"name": "strap", "segment": "lower_l", "from": [3.88, 14.9, -2.6], "to": [8.6, 15.6, 2.6], "faces": {"right": [58, 22, 5, 1], "left": [53, 22, 5, 1], "front": [58, 22, 5, 1], "back": [48, 22, 5, 1], "top": [57, 7, 5, 5], "bottom": [22, 7, 5, 5]}},
+    {"name": "hand_plate", "segment": "lower_l", "from": [7.9, 11.2, -1.6], "to": [8.6, 13.0, 1.6], "origin": [8.25, 12.1, 0.0], "rotation": [0, 0, 6], "faces": {"right": [57, 18, 3, 2], "left": [57, 18, 3, 2], "front": [0, 22, 1, 2], "back": [0, 22, 1, 2], "top": [33, 18, 1, 3], "bottom": [30, 18, 1, 3]}},
+    {"name": "sleeve", "segment": "upper_r", "from": [-8.3, 18.5, -2.3], "to": [-3.95, 24.6, 2.3], "faces": {"right": [15, 0, 5, 6], "left": [20, 0, 5, 6], "front": [0, 7, 4, 6], "back": [60, 0, 4, 6], "top": [27, 13, 4, 5], "bottom": [19, 13, 4, 5]}},
+    {"name": "guard", "segment": "upper_r", "from": [-9.1, 19.2, -3.1], "to": [-4.5, 23.4, 3.1], "origin": [-4.5, 25, 0], "rotation": [0, 0, -5], "faces": {"right": [6, 18, 6, 4], "left": [0, 18, 6, 4], "front": [22, 18, 5, 4], "back": [12, 18, 5, 4], "top": [55, 0, 5, 6], "bottom": [40, 0, 5, 6]}},
+    {"name": "beast", "segment": "upper_r", "from": [-9.3, 22.9, -3.3], "to": [-4.3, 25.3, 3.3], "origin": [-4.5, 25, 0], "rotation": [0, 0, -5], "faces": {"right": [35, 18, 7, 2], "left": [42, 18, 7, 2], "front": [49, 18, 5, 2], "back": [49, 18, 5, 2], "top": [10, 0, 5, 7], "bottom": [5, 0, 5, 7]}},
+    {"name": "beast_snout", "segment": "upper_r", "from": [-10.0, 22.6, -1.4], "to": [-8.9, 24.5, 1.4], "origin": [-4.5, 25, 0], "rotation": [0, 0, -5], "faces": {"right": [54, 18, 3, 2], "left": [60, 18, 3, 2], "front": [63, 18, 1, 2], "back": [1, 22, 1, 2], "top": [34, 18, 1, 3], "bottom": [32, 18, 1, 3]}},
+    {"name": "cuff_flare", "segment": "upper_r", "from": [-8.8, 17.9, -2.7], "to": [-3.9, 19.0, 2.7], "faces": {"right": [23, 22, 5, 1], "left": [13, 22, 5, 1], "front": [18, 22, 5, 1], "back": [28, 22, 5, 1], "top": [47, 7, 5, 5], "bottom": [17, 7, 5, 5]}},
+    {"name": "bracer", "segment": "lower_r", "from": [-8.45, 13.0, -2.45], "to": [-3.95, 17.9, 2.45], "faces": {"right": [10, 13, 5, 5], "left": [5, 13, 5, 5], "front": [55, 13, 4, 5], "back": [47, 13, 4, 5], "top": [35, 13, 4, 5], "bottom": [31, 13, 4, 5]}},
+    {"name": "bracer_top", "segment": "lower_r", "from": [-8.8, 16.85, -2.75], "to": [-3.8, 17.95, 2.75], "faces": {"right": [2, 22, 6, 1], "left": [2, 22, 6, 1], "front": [5, 24, 5, 1], "back": [0, 24, 5, 1], "top": [50, 0, 5, 6], "bottom": [30, 0, 5, 6]}},
+    {"name": "bracer_low", "segment": "lower_r", "from": [-8.75, 12.7, -2.7], "to": [-3.85, 13.6, 2.7], "faces": {"right": [5, 24, 5, 1], "left": [10, 24, 5, 1], "front": [10, 24, 5, 1], "back": [10, 24, 5, 1], "top": [0, 13, 5, 5], "bottom": [37, 7, 5, 5]}},
+    {"name": "ridge", "segment": "lower_r", "from": [-8.95, 13.5, -0.6], "to": [-8.4, 17.0, 0.6], "faces": {"right": [28, 18, 1, 4], "left": [28, 18, 1, 4], "front": [28, 18, 1, 4], "back": [29, 18, 1, 4], "top": [16, 24, 1, 1], "bottom": [15, 24, 1, 1]}},
+    {"name": "strap", "segment": "lower_r", "from": [-8.6, 14.9, -2.6], "to": [-3.88, 15.6, 2.6], "faces": {"right": [58, 22, 5, 1], "left": [53, 22, 5, 1], "front": [43, 22, 5, 1], "back": [38, 22, 5, 1], "top": [52, 7, 5, 5], "bottom": [32, 7, 5, 5]}},
+    {"name": "hand_plate", "segment": "lower_r", "from": [-8.6, 11.2, -1.6], "to": [-7.9, 13.0, 1.6], "origin": [-8.25, 12.1, 0.0], "rotation": [0, 0, -6], "faces": {"right": [57, 18, 3, 2], "left": [57, 18, 3, 2], "front": [0, 22, 1, 2], "back": [0, 22, 1, 2], "top": [33, 18, 1, 3], "bottom": [30, 18, 1, 3]}}
+  ]
+}

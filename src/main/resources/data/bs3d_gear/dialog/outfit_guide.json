@@ -1,0 +1,1379 @@
+{
+  "type": "minecraft:notice",
+  "title": {
+    "translate": "guide.bs3d_gear.outfit.title"
+  },
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.rain"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:dou_li"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.dou_li",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.dou_li.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:wei_mao"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.wei_mao",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.wei_mao.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:suo_yi"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.suo_yi",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.suo_yi.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:cao_xie"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.cao_xie",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.cao_xie.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:hei_qi_dou_li"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.hei_qi_dou_li",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.hei_qi_dou_li.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:you_zhi_pi_feng"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.you_zhi_pi_feng",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.you_zhi_pi_feng.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:yu_lou"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.yu_lou",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.yu_lou.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.fighter"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:jin_zhuang_shang"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.jin_zhuang_shang",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.jin_zhuang_shang.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:jin_zhuang_ku"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.jin_zhuang_ku",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.jin_zhuang_ku.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:yao_dai"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.yao_dai",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.yao_dai.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:pi_xue"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.pi_xue",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.pi_xue.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:xuan_duan_gua"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.xuan_duan_gua",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.xuan_duan_gua.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:lian_gong_gua"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.lian_gong_gua",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.lian_gong_gua.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:shui_nang"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.shui_nang",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.shui_nang.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.daoist"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:dao_pao"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.dao_pao",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.dao_pao.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:dao_guan"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.dao_guan",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.dao_guan.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:fu_chen"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.fu_chen",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.fu_chen.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:fa_yi"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.fa_yi",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.fa_yi.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:hun_yuan_jin"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.hun_yuan_jin",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.hun_yuan_jin.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:tao_jian_sui"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.tao_jian_sui",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.tao_jian_sui.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.monk"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:seng_yi"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.seng_yi",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.seng_yi.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:nian_zhu"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.nian_zhu",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.nian_zhu.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:seng_xie"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.seng_xie",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.seng_xie.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:hui_bu_zhi_duo"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.hui_bu_zhi_duo",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.hui_bu_zhi_duo.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:seng_mao"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.seng_mao",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.seng_mao.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bu_da_lian"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bu_da_lian",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bu_da_lian.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.scholar"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:chang_shan"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.chang_shan",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.chang_shan.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:fang_jin"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.fang_jin",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.fang_jin.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:zhe_shan"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.zhe_shan",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.zhe_shan.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:qing_jin"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.qing_jin",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.qing_jin.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:dong_po_jin"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.dong_po_jin",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.dong_po_jin.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bi_dai"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bi_dai",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bi_dai.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.cloaks"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:pi_feng_xuan"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.pi_feng_xuan",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.pi_feng_xuan.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:pi_feng_zhu"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.pi_feng_zhu",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.pi_feng_zhu.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:pi_feng_cang"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.pi_feng_cang",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.pi_feng_cang.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:meng_mian_jin"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.meng_mian_jin",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.meng_mian_jin.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:mo_e"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.mo_e",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.mo_e.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:hu_e"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.hu_e",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.hu_e.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bai_hu_pi_feng"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bai_hu_pi_feng",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bai_hu_pi_feng.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:mu_mian_ju"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.mu_mian_ju",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.mu_mian_ju.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:lang_tou_kou"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.lang_tou_kou",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.lang_tou_kou.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.ruqun"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ru_qun"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ru_qun",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ru_qun.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:pi_bo"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.pi_bo",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.pi_bo.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:xiu_xie"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.xiu_xie",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.xiu_xie.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:fa_zan"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.fa_zan",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.fa_zan.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:yue_bai_qun"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.yue_bai_qun",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.yue_bai_qun.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:zhai_xiu_qi_zhuang"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.zhai_xiu_qi_zhuang",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.zhai_xiu_qi_zhuang.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:xiang_nang"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.xiang_nang",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.xiang_nang.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.beggar"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:po_zhan_mao"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.po_zhan_mao",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.po_zhan_mao.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:bai_na_yi"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.bai_na_yi",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.bai_na_yi.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:cao_sheng_dai"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.cao_sheng_dai",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.cao_sheng_dai.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:lou_zhi_xie"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.lou_zhi_xie",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.lou_zhi_xie.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:ma_dai_yi"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.ma_dai_yi",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.ma_dai_yi.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:po_cao_mao"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.po_cao_mao",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.po_cao_mao.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:da_gou_bang"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.da_gou_bang",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.da_gou_bang.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.hunter"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:lie_hu_mao"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.lie_hu_mao",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.lie_hu_mao.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:lie_hu_ao"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.lie_hu_ao",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.lie_hu_ao.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:lie_hu_jian_xiu"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.lie_hu_jian_xiu",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.lie_hu_jian_xiu.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:shou_pi_xue"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.shou_pi_xue",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.shou_pi_xue.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:hui_lang_ao"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.hui_lang_ao",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.hui_lang_ao.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:hu_xi_pi_ku"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.hu_xi_pi_ku",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.hu_xi_pi_ku.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:shou_ya_lian"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.shou_ya_lian",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.shou_ya_lian.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:plain_message",
+      "contents": {
+        "translate": "guide.bs3d_gear.set.merchant"
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:gua_pi_mao"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.gua_pi_mao",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.gua_pi_mao.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:chou_shan"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.chou_shan",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.chou_shan.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:yu_pei"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.yu_pei",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.yu_pei.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:yun_tou_lv"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.yun_tou_lv",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.yun_tou_lv.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:mo_lv_chou_shan"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.mo_lv_chou_shan",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.mo_lv_chou_shan.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:yuan_wai_mao"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.yuan_wai_mao",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.yuan_wai_mao.description"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "minecraft:item",
+      "item": {
+        "id": "bs3d_gear:suan_pan"
+      },
+      "description": {
+        "contents": {
+          "translate": "item.bs3d_gear.suan_pan",
+          "extra": [
+            {
+              "text": "\n"
+            },
+            {
+              "translate": "item.bs3d_gear.suan_pan.description"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "texture": [64, 32],
+  "segments": [
+    {"segment": "upper_l", "layer": "armor_arms", "bone": "l_upper_arm"},
+    {"segment": "lower_l", "layer": "armor_arms", "bone": "l_forearm"},
+    {"segment": "upper_r", "layer": "armor_arms", "bone": "r_upper_arm"},
+    {"segment": "lower_r", "layer": "armor_arms", "bone": "r_forearm"}
+  ],
+  "cubes": [
+    {"name": "cap", "segment": "upper_l", "from": [4.1, 22.4, -2.8], "to": [8.9, 24.95, 2.8], "origin": [4.5, 25, 0], "rotation": [0, 0, 4], "faces": {"right": [58, 11, 6, 3], "left": [0, 16, 6, 3], "front": [6, 16, 5, 3], "back": [16, 16, 5, 3], "top": [30, 0, 5, 6], "bottom": [15, 0, 5, 6]}},
+    {"name": "cap_rim", "segment": "upper_l", "from": [4.0, 21.5, -3.05], "to": [9.2, 22.6, 3.05], "origin": [4.5, 25, 0], "rotation": [0, 0, 4], "faces": {"right": [26, 16, 6, 1], "left": [32, 16, 6, 1], "front": [15, 20, 5, 1], "back": [5, 20, 5, 1], "top": [25, 0, 5, 6], "bottom": [5, 0, 5, 6]}},
+    {"name": "tie", "segment": "upper_l", "from": [3.9, 20.2, -2.3], "to": [8.3, 20.9, 2.3], "faces": {"right": [30, 20, 5, 1], "left": [40, 20, 5, 1], "front": [55, 20, 4, 1], "back": [59, 20, 4, 1], "top": [26, 11, 4, 5], "bottom": [10, 11, 4, 5]}},
+    {"name": "tie_knot", "segment": "upper_l", "from": [8.2, 20.0, -0.5], "to": [8.7, 21.1, 0.5], "faces": {"right": [11, 21, 1, 1], "left": [11, 21, 1, 1], "front": [11, 21, 1, 1], "back": [10, 21, 1, 1], "top": [12, 21, 1, 1], "bottom": [8, 21, 1, 1]}},
+    {"name": "tube", "segment": "lower_l", "from": [3.95, 13.2, -2.45], "to": [8.45, 17.8, 2.45], "faces": {"right": [5, 11, 5, 5], "left": [0, 11, 5, 5], "front": [42, 11, 4, 5], "back": [38, 11, 4, 5], "top": [50, 11, 4, 5], "bottom": [14, 11, 4, 5]}},
+    {"name": "tube_top", "segment": "lower_l", "from": [3.85, 17.3, -2.7], "to": [8.75, 18.2, 2.7], "faces": {"right": [25, 20, 5, 1], "left": [5, 19, 5, 1], "front": [0, 19, 5, 1], "back": [58, 16, 5, 1], "top": [45, 6, 5, 5], "bottom": [40, 0, 5, 5]}},
+    {"name": "tube_low", "segment": "lower_l", "from": [3.85, 12.8, -2.7], "to": [8.75, 13.6, 2.7], "faces": {"right": [30, 19, 5, 1], "left": [20, 19, 5, 1], "front": [38, 16, 5, 1], "back": [15, 19, 5, 1], "top": [25, 6, 5, 5], "bottom": [45, 0, 5, 5]}},
+    {"name": "cord_a", "segment": "lower_l", "from": [3.88, 14.4, -2.62], "to": [8.6, 14.9, 2.62], "faces": {"right": [35, 20, 5, 1], "left": [55, 19, 5, 1], "front": [45, 19, 5, 1], "back": [50, 19, 5, 1], "top": [55, 6, 5, 5], "bottom": [50, 0, 5, 5]}},
+    {"name": "cord_b", "segment": "lower_l", "from": [3.88, 16.0, -2.62], "to": [8.6, 16.5, 2.62], "faces": {"right": [35, 19, 5, 1], "left": [40, 19, 5, 1], "front": [45, 20, 5, 1], "back": [48, 16, 5, 1], "top": [30, 6, 5, 5], "bottom": [5, 6, 5, 5]}},
+    {"name": "cap", "segment": "upper_r", "from": [-8.9, 22.4, -2.8], "to": [-4.1, 24.95, 2.8], "origin": [-4.5, 25, 0], "rotation": [0, 0, -4], "faces": {"right": [58, 11, 6, 3], "left": [0, 16, 6, 3], "front": [11, 16, 5, 3], "back": [21, 16, 5, 3], "top": [35, 0, 5, 6], "bottom": [10, 0, 5, 6]}},
+    {"name": "cap_rim", "segment": "upper_r", "from": [-9.2, 21.5, -3.05], "to": [-4.0, 22.6, 3.05], "origin": [-4.5, 25, 0], "rotation": [0, 0, -4], "faces": {"right": [26, 16, 6, 1], "left": [32, 16, 6, 1], "front": [25, 19, 5, 1], "back": [0, 19, 5, 1], "top": [20, 0, 5, 6], "bottom": [0, 0, 5, 6]}},
+    {"name": "tie", "segment": "upper_r", "from": [-8.3, 20.2, -2.3], "to": [-3.9, 20.9, 2.3], "faces": {"right": [30, 20, 5, 1], "left": [40, 20, 5, 1], "front": [4, 21, 4, 1], "back": [0, 21, 4, 1], "top": [30, 11, 4, 5], "bottom": [18, 11, 4, 5]}},
+    {"name": "tie_knot", "segment": "upper_r", "from": [-8.7, 20.0, -0.5], "to": [-8.2, 21.1, 0.5], "faces": {"right": [11, 21, 1, 1], "left": [11, 21, 1, 1], "front": [11, 21, 1, 1], "back": [10, 21, 1, 1], "top": [12, 21, 1, 1], "bottom": [9, 21, 1, 1]}},
+    {"name": "tube", "segment": "lower_r", "from": [-8.45, 13.2, -2.45], "to": [-3.95, 17.8, 2.45], "faces": {"right": [5, 11, 5, 5], "left": [0, 11, 5, 5], "front": [46, 11, 4, 5], "back": [34, 11, 4, 5], "top": [54, 11, 4, 5], "bottom": [22, 11, 4, 5]}},
+    {"name": "tube_top", "segment": "lower_r", "from": [-8.75, 17.3, -2.7], "to": [-3.85, 18.2, 2.7], "faces": {"right": [25, 20, 5, 1], "left": [5, 19, 5, 1], "front": [10, 20, 5, 1], "back": [43, 16, 5, 1], "top": [20, 6, 5, 5], "bottom": [10, 6, 5, 5]}},
+    {"name": "tube_low", "segment": "lower_r", "from": [-8.75, 12.8, -2.7], "to": [-3.85, 13.6, 2.7], "faces": {"right": [30, 19, 5, 1], "left": [20, 19, 5, 1], "front": [10, 19, 5, 1], "back": [20, 20, 5, 1], "top": [50, 6, 5, 5], "bottom": [55, 0, 5, 5]}},
+    {"name": "cord_a", "segment": "lower_r", "from": [-8.6, 14.4, -2.62], "to": [-3.88, 14.9, 2.62], "faces": {"right": [35, 20, 5, 1], "left": [55, 19, 5, 1], "front": [53, 16, 5, 1], "back": [50, 20, 5, 1], "top": [35, 6, 5, 5], "bottom": [15, 6, 5, 5]}},
+    {"name": "cord_b", "segment": "lower_r", "from": [-8.6, 16.0, -2.62], "to": [-3.88, 16.5, 2.62], "faces": {"right": [35, 19, 5, 1], "left": [40, 19, 5, 1], "front": [0, 20, 5, 1], "back": [45, 19, 5, 1], "top": [40, 6, 5, 5], "bottom": [0, 6, 5, 5]}}
+  ]
+}

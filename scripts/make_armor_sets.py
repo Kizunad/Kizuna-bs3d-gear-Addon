@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""生成六套成套护具（镖师、山贼、皮甲、棉甲、锁子甲、札甲，共 22 件）的 bbmodel、穿戴清单、物品模型和附魔标签。
+"""生成八套成套护具（镖师、山贼、皮甲、棉甲、锁子甲、札甲、山文甲、藤甲，共 30 件）的 bbmodel、穿戴清单、物品模型和附魔标签。
 
 每件的几何和贴图在 model-source/sets/<id>/：design.json 写模型空间绝对像素（脚底 y=0，人面朝 −z，人物左手边 +x，
 和 rig.json 一致；臂骨也是 −z 朝前）和每面的贴图矩形，texture.png 一格对一像素。名字和说明写在 scripts/armor_lang.json。
@@ -30,10 +30,13 @@ MATERIALS = {
     "brigandine": (15, 12, 0, "minecraft:iron_ingot"),
     "mail": (17, 12, 0, "minecraft:iron_ingot"),
     "lamellar": (24, 9, 1, "minecraft:iron_ingot"),
+    "shanwen": (28, 10, 2, "minecraft:iron_ingot"),
+    "rattan": (7, 15, 0, "minecraft:vine"),
 }
 # id → (模型文件名, 料, 部位, 护甲, 克重[, 修补材料])。护甲和原版同一把尺子，每件不低于同部位的皮甲、不高于下界合金：
 # 头 1–3、身 3–8、腿 2–6；原版没有臂甲，臂按身甲的三分之二折（铁臂甲 4 比铁胸甲 6），2–5⅓。
-# 镖师、山贼、皮在皮甲到锁链之间，棉甲在锁链到铁之间，锁子甲约等于铁，札甲在铁到钻石之间。
+# 镖师、山贼、皮在皮甲到锁链之间，棉甲在锁链到铁之间，锁子甲约等于铁，札甲、山文甲在铁到钻石之间，
+# 山文甲最硬，韧性到钻石为止；藤甲和皮甲同档，只是更轻。
 # 披肩是披风位的零件，叠在身甲上面，单独一件够不到皮胸甲。
 ITEMS = {
     "biao_mao": ("BiaoMao", "cloth", "head", 1, 300),
@@ -58,6 +61,14 @@ ITEMS = {
     "zha_jia_shen": ("ZhaJiaShen", "lamellar", "body", 7, 9500),
     "zha_jia_bi": ("ZhaJiaBi", "lamellar", "arms", 4.5, 3800),
     "zha_jia_qun": ("ZhaJiaQun", "lamellar", "legs", 5.5, 6000),
+    "shan_wen_kui": ("ShanWenKui", "shanwen", "head", 2.75, 2900),
+    "shan_wen_shen": ("ShanWenShen", "shanwen", "body", 7.5, 11500),
+    "shan_wen_bi": ("ShanWenBi", "shanwen", "arms", 5, 4500),
+    "shan_wen_qun": ("ShanWenQun", "shanwen", "legs", 5.75, 7200),
+    "teng_kui": ("TengKui", "rattan", "head", 1.25, 600),
+    "teng_shen": ("TengShen", "rattan", "body", 3.5, 2400),
+    "teng_bi": ("TengBi", "rattan", "arms", 2.25, 800),
+    "teng_tui": ("TengTui", "rattan", "legs", 2.5, 1500),
 }
 LAYERS = {"head": "armor_head", "body": "armor_body", "arms": "armor_arms", "legs": "armor_legs", "cape": "cape"}
 # 附魔台和铁砧按标签挑物品；臂甲照铁臂甲归胸甲。披肩是零件，和身甲、臂甲同穿，不再给附魔，只算耐久附魔。
@@ -124,7 +135,7 @@ def catalog_entry(item_id, title, file, segments, component, grams):
 
 
 def tag_outputs():
-    """附魔标签里别的物品是手写的，留着原样，只把本脚本的条目补在后面。"""
+    """附魔标签里别的物品是手写的，留着原样，已有的不挪位置，只把本脚本缺的补在后面。"""
     wanted = {"durability": list(ITEMS)}
     for item_id, (_, _, part, *_rest) in ITEMS.items():
         if part in TAGS:
@@ -133,15 +144,15 @@ def tag_outputs():
     for tag, ids in wanted.items():
         path = RESOURCE / f"data/minecraft/tags/item/enchantable/{tag}.json"
         ids = [f"bs3d_gear:{item_id}" for item_id in ids]
-        kept = [value for value in json.loads(path.read_text(encoding="utf-8"))["values"] if value not in ids]
-        outputs[path] = import_bong_wear.json_text({"values": kept + ids})
+        values = json.loads(path.read_text(encoding="utf-8"))["values"]
+        outputs[path] = import_bong_wear.json_text({"values": values + [value for value in ids if value not in values]})
     return outputs
 
 
 def build_outputs():
     outputs = tag_outputs()
     titles = json.loads((ROOT / "scripts/armor_lang.json").read_text(encoding="utf-8"))["zh_cn"]
-    catalog = ["# 六套成套护具，由 scripts/make_armor_sets.py 生成，不要手改。防御、耐久、修补、附魔登记在 bs3d_gear:components，",
+    catalog = ["# 八套成套护具，由 scripts/make_armor_sets.py 生成，不要手改。防御、耐久、修补、附魔登记在 bs3d_gear:components，",
                "# 重量登记在 bs3d_weights:weight（克）。", "version: 1"]
     for item_id, (file, material, part, armor, grams, *repair) in ITEMS.items():
         folder = SOURCE / item_id

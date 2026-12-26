@@ -24,7 +24,7 @@ public final class GearWeightGameTest {
     private static final int REFRESH_TICKS = 6;
     private static final int TEST_TIMEOUT = 240;
     // 每件穿一次、脱一次，各等一轮刷新；件数多了要按件数给够。
-    private static final int WEARABLES_TIMEOUT = 900;
+    private static final int WEARABLES_TIMEOUT = 6000;
     private static final long POUCH_GRAMS = 300;
     private static final long COIN_BOX_GRAMS = 800;
     private static final long MOISTURE_GUARD_GRAMS = 100;
@@ -96,6 +96,12 @@ public final class GearWeightGameTest {
         }
         if (GearSets.contains(id)) {
             return GearSets.piece(id).grams();
+        }
+        if (GearOutfits.contains(id)) {
+            return GearOutfits.piece(id).grams();
+        }
+        if (GearAttire.contains(id)) {
+            return GearAttire.piece(id).grams();
         }
         return WeightRules.DEFAULT_UNIT_GRAMS;
     }

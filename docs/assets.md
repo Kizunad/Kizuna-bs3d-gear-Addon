@@ -21,4 +21,12 @@
 
 ## 成套护具
 
-`model-source/sets/` 的 22 件是自制：几何按原版人形的尺寸手写，贴图按格上色，颜色压旧，颗粒的明暗起伏参照原版羊毛、皮革和铁块。图标 `textures/item/<id>_icon.png` 是照各自模型画的 32×32 小图。
+`model-source/sets/` 的 30 件是自制：几何按原版人形的尺寸手写，贴图按格上色，颜色压旧，颗粒的明暗起伏参照原版羊毛、皮革和铁块。图标 `textures/item/<id>_icon.png` 是照各自模型画的 32×32 小图。
+
+## 江湖行头
+
+`model-source/outfits/` 的 69 件是自制：几何按原版人形的尺寸手写，贴图按格上色，颗粒的明暗取自原版羊毛、皮革、木板和草捆。图标 `textures/item/<id>_icon.png` 是照各自模型画的 32×32 小图。由 `scripts/make_outfits.py` 生成 `.bbmodel`、`bs3d/gear/outfits.txtpb` 和物品模型。
+
+## 人物行头和头身外观
+
+`model-source/attire/<组>/` 每组一包，都是自制，由 `scripts/make_attire.py` 校验并生成模型、`bs3d/gear/attire.txtpb`、语言文件和「人 → 一身」表 `bs3d/gear/dress.json`；包的格式写在脚本开头。人物皮肤放 `textures/entity/dress/<人>.png`。会晃的部件套在 `sway_*` 组里，目前静止。
