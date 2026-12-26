@@ -12,6 +12,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantedItemInUse;
@@ -32,39 +33,39 @@ public final class GearCombat {
 
     private GearCombat() {}
 
-    public static void hurtArmor(ServerPlayer player, DamageSource source, float damage) {
+    public static void hurtArmor(LivingEntity wearer, DamageSource source, float damage) {
         // 照原版护甲：免疫该伤害类型或不掉耐久的物品跳过；碎了的从层上卸下销毁。
-        if (damage <= 0) {
+        if (damage <= 0 || !(wearer.level() instanceof ServerLevel level)) {
             return;
         }
         int durability = (int) Math.max(1.0F, damage / DAMAGE_PER_DURABILITY);
         Map<String, ItemStack> changed = new HashMap<>();
-        for (var worn : WornGear.read(player)) {
+        for (var worn : WornGear.read(wearer)) {
             var stack = worn.stack();
             if (!stack.isDamageableItem() || !stack.canBeHurtBy(source)) {
                 continue;
             }
             var before = stack.copy();
             var breakSound = stack.get(DataComponents.BREAK_SOUND);
-            stack.hurtAndBreak(durability, player.level(), player, item -> broken(player, item, breakSound));
+            stack.hurtAndBreak(durability, level, wearer instanceof ServerPlayer player ? player : null, item -> broken(level, wearer, item, breakSound));
             if (!ItemStack.matches(before, stack)) {
                 changed.put(worn.id(), stack);
             }
         }
-        WornGear.write(player, changed);
+        WornGear.write(wearer, changed);
     }
 
-    public static float damageProtection(ServerLevel level, ServerPlayer player, DamageSource source) {
+    public static float damageProtection(ServerLevel level, LivingEntity wearer, DamageSource source) {
         var protection = new MutableFloat();
-        for (var worn : WornGear.read(player)) {
+        for (var worn : WornGear.read(wearer)) {
             var stack = worn.stack();
             forEachEnchantment(worn, (enchantment, enchantmentLevel, slot) -> enchantment.value()
-                    .modifyDamageProtection(level, enchantmentLevel, stack, player, source, protection));
+                    .modifyDamageProtection(level, enchantmentLevel, stack, wearer, source, protection));
         }
         return protection.floatValue();
     }
 
-    public static void postAttack(ServerLevel level, ServerPlayer victim, DamageSource source) {
+    public static void postAttack(ServerLevel level, LivingEntity victim, DamageSource source) {
         // 荆棘这类受击后效果会磨自己的耐久，效果跑完后把变动写回身上。
         Map<String, ItemStack> changed = new HashMap<>();
         for (var worn : WornGear.read(victim)) {
@@ -72,7 +73,7 @@ public final class GearCombat {
             var before = stack.copy();
             var breakSound = stack.get(DataComponents.BREAK_SOUND);
             forEachEnchantment(worn, (enchantment, enchantmentLevel, slot) -> {
-                var inUse = new EnchantedItemInUse(stack, slot, victim, item -> broken(victim, item, breakSound));
+                var inUse = new EnchantedItemInUse(stack, slot, victim, item -> broken(level, victim, item, breakSound));
                 enchantment.value().doPostAttack(level, enchantmentLevel, inUse, EnchantmentTarget.VICTIM,
                         victim, source);
             });
@@ -96,17 +97,18 @@ public final class GearCombat {
         }
     }
 
-    private static void broken(ServerPlayer player, Item item, Holder<SoundEvent> breakSound) {
+    private static void broken(ServerLevel level, LivingEntity wearer, Item item, Holder<SoundEvent> breakSound) {
         // 原版护甲碎裂由客户端按装备槽播放；穿戴物不在槽里，改由服务端广播同样的声音和碎屑。
-        var level = player.level();
-        if (breakSound != null && !player.isSilent()) {
-            float pitch = BREAK_PITCH + player.getRandom().nextFloat() * BREAK_PITCH_SPREAD;
-            level.playSound(null /* except */, player.getX(), player.getY(), player.getZ(),
-                    breakSound.value(), player.getSoundSource(), BREAK_VOLUME, pitch);
+        if (breakSound != null && !wearer.isSilent()) {
+            float pitch = BREAK_PITCH + wearer.getRandom().nextFloat() * BREAK_PITCH_SPREAD;
+            level.playSound(null /* except */, wearer.getX(), wearer.getY(), wearer.getZ(),
+                    breakSound.value(), wearer.getSoundSource(), BREAK_VOLUME, pitch);
         }
-        level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, item), player.getX(), player.getEyeY(),
-                player.getZ(), BREAK_PARTICLES, PARTICLE_SPREAD, PARTICLE_SPREAD, PARTICLE_SPREAD, PARTICLE_SPEED);
-        player.awardStat(Stats.ITEM_BROKEN.get(item));
+        level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, item), wearer.getX(), wearer.getEyeY(),
+                wearer.getZ(), BREAK_PARTICLES, PARTICLE_SPREAD, PARTICLE_SPREAD, PARTICLE_SPREAD, PARTICLE_SPEED);
+        if (wearer instanceof ServerPlayer player) {
+            player.awardStat(Stats.ITEM_BROKEN.get(item));
+        }
     }
 
     @FunctionalInterface

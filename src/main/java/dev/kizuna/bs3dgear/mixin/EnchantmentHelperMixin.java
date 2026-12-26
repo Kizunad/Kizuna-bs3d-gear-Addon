@@ -2,7 +2,6 @@ package dev.kizuna.bs3dgear.mixin;
 
 import dev.kizuna.bs3dgear.server.armor.GearCombat;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,8 +21,8 @@ abstract class EnchantmentHelperMixin {
     @Inject(method = "getDamageProtection", at = @At("RETURN"), cancellable = true)
     private static void gear$wornProtection(ServerLevel level, LivingEntity entity, DamageSource source,
                                             CallbackInfoReturnable<Float> callback) {
-        if (entity instanceof ServerPlayer player) {
-            float worn = GearCombat.damageProtection(level, player, source);
+        float worn = GearCombat.damageProtection(level, entity, source);
+        if (worn != 0) {
             callback.setReturnValue(callback.getReturnValueF() + worn);
         }
     }
@@ -32,8 +31,8 @@ abstract class EnchantmentHelperMixin {
     private static void gear$wornPostAttack(ServerLevel level, Entity victim, DamageSource source,
                                             ItemStack weapon, Consumer<Item> onBreak,
                                             CallbackInfo callback) {
-        if (victim instanceof ServerPlayer player) {
-            GearCombat.postAttack(level, player, source);
+        if (victim instanceof LivingEntity living) {
+            GearCombat.postAttack(level, living, source);
         }
     }
 }

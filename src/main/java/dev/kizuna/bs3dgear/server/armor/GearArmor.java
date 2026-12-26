@@ -15,7 +15,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -80,17 +80,17 @@ public final class GearArmor {
         return limits;
     }
 
-    public static void refresh(ServerPlayer player) {
+    public static void refresh(LivingEntity wearer) {
         // 修饰为非持久化值：穿脱、加载和换实体后都从实际库存重算，固定 ID 保证重复通知幂等。
-        var totals = totals(WornGear.read(player), limits);
-        update(player, Attributes.ARMOR, ARMOR_ID, totals.armor());
-        update(player, Attributes.ARMOR_TOUGHNESS, TOUGHNESS_ID, totals.toughness());
-        update(player, Attributes.KNOCKBACK_RESISTANCE, KNOCKBACK_ID, totals.knockback());
+        var totals = totals(WornGear.read(wearer), limits);
+        update(wearer, Attributes.ARMOR, ARMOR_ID, totals.armor());
+        update(wearer, Attributes.ARMOR_TOUGHNESS, TOUGHNESS_ID, totals.toughness());
+        update(wearer, Attributes.KNOCKBACK_RESISTANCE, KNOCKBACK_ID, totals.knockback());
     }
 
     /** 身上每个部位的读数，给伤害结算和界面用；没有穿戴物的部位不在表里。 */
-    public static Map<ArmorPart, PartArmor> parts(ServerPlayer player) {
-        return parts(WornGear.read(player), limits);
+    public static Map<ArmorPart, PartArmor> parts(LivingEntity wearer) {
+        return parts(WornGear.read(wearer), limits);
     }
 
     /**
@@ -113,8 +113,8 @@ public final class GearArmor {
      * 臂和颈挨打时按那一段读：上臂读臂甲加肩零件，前臂和手读臂甲加腕零件，颈只读颈零件（颈零件归身，
      * 上限按身）。零件上限每段各自套所属部位的上限。这一段什么都没穿时为空。
      */
-    public static Optional<PartArmor> span(ServerPlayer player, Span span) {
-        return span(WornGear.read(player), span, limits);
+    public static Optional<PartArmor> span(LivingEntity wearer, Span span) {
+        return span(WornGear.read(wearer), span, limits);
     }
 
     static Optional<PartArmor> span(List<WornGear.Worn> worn, Span span, ArmorLimits limits) {
@@ -168,11 +168,11 @@ public final class GearArmor {
                 knockback);
     }
 
-    private static void update(ServerPlayer player, Holder<Attribute> attribute, Identifier id, double amount) {
+    private static void update(LivingEntity wearer, Holder<Attribute> attribute, Identifier id, double amount) {
         // 只更新本附属的固定 ID，保留原版和其他附属的修饰；零值清除旧状态。
-        var instance = player.getAttribute(attribute);
+        var instance = wearer.getAttribute(attribute);
         if (instance == null) {
-            throw new IllegalStateException("玩家缺少防御属性：" + attribute);
+            throw new IllegalStateException(wearer + " 缺少防御属性：" + attribute);
         }
         var previous = instance.getModifier(id);
         if (amount == 0) {

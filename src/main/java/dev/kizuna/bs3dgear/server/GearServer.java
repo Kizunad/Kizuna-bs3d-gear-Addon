@@ -1,5 +1,6 @@
 package dev.kizuna.bs3dgear.server;
 
+import dev.kizuna.backpack3d.api.NpcEquipment;
 import dev.kizuna.backpack3d.server.WearableEquipment;
 import dev.kizuna.bs3dgear.server.armor.ArmorLimits;
 import dev.kizuna.bs3dgear.server.armor.GearArmor;
@@ -33,6 +34,7 @@ public final class GearServer implements ModInitializer {
         GearComponents.register();
         GearDamageArmor.register();
         WearableEquipment.CHANGED.register(GearArmor::refresh);
+        NpcEquipment.CHANGED.register(GearArmor::refresh);
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> GearArmor.refresh(handler.player));
         ServerPlayerEvents.AFTER_RESPAWN.register((previous, player, alive) -> GearArmor.refresh(player));
     }

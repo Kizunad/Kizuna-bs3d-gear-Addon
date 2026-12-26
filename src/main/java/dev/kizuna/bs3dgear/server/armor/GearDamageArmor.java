@@ -6,7 +6,6 @@ import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.Set;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -33,37 +32,34 @@ public final class GearDamageArmor implements DamageEquipmentOverrides.Provider 
     @Override
     public Optional<VanillaDamageFabric.LocalArmor> armor(LivingEntity target, String part,
                                                          Optional<EquipmentSlot> slot) {
-        if (!(target instanceof ServerPlayer player)) {
-            return Optional.empty();
-        }
-        var parts = GearArmor.parts(player);
+        var parts = GearArmor.parts(target);
         if (slot.isPresent()) {
             var reading = ofSlot(slot.get()).flatMap(gearPart -> Optional.ofNullable(parts.get(gearPart)))
-                    .map(value -> withVanilla(value, player, slot.get()));
+                    .map(value -> withVanilla(value, target, slot.get()));
             if (slot.get() == EquipmentSlot.HEAD && NECK.equals(part)) {
-                var neck = GearArmor.span(player, GearArmor.Span.NECK);
+                var neck = GearArmor.span(target, GearArmor.Span.NECK);
                 if (neck.isPresent()) {
-                    return Optional.of(plus(reading.orElseGet(() -> vanilla(player, EquipmentSlot.HEAD)),
+                    return Optional.of(plus(reading.orElseGet(() -> vanilla(target, EquipmentSlot.HEAD)),
                             neck.get()));
                 }
             }
             return reading;
         }
         if (LOWER_ARMS.contains(part)) {
-            return GearArmor.span(player, GearArmor.Span.LOWER_ARM)
+            return GearArmor.span(target, GearArmor.Span.LOWER_ARM)
                     .map(arm -> local(arm.armor(), arm.toughness(), arm.durability()));
         }
         if (!UPPER_ARMS.contains(part)) {
             return Optional.empty();
         }
-        var upper = GearArmor.span(player, GearArmor.Span.UPPER_ARM);
+        var upper = GearArmor.span(target, GearArmor.Span.UPPER_ARM);
         if (upper.isEmpty()) {
             return Optional.empty();
         }
         var arm = upper.get();
         var body = Optional.ofNullable(parts.get(ArmorPart.BODY))
-                .map(reading -> withVanilla(reading, player, EquipmentSlot.CHEST))
-                .orElseGet(() -> vanilla(player, EquipmentSlot.CHEST));
+                .map(reading -> withVanilla(reading, target, EquipmentSlot.CHEST))
+                .orElseGet(() -> vanilla(target, EquipmentSlot.CHEST));
         // 身甲那一边只加肩零件，按身的总上限封顶。
         var underBody = stack(body, arm.pieceArmorCapped(), arm.pieceToughnessCapped(), arm.durability(),
                 ArmorPart.BODY);
@@ -89,13 +85,13 @@ public final class GearDamageArmor implements DamageEquipmentOverrides.Provider 
         };
     }
 
-    private static VanillaDamageFabric.LocalArmor withVanilla(GearArmor.PartArmor reading, ServerPlayer player,
+    private static VanillaDamageFabric.LocalArmor withVanilla(GearArmor.PartArmor reading, LivingEntity wearer,
                                                              EquipmentSlot slot) {
         // 甲层有 Gear 的甲时原版槽穿不上东西；只有零件时，原版那件照常保护，耐久取它的。
         if (reading.layerArmor() > 0 || reading.layerToughness() > 0) {
             return local(reading.armor(), reading.toughness(), reading.durability());
         }
-        var vanilla = vanilla(player, slot);
+        var vanilla = vanilla(wearer, slot);
         return stack(vanilla, reading.armor(), reading.toughness(), reading.durability(),
                 ofSlot(slot).orElseThrow());
     }
@@ -115,8 +111,8 @@ public final class GearDamageArmor implements DamageEquipmentOverrides.Provider 
                 base.remainingDurability().isPresent() ? base.remainingDurability() : durability);
     }
 
-    private static VanillaDamageFabric.LocalArmor vanilla(ServerPlayer player, EquipmentSlot slot) {
-        ItemStack stack = player.getItemBySlot(slot);
+    private static VanillaDamageFabric.LocalArmor vanilla(LivingEntity wearer, EquipmentSlot slot) {
+        ItemStack stack = wearer.getItemBySlot(slot);
         var modifiers = stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
         double armor = modifiers.compute(Attributes.ARMOR, 0, slot);
         double toughness = modifiers.compute(Attributes.ARMOR_TOUGHNESS, 0, slot);
